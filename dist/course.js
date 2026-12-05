@@ -36,21 +36,23 @@ function draw() {
   ctx.lineCap='round';ctx.lineJoin='round';
   for(let x=12;x<830;x+=18)for(let y=32;y<395;y+=18)circle(x,y,.9,'#b34b68');
   line([[10,392],[810,392]],'#bd5d78',1);
-  const time = clock % 43;
-  const scene = time < 13 ? 0 : time < 28 ? 1 : 2;
-  const t = time - [0, 13, 28][scene];
+  const time = clock % 103;
+  const scene = time < 13 ? 0 : Math.min(6, 1 + Math.floor((time - 13) / 15));
+  const t = time - (scene ? 13 + (scene-1)*15 : 0);
   const duration = scene === 0 ? 13 : 15;
   const description = [
     'A stick figure navigates an obstacle course.',
     'The imitation game, reimagined. A human asks a question across a divider. Three seated contestants answer and one transforms into a robot.',
     'Cue Lens illustration. Three views of the same portrayed expression show voice only, silent face, and face with voice. A viewer considers the emotion.'
+    ,'Would you change your answer? Two deliveries of the same advice.', 'Across the language barrier. One phrase, two pitch contours.', 'The quiet cursor. A thought guides a cursor toward a dot.', 'The runner chooses between a suggested route and another path.'
   ][scene];
   if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description);
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, t / .4, (duration - t) / .4));
   if (scene === 0) obstacleCourse(t);
   else if (scene === 1) imitationGame(t);
-  else cueLens(t);
+  else if(scene===2) cueLens(t);
+  else nextScene(scene,t);
   ctx.restore();
 }
 function obstacleCourse(t) {
@@ -190,3 +192,59 @@ function refresh(){cancelAnimationFrame(frame);previous=undefined;draw();button.
 button.hidden=false;button.onclick=()=>{playing=!playing;refresh()};
 preference.addEventListener('change',()=>{playing=!preference.matches;refresh()});
 document.addEventListener('visibilitychange',refresh);new ResizeObserver(draw).observe(canvas);refresh();
+
+function person(x,y,lean=0,stride=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(lean);
+  circle(3,-84,14,ink);line([[2,-64],[0,-36]],ink,11);
+  line([[0,-36],[-12-stride,-18],[-12-2*stride,0]],ink,8);
+  line([[0,-36],[13+stride,-20],[12+2*stride,0]],ink,8);
+  line([[2,-61],[17,-46],[30,-53]],ink,7);
+  line([[1,-61],[-14,-45],[-21,-51]],ink,7);ctx.restore();
+}
+function nextScene(scene,t){
+  const u=Math.min(1,t/10);
+  const titles=['Would you change your answer?','Across the language barrier','The quiet cursor','The runner chooses'];
+  label(titles[scene-3],415,48,34);
+  if(scene===3){
+    if(t<4){
+      person(235,300);label('My estimate: 52',246,340);
+      for(let j=0;j<57;j++)circle(390+(j*73%222),125+(j*59%133),4,pink);
+    }else{
+      line([[415,80],[415,328]],pink);
+      for(let side=0;side<2;side++){
+        const x=205+side*420;
+        const elapsed=t-4;
+        const phrase=elapsed<(side?3.8:1.3)?'My estimate':'My estimate is sixty dots.';
+        panel(x-191,97,382,62,17,ink,ink);label(phrase,x,136,26,dark);
+        person(x-51,284);line([[x-115,300],[x+115,300]],pink,4);
+        for(const [offset,n] of [[-25,'52'],[83,'60']]){circle(x+offset,300,5,ink);label(n,x+offset,332,23)}
+        line([[x-22,231],[x-12,253],[x-25,280]],ink,7);
+      }
+      label('Would you move your mark?',415,380,28);
+    }
+  }else if(scene===4){
+    person(195,309);person(624,309,-.12*u);
+    bubble(244,132,'◇  ∿  ◌',170);
+    const points=[];
+    for(let i=0;i<=80*Math.min(1,(t%7.5)/3);i++)points.push([330+i*2.6,198+Math.sin(i/16)*(t<7.5?17:-34)]);
+    line(points,pink,5);
+    label('What can we hear in words we don’t understand?',415,369,27);
+  }else if(scene===5){
+    seated(174,false,0);bubble(208,94,'•',79);
+    panel(333,112,328,172,12,dark);line([[497,285],[497,314],[448,314],[545,314]],pink,5);
+    circle(578,165,12,pink,false);
+    const x=388+179*u,y=245-75*u;
+    face([[x,y],[x+7,y+26],[x+13,y+17],[x+26,y+13]],ink);
+    label('How could we communicate without speaking?',415,370,27);
+  }else{
+    line([[41,308],[355,308],[675,162]],pink,6);
+    line([[355,308],[740,335]],pink,6);
+    line([[379,287],[379,181]],pink,5);
+    face([[332,149],[416,149],[439,165],[416,181],[332,181]],t>3?'#dd819c':dark);
+    const x=t<5?80+t*49:t<10?325:325+(t-10)*72;
+    const y=308+Math.max(0,x-355)*.07;
+    ctx.save();ctx.globalAlpha*=Math.min(1,(15-t)/.65);
+    person(x,y,t>6&&t<10?-.12:.12,t<5||t>10?8*Math.sin(t*9):0);ctx.restore();
+    label('When a system suggests the next move, who decides?',415,385,26);
+  }
+}
