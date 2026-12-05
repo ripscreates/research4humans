@@ -36,10 +36,28 @@ function draw() {
   ctx.lineCap='round';ctx.lineJoin='round';
   for(let x=12;x<830;x+=18)for(let y=32;y<395;y+=18)circle(x,y,.9,'#b34b68');
   line([[10,392],[810,392]],'#bd5d78',1);
+  const time = clock % 43;
+  const scene = time < 13 ? 0 : time < 28 ? 1 : 2;
+  const t = time - [0, 13, 28][scene];
+  const duration = scene === 0 ? 13 : 15;
+  const description = [
+    'A stick figure navigates an obstacle course.',
+    'The imitation game, reimagined. A human asks a question across a divider. Three seated contestants answer and one transforms into a robot.',
+    'Cue Lens illustration. Three views of the same portrayed expression show voice only, silent face, and face with voice. A viewer considers the emotion.'
+  ][scene];
+  if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description);
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, t / .4, (duration - t) / .4));
+  if (scene === 0) obstacleCourse(t);
+  else if (scene === 1) imitationGame(t);
+  else cueLens(t);
+  ctx.restore();
+}
+function obstacleCourse(t) {
   block(12,333,95);block(166,295,63);block(292,267,58);block(558,277,78);block(636,277,94,192);block(730,192,64);
   line([[352,83],[388,61],[582,61]],pink,3);line([[352,83],[547,83],[582,61]],pink,3);
   line([[547,83],[547,254]],'#bc5d79',3);
-  const t=clock%13;
+
   const swing=Math.min(1,Math.max(0,(t-6)/2.5));
   const angle=-.78+1.56*(1-Math.cos(Math.PI*swing))/2;
   const [gx,gy]=grip(angle);
@@ -54,7 +72,7 @@ function draw() {
   else if(t<8.5){x=gx-9;y=gy+92;pose='hang';hand=[gx,gy]}
   else if(t<9.8){const [a,b]=grip(.78);leap(a-9,583,b+92,275,(t-8.5)/1.3,42)}
   else{x=583+205*(t-9.8)/3.2;y=275-Math.min(94,Math.max(0,x-636))*85/94}
-  ctx.save();ctx.globalAlpha=Math.min(1,t/.28,(13-t)/.3);
+  ctx.save();
   const stride=Math.sin(t*10), hip=[x,y-34],neck=[x+7,y-63];
   line([hip,neck],ink,12);circle(x+11,y-79,11,ink);
   const running=pose==='run',hanging=pose==='hang';
@@ -68,6 +86,104 @@ function draw() {
     line([neck,elbow,palm],ink,7);
   }
   ctx.restore();
+}
+function label(words, x, y, size = 24, color = ink) {
+  ctx.fillStyle = color;
+  ctx.font = 'bold ' + size + 'px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(words, x, y);
+}
+function panel(x, y, w, h, radius, fill, edge = pink) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+function bubble(x, y, words, width) {
+  panel(x - width / 2, y - 27, width, 55, 17, ink, ink);
+  face([[x-10,y+24],[x-20,y+43],[x+9,y+24]],ink);
+  label(words,x,y+9,28,dark);
+}
+function seated(x, robot, gesture) {
+  const top = 264;
+  line([[x-24,top+7],[x+24,top+7]],pink,9);
+  for (const side of [-1,1]) {
+    line([[x+side*15,top+11],[x+side*24,345]],pink,5);
+  }
+  line([[x-19,318],[x+19,318]],pink,3);
+  if (robot) {
+    panel(x-23,152,46,37,5,ink,ink);
+    line([[x,152],[x,140]],ink,4);
+    circle(x,137,5,pink);
+    for (const side of [-1,1]) circle(x+side*9,168,4,dark);
+    line([[x-7,180],[x+7,180]],dark,3);
+    panel(x-15,198,30,51,4,ink,ink);
+  } else {
+    circle(x,171,20,ink);
+    line([[x,200],[x+3,254]],ink,13);
+  }
+  for (const side of [-1,1]) {
+    line([[x,254],[x+side*24,268],[x+side*18,306],[x+side*29,308]],ink,9);
+  }
+  line([[x,205],[x+21,235],[x+15,250]],ink,8);
+  line([[x-3,205],[x-24,224],[x-34,231-gesture*39]],ink,8);
+}
+function imitationGame(t) {
+  label('The imitation game',415,43,32);
+  block(55,350,714);
+  face([[260,346],[260,100],[270,94],[270,340]],'#d37996');
+  circle(143,179,22,ink);
+  line([[142,210],[138,270]],ink,14);
+  line([[138,270],[117,304],[117,345]],ink,10);
+  line([[138,270],[159,306],[168,345]],ink,10);
+  line([[141,213],[166,237],[187,219]],ink,9);
+  line([[141,214],[118,240],[125,258]],ink,9);
+  if(t>.65 && t<13.9) bubble(163,107,'?',72);
+  const replies=['A memory.','A song.','A face.'];
+  for(let i=0;i<3;i++){
+    const x=362+i*162, start=2.7+i*2.7;
+    const speaking=t>=start && t<start+2.6;
+    const morph=i===1 && t>=10.8;
+    const shift=morph && t<11.65 ? Math.sin((t-10.8)*18)*7 : 0;
+    ctx.save();ctx.translate(shift,0);
+    seated(x,morph && (t>11.24 || shift<0),speaking ? .8+.2*Math.sin(t*5) : 0);
+    ctx.restore();
+    if(morph && t<11.8){
+      for(let j=0;j<3;j++)line([[x-38+shift,162+17*j],[x+31+shift,162+17*j]],pink,3);
+    }
+    if(speaking)bubble(x,95,replies[i],i===0?151:127);
+  }
+}
+function cueLens(t) {
+  label('Cue Lens',415,44,34);
+  const trial=Math.min(2,Math.floor(t/4));
+  const phase=Math.min(1,(t-trial*4)/2.6);
+  const mode=['Voice only','Silent face','Face + voice'][trial];
+  panel(120,74,590,245,17,dark);
+  label(mode,415,113,29,pink);
+  const showFace=trial!==0, showVoice=trial!==1;
+  if(showFace){
+    const x=trial===2 ? 306 : 415;
+    circle(x,201,48,ink);
+    for(const side of [-1,1])circle(x+side*16,192,4,dark);
+    ctx.beginPath();ctx.moveTo(x-19,212);ctx.quadraticCurveTo(x,212+phase*34,x+19,212);
+    ctx.lineWidth=5;ctx.strokeStyle=dark;ctx.stroke();
+    line([[x-42,275],[x-24,260],[x+24,260],[x+42,275]],ink,8);
+  }
+  if(showVoice){
+    const x=trial===2 ? 510 : 415;
+    for(let j=-12;j<=12;j++){
+      const envelope=Math.cos(j*Math.PI/26);
+      const amp=3+envelope*(8+17*Math.abs(Math.sin(j*1.4+phase*8))+14*Math.abs(Math.sin(j*.5-phase*12)));
+      line([[x+j*8,206-amp],[x+j*8,206+amp]],ink,4);
+    }
+  }
+  line([[155,298],[675,298]],'#a84160',3);
+  line([[155,298],[155+520*phase,298]],pink,4);
+  label(t<12?'One performance, three ways to perceive it.':'Which emotion was the actor portraying?',415,368,26);
 }
 function tick(now){if(previous!==undefined)clock+=Math.min(.1,(now-previous)/1000);previous=now;draw();frame=requestAnimationFrame(tick)}
 function refresh(){cancelAnimationFrame(frame);previous=undefined;draw();button.textContent=playing?'Ⅱ  Pause animation':'▷  Play animation';if(playing&&!document.hidden)frame=requestAnimationFrame(tick)}
