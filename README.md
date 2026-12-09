@@ -10,4 +10,4 @@ The private lab repository includes a GitHub Actions sync workflow. It uses an `
 
 ## Analytics
 
-Cloudflare Web Analytics can be enabled for the R4H Pages project under **Workers & Pages → project → Metrics**. It reports page visits by URL, including each experiment page. It does not record the lab's custom browser events or task responses. Demo answers stay in the visitor's browser.
+Cloudflare Web Analytics is enabled for the R4H Pages project. After the next deployment it reports page visits by URL, including each experiment page. It does not record the lab's custom browser events or task responses. Demo answers stay in the visitor's browser.
