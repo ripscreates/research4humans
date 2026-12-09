@@ -1,0 +1,47 @@
+body[data-experiment="kanizsa"] {
+  --kanizsa-ink: #211b23;
+  --kanizsa-muted: #625967;
+  --kanizsa-paper: #fffaf0;
+  --kanizsa-card: #fffdf8;
+  --kanizsa-plum: #35134b;
+  --kanizsa-line: #e5dbe8;
+}
+body[data-experiment="kanizsa"] #experiment { min-height: 300px; padding: clamp(14px, 4vw, 28px) 0; }
+.kanizsa-shell { width: min(100%, 760px); margin: 0 auto; }
+.kanizsa-heading { max-width: 660px; margin: 0 auto 24px; text-align: center; }
+.kanizsa-kicker { margin: 0 0 8px; color: #704488; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.kanizsa-heading h1 { margin: 0; color: #35134b; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; }
+.kanizsa-intro { max-width: 570px; margin: 14px auto 0; color: var(--kanizsa-muted); font-size: clamp(.97rem, 2.5vw, 1.08rem); }
+.kanizsa-card { padding: clamp(20px, 5vw, 38px); border: 1px solid var(--kanizsa-line); border-radius: 20px; background: var(--kanizsa-card); box-shadow: 0 14px 38px rgba(53, 19, 75, .08); text-align: center; }
+.kanizsa-ready { display: grid; justify-items: center; gap: 16px; min-height: 100px; align-content: center; }
+.kanizsa-ready-copy { margin: 0; color: var(--kanizsa-muted); }
+.kanizsa-view-label { margin: 0 0 6px; color: var(--kanizsa-plum); font-size: .88rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.kanizsa-figure { margin: 0 auto 4px; background: #fffdf8; }
+.kanizsa-stimulus { display: block; width: min(100%, 330px); height: auto; margin: 0 auto; background: #fffdf8; }
+.kanizsa-caption { min-height: 1.5em; margin-top: -3px; color: var(--kanizsa-muted); font-size: .95rem; }
+.kanizsa-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0; }
+.kanizsa-button { min-height: 46px; padding: 10px 20px; border: 1px solid #bda9c8; border-radius: 999px; background: #fffdf9; color: var(--kanizsa-plum); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.kanizsa-button:hover:not(:disabled) { background: #f4ecf8; }
+.kanizsa-button:focus-visible { outline: 3px solid #9a6bb5; outline-offset: 3px; }
+.kanizsa-button[aria-pressed="true"] { border-color: var(--kanizsa-plum); background: var(--kanizsa-plum); color: #fffaf0; }
+.kanizsa-button-primary { border-color: var(--kanizsa-plum); background: var(--kanizsa-plum); color: #fffaf0; }
+.kanizsa-button-primary:hover:not(:disabled) { background: #4a2162; }
+.kanizsa-button:disabled { cursor: not-allowed; opacity: .52; }
+.kanizsa-explanation { max-width: 590px; margin: 18px auto; padding: 16px 18px; border-left: 3px solid #704488; border-radius: 0 10px 10px 0; background: #f5eef8; color: #392a40; text-align: left; line-height: 1.6; }
+.kanizsa-finish { margin-top: 4px; }
+.kanizsa-finished h2 { margin: 0 0 8px; color: var(--kanizsa-plum); font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; font-weight: 500; }
+.kanizsa-finished p { max-width: 520px; margin: 0 auto; color: var(--kanizsa-muted); }
+.kanizsa-footnote { margin: 18px 0 0; color: var(--kanizsa-muted); font-size: .84rem; text-align: center; }
+body[data-experiment="kanizsa"] [hidden] { display: none !important; }
+@media (max-width: 420px) {
+  body[data-experiment="kanizsa"] #experiment { padding: 18px 0; }
+  .kanizsa-card { border-radius: 15px; }
+  .kanizsa-stimulus { width: min(100%, 290px); }
+  .kanizsa-button { flex: 1 1 120px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .kanizsa-button { scroll-behavior: auto; } }
+
+.kanizsa-learning { max-width: 600px; margin: 0 auto; color: var(--kanizsa-ink); text-align: left; line-height: 1.65; }
+.kanizsa-learning h2 { margin: 0 0 10px; color: var(--kanizsa-plum); font: 500 clamp(1.5rem, 4vw, 2rem)/1.15 Georgia, "Times New Roman", serif; }
+.kanizsa-learning p { color: var(--kanizsa-muted); font-size: 1rem; }
+.kanizsa-button:focus-visible { outline: 3px solid #17141b; outline-offset: 3px; box-shadow: 0 0 0 6px #ffdc55; }
