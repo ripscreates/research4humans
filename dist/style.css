@@ -15,11 +15,11 @@ nav{flex-wrap:wrap}
 .pillar .label{display:block}
 .footer-links{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
 .footer-meta{font-size:.88rem;color:#ffd3df}
-.page-hero{padding-block:clamp(2.6rem,5vw,4.5rem) clamp(2rem,4vw,3.2rem);background:radial-gradient(ellipse at 85% 30%,#921e44,transparent 62%)}
+.page-hero{padding-inline:clamp(1.3rem,5vw,6rem);padding-block:clamp(2.6rem,5vw,4.5rem) clamp(2rem,4vw,3.2rem);background:radial-gradient(ellipse at 85% 30%,#921e44,transparent 62%)}
 .page-hero .intro{max-width:52rem}
 .page-hero h1{font-size:clamp(2.8rem,6vw,5.6rem)}
 .page-main{background:#fff7f3;color:#42172a}
-.page-main>section{padding-block:3rem;border-bottom:1px solid #74153738}
+.page-main>section{padding-inline:clamp(1.3rem,5vw,6rem);padding-block:3rem;border-bottom:1px solid #74153738}
 .page-main h2{font-size:clamp(1.8rem,3.4vw,2.9rem);letter-spacing:-.045em;line-height:1.1;margin-bottom:.55em;color:#42172a}
 .page-main h2 em,.page-main .label{color:var(--wine)}
 .page-main h3{margin:1.8rem 0 .5rem;color:var(--wine)}
