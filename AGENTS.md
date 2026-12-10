@@ -83,17 +83,18 @@ that a study is running, recruiting, approved, or published.
   language comprehension — speech tonality and body-language cues. Do not
   present the topic as approved/final until Ripley says so.
 
-## Positioning — draft, not yet approved copy
+## Positioning — approved 2026-12-10
 
-Drafted 2026-12-10, awaiting Ripley's red pen. Do not publish verbatim until
-she approves; use it to keep new copy aligned in the meantime.
+Drafted and approved by Ripley on 2026-12-10, along with the speaking topics
+on the Work with us page. Use verbatim where a positioning sentence is
+needed; keep new copy aligned with it.
 
 > Research4Humans is a human–AI interaction research program studying how
 > people understand one another through expression — voice, face, and body —
 > beyond the words themselves, and what that means for designing AI people
 > can trust.
 
-Draft pillars: (1) Expression — Cue Lens. (2) Trust & agency — Same Words.
+Pillars: (1) Expression — Cue Lens. (2) Trust & agency — Same Words.
 (3) Translation — Cognition Lab now, design guidance / evaluation / datasets
 later. Wording decided 2026-12-10: Ripley is **Founder & Lead** of Research4Humans;
 "principal investigator" is reserved for whoever leads a given study — the
