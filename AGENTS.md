@@ -1,0 +1,165 @@
+# AGENTS.md — Research4Humans site
+
+Ground rules for any AI agent (Muse, ChatGPT, or other) or human collaborator
+working on research4humans.com. Read this before editing. If something here
+conflicts with a newer instruction from Ripley, Ripley's instruction wins —
+and update this file in the same change set.
+
+Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
+Last reviewed: 2026-12-10.
+
+## What this site is
+
+Research4Humans is Ripley's human–AI interaction research program, intended to
+outlive her PhD and grow into a research lab: inviting future researchers and
+studies, and eventually serving as an outsourced research + dataset vendor /
+resource. It is its own separate thing from Abundance from A to Z and
+AI for Real Life — do not cross-promote those brands here beyond, at most, a
+quiet line in Ripley's bio.
+
+Audiences, in current priority order:
+
+1. Fellow researchers / collaborators and HCI/AI labs
+2. Speaking / consulting inquiries
+3. Education (public learning)
+4. Future research participants (hub infrastructure first; recruiting later)
+
+Discoverability is intentionally NOT being pushed yet. Search/SEO absence is
+sequencing, not a defect. Do not add SEO campaigns, analytics expansion, or
+publicity pushes without Ripley's explicit go.
+
+## Canonical sources — edit in the right repo
+
+| Surface | Canonical source | Notes |
+| --- | --- | --- |
+| Main site (home, case studies, Same Words) | This repo, `dist/` | Published with Cloudflare Pages from `dist/`. There is no build step and no `wrangler.toml` in this repo; `dist/` IS the deployable output. |
+| Cognitive Experiments lab (`/cognitive-experiments/`) | Private repo `ripscreates/cog-experiments`, `site/` | A GitHub Actions workflow syncs `site/` into this repo's `dist/cognitive-experiments/` on every push to its `main`. NEVER edit `dist/cognitive-experiments/` in this repo — the sync will overwrite it. Lab changes go in `cog-experiments`. |
+| Cue Lens participant / reviewer portals, experiment code, stimuli, research records | Separate private repos | Not in this repo, by design. Do not copy portal code, RAVDESS stimuli, participant data, or research records into this public repo. |
+| Ripley's portfolio | `ripscreates.github.io/research` | Linked from About. Person-level credibility currently lives there; the plan is to bring the essentials on-domain (see roadmap). |
+
+Cloudflare: this site lives on a different Cloudflare account than
+abundanceatoz.com. Day-to-day updates go through GitHub; Cloudflare Pages
+deploys from the repo. Dashboard-level changes (DNS, Pages settings,
+analytics, portal subdomains) are Ripley's tap — flag them, don't assume
+access. Verify auto-deploy actually landed after a merge by checking the live
+page, not just the push.
+
+## Public-repo safety
+
+This repo is PUBLIC. Never commit: secrets, tokens, passphrases, API keys,
+participant data, IRB documents, unpublished stimuli, private email addresses
+of collaborators/participants, or anything from the private repos. If a change
+seems to need any of those, stop and ask Ripley.
+
+## Study status facts — accuracy rules
+
+Status copy must be exact and dated. When in doubt, ask Ripley; never infer
+that a study is running, recruiting, approved, or published.
+
+- **Cue Lens Stage 1** — pilot study of recognition of acted emotional
+  expressions (RAVDESS speech performances; audio-only / silent-video /
+  audiovisual; 25/50/75/100% durations). As of 2026-11-11 it was **pending
+  IRB approval and not running**. Re-verify current IRB/recruitment status
+  with Ripley before publishing any status box or changing status language.
+  Public pages document process only; participant/reviewer portals are
+  protected; no stimuli or participant data are public.
+- **Same Words** — study concept with a public interactive voice demo. It is
+  not a recruiting study. Naming is currently inconsistent ("Same Words,
+  Different Delivery" on the homepage vs. "Same words. Different weight?" on
+  the demo page/URL) — unify only as part of an approved change set, and
+  update every surface at once.
+- **Cognitive Experiments** — eight educational demos. Not research
+  participation, not diagnostic tests. Demo answers/reaction times stay in
+  the visitor's browser. Keep that disclaimer and privacy behavior intact.
+- **Dissertation** — prep begins January 2027 (building chair + committee).
+  Intended topic: how we understand one another via expression regardless of
+  language comprehension — speech tonality and body-language cues. Do not
+  present the topic as approved/final until Ripley says so.
+
+## Positioning — draft, not yet approved copy
+
+Drafted 2026-12-10, awaiting Ripley's red pen. Do not publish verbatim until
+she approves; use it to keep new copy aligned in the meantime.
+
+> Research4Humans is a human–AI interaction research program studying how
+> people understand one another through expression — voice, face, and body —
+> beyond the words themselves, and what that means for designing AI people
+> can trust.
+
+Draft pillars: (1) Expression — Cue Lens. (2) Trust & agency — Same Words.
+(3) Translation — Cognition Lab now, design guidance / evaluation / datasets
+later. Open wording choice: "principal investigator" (committee/lab contexts)
+vs. "founder" (vendor contexts), possibly both in different sections. The
+"we" voice should read as a program led by Ripley growing toward a
+collaborative lab — not an existing team.
+
+Framing direction: claim HCI as the home discipline and media psychology as
+the lens; retire "HCI-adjacent / HCI-relevant" hedging in new copy.
+
+## Design systems (current state, 2026-12-10)
+
+Three visual systems coexist; unifying them is planned (P2), not yet done.
+Match the system of the page you are editing; don't half-unify in passing.
+
+- **Main site** (`dist/style.css`): wine/burgundy `#741537`, rose `#ffb4c5`,
+  warm white `#fff9f5`; Georgia serif accents, tight sans headlines, italic
+  serif accent words, monospace eyebrows, green ✳ mark. Hero animation is a
+  canvas stick-figure scene (`dist/course.js`) with a Pause button and
+  `prefers-reduced-motion` respect — keep both.
+- **Case studies** (`dist/case-study/`, `cue-lens.css`): paper `#f8f7f1`,
+  ink `#20352f`, forest green `#345b4a` / `#26483c`, rust `#a96757`; Georgia.
+- **Cognition Lab** (in `cog-experiments`): plum `#35134b`, lavender
+  `#d8bced`, cream `#fffaf0`; Georgia + Inter/system sans; dark/light themes.
+
+Known inconsistencies to fix only in approved change sets: Same Words naming
+(above); "Reviewer Portal" link label vs. rehearsal landing page; Same Words
+page has no site nav/footer or route home; lab footer says "Prototype v0.2".
+
+## Accessibility and privacy baselines
+
+- Keep heading hierarchy, skip links, labeled diagrams/canvas, focus states.
+- Respect `prefers-reduced-motion`; keep animation pause controls.
+- Contrast-check small pink/purple/muted text before shipping it.
+- Color/timing demos need stated limitations and, where feasible, non-color
+  alternatives. Browser timing is approximate — say so where it matters.
+- No new trackers, cookies, or data collection without Ripley's explicit go.
+  Cloudflare Web Analytics (aggregate page views) is the current ceiling.
+
+## How changes ship
+
+1. **One driver at a time.** Only one agent/person edits a given area at
+   once. Check open branches/PRs before starting; if another change set is
+   in flight on the same files, coordinate through Ripley instead of
+   racing it.
+2. **Branch + PR, never direct to `main`** for site changes. Branch names:
+   `agent/<short-topic>` (e.g. `agent/p0-about-page`). Ripley reviews and
+   merges; merging is what publishes.
+3. **Small, reviewable change sets.** One topic per PR. Say in the PR
+   description: what changed, which pages, how it was verified, anything
+   that needs Ripley's decision.
+4. **Verify before claiming done.** Render/check changed pages (desktop and
+   ~360px mobile), follow every changed link, confirm no dead ends. After
+   merge, verify the live URL reflects the change.
+5. **Fresh filenames for revised graphics** that Ripley may have cached
+   previews of; don't overwrite a previously shipped asset name.
+6. **Update this file** in the same PR whenever a fact, status, naming
+   decision, or rule above changes. Date the change.
+
+File-format caution: several pages are dense/minified single-line HTML
+(e.g. `dist/index.html`, and the Same Words page is a single ~128 KB file).
+Edit surgically, preserve structure, and prefer readable formatting for new
+pages. There is no build step to catch mistakes — what you commit is what
+ships.
+
+## Roadmap snapshot (2026-12-10)
+
+Full prioritized list lives in Drive ("Research4Humans — Prioritized Fix
+List (Dec 2026)"). Summary:
+
+- **P0, before January committee-building:** positioning + research agenda,
+  real About/PI page on-domain, resolve "we" voice, speaking/consulting path.
+- **P1, January onward:** study status boxes, participant-hub skeleton,
+  trust artifacts for the vendor future, publications/talks/outputs page.
+- **P2, quick wins:** unify visual systems/nav, fix dead ends and naming,
+  accessibility + mobile verification passes.
+- **Later, on Ripley's call:** discoverability/SEO launch.
