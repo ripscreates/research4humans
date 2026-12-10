@@ -45,3 +45,6 @@ table.mapping th{background:var(--wine);color:var(--white);font-weight:650}
 .brk{display:block}
 h1,h2{text-wrap:balance}
 @media(max-width:740px){.brk{display:inline}}
+
+.portrait{float:right;width:min(300px,80vw);height:auto;border-radius:1rem;margin:.4rem 0 1.2rem 2rem;border:1px solid #74153738}
+@media(max-width:740px){.portrait{float:none;display:block;margin:0 0 1.2rem}}
