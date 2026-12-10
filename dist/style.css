@@ -40,3 +40,8 @@ table.mapping th{background:var(--wine);color:var(--white);font-weight:650}
 .cta.solid:hover,.cta.solid:focus-visible{background:#8c2447}
 .note{color:#6a4653;font-size:.92rem}
 @media(max-width:740px){.pillars{grid-template-columns:1fr}.page-hero .intro{max-width:100%}table.mapping{display:block;overflow-x:auto}footer{flex-wrap:wrap}}
+
+/* Intentional headline breaks (Dec 10, 2026): chosen per headline, relax on mobile. */
+.brk{display:block}
+h1,h2{text-wrap:balance}
+@media(max-width:740px){.brk{display:inline}}
