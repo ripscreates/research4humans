@@ -172,3 +172,5 @@ List (Dec 2026)"). Summary:
 - **P2, quick wins:** unify visual systems/nav, fix dead ends and naming,
   accessibility + mobile verification passes.
 - **Later, on Ripley's call:** discoverability/SEO launch.
+
+- Public copy style (Dec 10, 2026, rips): no em dashes or en dashes on the website. She loves them, but readers now equate them with AI slop, so public pages use commas, colons, parentheses, or hyphens instead. Applies to titles/meta too.
