@@ -6,7 +6,7 @@ conflicts with a newer instruction from Ripley, Ripley's instruction wins —
 and update this file in the same change set.
 
 Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
-Last reviewed: 2026-12-10.
+Last reviewed: 2026-12-10 (status + founder wording updated same day).
 
 ## What this site is
 
@@ -23,6 +23,13 @@ Audiences, in current priority order:
 2. Speaking / consulting inquiries
 3. Education (public learning)
 4. Future research participants (hub infrastructure first; recruiting later)
+
+Labs ecosystem (Ripley, 2026-12-10): Cognition Lab is live (built with a
+Manus "Cue" agent team; began as demos for her Cognitive & Affective Bases
+of Behavior class, meant to lead into future studies); a Sound & Speech Lab
+is in development with Cue (informs Cue Lens + dissertation); a future BCI
+Lab is in dry-lab / AI-eval preparation. Design consistency across labs is a
+known open problem — see roadmap P2.
 
 Discoverability is intentionally NOT being pushed yet. Search/SEO absence is
 sequencing, not a defect. Do not add SEO campaigns, analytics expansion, or
@@ -58,9 +65,9 @@ that a study is running, recruiting, approved, or published.
 
 - **Cue Lens Stage 1** — pilot study of recognition of acted emotional
   expressions (RAVDESS speech performances; audio-only / silent-video /
-  audiovisual; 25/50/75/100% durations). As of 2026-11-11 it was **pending
-  IRB approval and not running**. Re-verify current IRB/recruitment status
-  with Ripley before publishing any status box or changing status language.
+  audiovisual; 25/50/75/100% durations). As of December 2026 it is **in IRB review and not
+  currently recruiting** (confirmed by Ripley 2026-12-10). Re-verify status
+  with Ripley before changing status language.
   Public pages document process only; participant/reviewer portals are
   protected; no stimuli or participant data are public.
 - **Same Words** — study concept with a public interactive voice demo. It is
@@ -88,9 +95,10 @@ she approves; use it to keep new copy aligned in the meantime.
 
 Draft pillars: (1) Expression — Cue Lens. (2) Trust & agency — Same Words.
 (3) Translation — Cognition Lab now, design guidance / evaluation / datasets
-later. Open wording choice: "principal investigator" (committee/lab contexts)
-vs. "founder" (vendor contexts), possibly both in different sections. The
-"we" voice should read as a program led by Ripley growing toward a
+later. Wording decided 2026-12-10: Ripley is **Founder & Lead** of Research4Humans;
+"principal investigator" is reserved for whoever leads a given study — the
+long-term goal includes hosting/sponsoring other PIs' aligned studies. The
+"we" voice reads as a program founded and led by Ripley, growing toward a
 collaborative lab — not an existing team.
 
 Framing direction: claim HCI as the home discipline and media psychology as
