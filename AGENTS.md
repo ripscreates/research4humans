@@ -6,7 +6,7 @@ conflicts with a newer instruction from Ripley, Ripley's instruction wins —
 and update this file in the same change set.
 
 Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
-Last reviewed: 2026-12-10 (status + founder wording updated same day).
+Last reviewed: 2026-12-11 (project names and navigation).
 
 ## What this site is
 
@@ -71,11 +71,8 @@ that a study is running, recruiting, approved, or published.
   Public pages document process only; participant/reviewer portals are
   protected; no stimuli or participant data are public.
 - **Same Words** — study concept with a public interactive voice demo. It is
-  not a recruiting study. Naming is currently inconsistent ("Same Words,
-  Different Delivery" on the homepage vs. "Same words. Different weight?" on
-  the demo page/URL) — unify only as part of an approved change set, and
-  update every surface at once.
-- **Cognitive Experiments** — eight educational demos. Not research
+  not a recruiting study. Use “Same Words” throughout. Keep the existing demo URL.
+- **Cognition Lab** (Cognitive Experiments collection) — eight educational demos. Not research
   participation, not diagnostic tests. Demo answers/reaction times stay in
   the visitor's browser. Keep that disclaimer and privacy behavior intact.
 - **Dissertation** — prep begins January 2027 (building chair + committee).
@@ -93,6 +90,8 @@ needed; keep new copy aligned with it.
 > people understand one another through expression — voice, face, and body —
 > beyond the words themselves, and what that means for designing AI people
 > can trust.
+
+Homepage researcher identity (2026-12-11): “I study how people read meaning into voices, faces, and gestures, and how those interpretations shape trust in AI.” The full program positioning above remains in use on the program pages.
 
 Pillars: (1) Expression — Cue Lens. (2) Trust & agency — Same Words.
 (3) Translation — Cognition Lab now, design guidance / evaluation / datasets
@@ -120,9 +119,7 @@ Match the system of the page you are editing; don't half-unify in passing.
 - **Cognition Lab** (in `cog-experiments`): plum `#35134b`, lavender
   `#d8bced`, cream `#fffaf0`; Georgia + Inter/system sans; dark/light themes.
 
-Known inconsistencies to fix only in approved change sets: Same Words naming
-(above); "Reviewer Portal" link label vs. rehearsal landing page; Same Words
-page has no site nav/footer or route home; lab footer says "Prototype v0.2".
+Known inconsistencies to fix only in approved change sets: "Reviewer Portal" link label vs. rehearsal landing page; lab footer says "Prototype v0.2".
 
 ## Accessibility and privacy baselines
 
