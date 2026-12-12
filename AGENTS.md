@@ -91,7 +91,7 @@ needed; keep new copy aligned with it.
 > beyond the words themselves, and what that means for designing AI people
 > can trust.
 
-Homepage researcher identity (2026-12-11): “I study how people read meaning into voices, faces, and gestures, and how those interpretations shape trust in AI.” The full program positioning above remains in use on the program pages.
+Homepage and About (2026-12-11): lead with the program. Keep the homepage introduction fixed alongside seven research questions, opening with Same Words. Use first person in the closing founder bio on About. Research notes can use a reflective voice. Keep ethics precise and collaboration copy welcoming.
 
 Pillars: (1) Expression — Cue Lens. (2) Trust & agency — Same Words.
 (3) Translation — Cognition Lab now, design guidance / evaluation / datasets
