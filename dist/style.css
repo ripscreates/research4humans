@@ -57,3 +57,24 @@ h1,h2{text-wrap:balance}
 @media(max-width:420px){.page-hero h1{font-size:2.55rem}}
 
 @media(max-width:740px){.hero .stage{margin-top:1.25rem}}
+
+/* Keep the introduction stationary while the questions change. */
+.hero {display:grid;grid-template-columns: 46% 50%;justify-content:space-between;align-items:center;padding-top:clamp(2rem,4vw,4rem)}
+.hero .intro {max-width:none}
+.hero h1 {font-size:clamp(2.9rem,5.7vw,7rem)}
+.hero .stage {position:static;width:100%;height:auto;aspect-ratio:auto;text-align:center}
+.stage canvas {aspect-ratio:830/418;height:auto}
+#question {font:italic clamp(1.35rem,2.1vw,2.25rem)/1.14 Georgia,serif;min-height:2.28em;margin:0 0 .3rem;display:grid;align-items:center;text-wrap:balance}
+#related {color:#ffd3df;font-size:.95rem}
+.gallery-controls {display:flex;justify-content:center;align-items:center;gap:.75rem;margin-top:1rem}
+.gallery-controls button {position:static;min-width:44px;height:44px;padding:0;font-size:1.6rem;line-height:1}
+.gallery-controls button:hover {background:#59132e}
+#motion {font-size:.9rem;min-width:5rem}
+#progress {font-variant-numeric:tabular-nums;font-size:.9rem}
+#studies {grid-column:1/-1;margin-top:2.5rem}
+@media(max-width: 960px) {#question {min-height:3.42em}}
+@media(max-width: 740px) {
+  .hero {display:block}
+  .hero .stage {margin:2rem auto 0;max-width:30rem;padding-top:1.5rem;border-top:1px solid var(--edge)}
+  .hero h1 {font-size:clamp(2.65rem,11vw,4.5rem)}
+}

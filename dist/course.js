@@ -3,7 +3,31 @@ const ctx = canvas.getContext('2d');
 const button = document.querySelector('#motion');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const ink = '#fff8f2', pink = '#ee8ca7', dark = '#63132e';
-let playing = !preference.matches, clock = 2.5, previous, frame;
+const gallery = document.querySelector('.stage');
+const caption = document.querySelector('#caption');
+const related = document.querySelector('#related');
+const progress = document.querySelector('#progress');
+const slides = [
+  [3, 'Would you trust this voice?', 'Explore the Same Words study concept', '#voice', 6],
+  [2, 'How much of an expression is enough?', 'Explore Cue Lens', '/case-study/cue-lens/', 10],
+  [4, 'What can we understand without understanding the words?', 'Explore the research agenda', '/agenda/#dissertation', 3],
+  [1, 'What makes an interaction feel human?', 'Read the research questions', '#questions', 11.5],
+  [5, 'Can we communicate without speaking?', 'Explore future labs', '/agenda/#labs', 7],
+  [0, 'How do we decide what to do next?', 'Explore Cognition Lab', '/cognitive-experiments/', 2.5],
+  [6, 'When AI suggests our next move, who decides?', 'Read about advice taking', '/notes/#advice', 6]
+].map(([scene, question, link, href, still]) => ({
+  scene, question, link, href, still, duration: scene === 0 ? 13 : 15
+}));
+let index = 0, playing = !preference.matches, clock, previous, frame;
+function showSlide(position) {
+  index = (position + slides.length) % slides.length;
+  const slide = slides[index];
+  clock = playing ? 0.5 : slide.still;
+  document.querySelector('#question').textContent = slide.question;
+  related.textContent = slide.link;
+  related.href = slide.href;
+  progress.textContent = (index + 1) + ' / ' + slides.length;
+}
 function line(points, color, width = 2) {
   ctx.beginPath();
   points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
@@ -36,10 +60,8 @@ function draw() {
   ctx.lineCap='round';ctx.lineJoin='round';
   for(let x=12;x<830;x+=18)for(let y=32;y<395;y+=18)circle(x,y,.9,'#b34b68');
   line([[10,392],[810,392]],'#bd5d78',1);
-  const time = clock % 103;
-  const scene = time < 13 ? 0 : Math.min(6, 1 + Math.floor((time - 13) / 15));
-  const t = time - (scene ? 13 + (scene-1)*15 : 0);
-  const duration = scene === 0 ? 13 : 15;
+  const {scene, duration} = slides[index];
+  const t = clock;
   const description = [
     'A stick figure navigates an obstacle course.',
     'The imitation game, reimagined. A human asks a question across a divider. Three seated contestants answer and one transforms into a robot.',
@@ -48,7 +70,7 @@ function draw() {
   ][scene];
   if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description);
   ctx.save();
-  ctx.globalAlpha = Math.max(0, Math.min(1, t / .4, (duration - t) / .4));
+  ctx.globalAlpha = playing ? Math.min(1, (duration - t) / .4) : 1;
   if (scene === 0) obstacleCourse(t);
   else if (scene === 1) imitationGame(t);
   else if(scene===2) cueLens(t);
@@ -185,13 +207,46 @@ function cueLens(t) {
   }
   line([[155,298],[675,298]],'#a84160',3);
   line([[155,298],[155+520*phase,298]],pink,4);
-  label(t<12?'One performance, three ways to perceive it.':'Which emotion was the actor portraying?',415,368,26);
+  label('One performance, three ways to perceive it.',415,368,26);
 }
-function tick(now){if(previous!==undefined)clock+=Math.min(.1,(now-previous)/1000);previous=now;draw();frame=requestAnimationFrame(tick)}
-function refresh(){cancelAnimationFrame(frame);previous=undefined;draw();button.textContent=playing?'Ⅱ  Pause animation':'▷  Play animation';if(playing&&!document.hidden)frame=requestAnimationFrame(tick)}
-button.hidden=false;button.onclick=()=>{playing=!playing;refresh()};
-preference.addEventListener('change',()=>{playing=!preference.matches;refresh()});
-document.addEventListener('visibilitychange',refresh);new ResizeObserver(draw).observe(canvas);refresh();
+function tick(now) {
+  if (previous !== undefined) clock += Math.min(.1, (now - previous) / 1000);
+  previous = now;
+  if (clock >= slides[index].duration) showSlide(index + 1);
+  draw();
+  frame = requestAnimationFrame(tick);
+}
+function refresh() {
+  cancelAnimationFrame(frame);
+  previous = undefined;
+  caption.setAttribute('aria-live', playing ? 'off' : 'polite');
+  button.textContent = playing ? 'Pause' : 'Play';
+  button.setAttribute('aria-label', button.textContent + ' animation');
+  draw();
+  if (playing && !document.hidden) frame = requestAnimationFrame(tick);
+}
+function step(direction) {
+  playing = false;
+  caption.setAttribute('aria-live', 'polite');
+  showSlide(index + direction);
+  refresh();
+}
+document.querySelector('#prev').onclick = () => step(-1);
+document.querySelector('#next').onclick = () => step(1);
+button.onclick = () => { playing = !playing; refresh(); };
+function pauseForLink() {
+  if (playing) { playing = false; refresh(); }
+}
+related.addEventListener('focus', pauseForLink);
+related.addEventListener('pointerenter', pauseForLink);
+preference.addEventListener('change', () => {
+  if (preference.matches) step(0);
+});
+document.addEventListener('visibilitychange', refresh);
+gallery.hidden = false;
+showSlide(0);
+new ResizeObserver(draw).observe(canvas);
+refresh();
 
 function person(x,y,lean=0,stride=0){
   ctx.save();ctx.translate(x,y);ctx.rotate(lean);
@@ -203,24 +258,23 @@ function person(x,y,lean=0,stride=0){
 }
 function nextScene(scene,t){
   const u=Math.min(1,t/10);
-  const titles=['Would you change your answer?','Across the language barrier','The quiet cursor','The runner chooses'];
+  const titles=['Same Words','Across the language barrier','The quiet cursor','The runner chooses'];
   label(titles[scene-3],415,48,34);
   if(scene===3){
     if(t<4){
       person(235,300);label('My estimate: 52',246,340);
-      for(let j=0;j<57;j++)circle(390+(j*73%222),125+(j*59%133),4,pink);
+      for(let j=0;j<54;j++)circle(390+(j*73%222),125+(j*59%133),4,pink);
     }else{
       line([[415,80],[415,328]],pink);
       for(let side=0;side<2;side++){
         const x=205+side*420;
         const elapsed=t-4;
-        const phrase=elapsed<(side?3.8:1.3)?'My estimate':'My estimate is sixty dots.';
+        const phrase=elapsed<(side?3.8:1.3)?'My estimate':'My estimate is sixty.';
         panel(x-191,97,382,62,17,ink,ink);label(phrase,x,136,26,dark);
         person(x-51,284);line([[x-115,300],[x+115,300]],pink,4);
         for(const [offset,n] of [[-25,'52'],[83,'60']]){circle(x+offset,300,5,ink);label(n,x+offset,332,23)}
         line([[x-22,231],[x-12,253],[x-25,280]],ink,7);
       }
-      label('Would you move your mark?',415,380,28);
     }
   }else if(scene===4){
     person(195,309);person(624,309,-.12*u);
@@ -228,14 +282,12 @@ function nextScene(scene,t){
     const points=[];
     for(let i=0;i<=80*Math.min(1,(t%7.5)/3);i++)points.push([330+i*2.6,198+Math.sin(i/16)*(t<7.5?17:-34)]);
     line(points,pink,5);
-    label('What can we hear in words we don’t understand?',415,369,27);
   }else if(scene===5){
     seated(174,false,0);bubble(208,94,'•',79);
     panel(333,112,328,172,12,dark);line([[497,285],[497,314],[448,314],[545,314]],pink,5);
     circle(578,165,12,pink,false);
     const x=388+179*u,y=245-75*u;
     face([[x,y],[x+7,y+26],[x+13,y+17],[x+26,y+13]],ink);
-    label('How could we communicate without speaking?',415,370,27);
   }else{
     line([[41,308],[355,308],[675,162]],pink,6);
     line([[355,308],[740,335]],pink,6);
@@ -245,6 +297,5 @@ function nextScene(scene,t){
     const y=308+Math.max(0,x-355)*.07;
     ctx.save();ctx.globalAlpha*=Math.min(1,(15-t)/.65);
     person(x,y,t>6&&t<10?-.12:.12,t<5||t>10?8*Math.sin(t*9):0);ctx.restore();
-    label('When a system suggests the next move, who decides?',415,385,26);
   }
 }
