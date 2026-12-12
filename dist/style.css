@@ -48,3 +48,12 @@ h1,h2{text-wrap:balance}
 
 .portrait{float:right;width:min(300px,80vw);height:auto;border-radius:1rem;margin:.4rem 0 1.2rem 2rem;border:1px solid #74153738}
 @media(max-width:740px){.portrait{float:none;display:block;margin:0 0 1.2rem}}
+
+/* Homepage voice demo */
+.hero h1{font-size:clamp(3.2rem,6.3vw,7rem);text-wrap:balance}
+.listen{display:inline-flex;gap:.7rem;align-items:center;padding:.8rem 1.3rem;background:var(--white);color:var(--wine);font-weight:700;text-decoration:none;border-radius:2rem}
+.listen:hover,.listen:focus-visible{background:var(--rose)}
+.page-hero h1{overflow-wrap:anywhere}
+@media(max-width:420px){.page-hero h1{font-size:2.55rem}}
+
+@media(max-width:740px){.hero .stage{margin-top:1.25rem}}
