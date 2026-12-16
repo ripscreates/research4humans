@@ -12,6 +12,9 @@ Last reviewed: 2026-12-16 (program navigation and demos).
   Field notes opens /notes/, Contact opens /work-with-us/. Keep the shared
   header and r4-nav.css aligned with the standalone Cognition Lab source. Same Words embeds
   that CSS inline to preserve its offline, no-network policy.
+- Field notes (2026-12-16): update /notes/ and /notes/feed.xml together.
+  Keep existing anchors and feed GUIDs stable. RSS dates refer to site
+  entries. Load third-party players only after explicit visitor action.
 - SpeechBench lives at /speechbench/. Only the public aggregate pilot
   summaries and synthetic word calculator belong here. No dataset audio,
   transcripts, identifiers or individual clip results.

@@ -1,0 +1,24 @@
+.archive-heading, .episode-links {
+  display:flex; align-items:baseline; flex-wrap:wrap;
+  justify-content:space-between; gap:.6rem 1.4rem; max-width:54rem;
+}
+.archive-heading a {color:var(--wine); font-weight:650}
+.entries {max-width:54rem; margin:1rem 0; border-top:1px solid #74153745}
+.entries a {
+  display:grid; grid-template-columns:14rem 1fr auto; align-items:center;
+  gap:1rem; padding:1rem 0; border-bottom:1px solid #74153745; text-decoration:none;
+}
+.entries strong {font-size:1.25rem; line-height:1.25; letter-spacing:-.025em}
+.entries span {font:600 .82rem/1.4 ui-monospace,Menlo,monospace; color:var(--wine)}
+.entries a:is(:hover,:focus-visible) strong {text-decoration:underline; text-underline-offset:.2em}
+.page-main h2 {scroll-margin-top:2rem}
+.episode {max-width:43rem; margin-top:1.5rem}
+.episode iframe {display:block; width:100%; aspect-ratio:16/9; border:0; margin-bottom:1rem}
+#load-episode {position:static; background:var(--wine); color:var(--white); padding:.8rem 1.2rem; border:0; font:inherit; font-weight:650; border-radius:2rem}
+#load-episode:hover {background:#59132e}
+#load-episode:focus-visible {outline-color:var(--wine)}
+.episode-links {justify-content:flex-start}
+@media(max-width:690px) {
+  .entries a {grid-template-columns:1fr auto; gap:.3rem .7rem}
+  .entries b {grid-column:2; grid-row:1/3}
+}
