@@ -342,3 +342,8 @@
   .cs-cover { scroll-behavior: auto; }
   .cs-cover *, .cs-cover *::before, .cs-cover *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.trail {font: .93rem/1.55 system-ui,sans-serif; padding:1rem 0; display:flex; flex-wrap:wrap; gap:.5rem}
+.cs-footer, .csc-footer {flex-wrap:wrap; gap:1rem}
+.csc-tech-layout summary {cursor:pointer; font-weight:650; padding:.5rem 0}
+.csc-tech-layout summary:focus-visible {outline:2px solid;outline-offset:4px}

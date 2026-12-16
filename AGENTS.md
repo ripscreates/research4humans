@@ -132,7 +132,8 @@ Match the system of the page you are editing; don't half-unify in passing.
 - **Cognition Lab** (in `cog-experiments`): plum `#35134b`, lavender
   `#d8bced`, cream `#fffaf0`; Georgia + Inter/system sans; dark/light themes.
 
-Known inconsistencies to fix only in approved change sets: "Reviewer Portal" link label vs. rehearsal landing page.
+2026-12-16: Link to the protected study rehearsal only from the specialist
+readiness section. Keep the public case study and demo paths separate.
 
 ## Accessibility and privacy baselines
 
