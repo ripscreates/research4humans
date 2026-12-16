@@ -145,6 +145,7 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    summary {cursor:pointer; padding-block:.8rem; font-weight:650}
     .definition {font-size:1rem;line-height:1.5;margin:1.2rem 0 0}
     .hero h1 {line-height:1;letter-spacing:-.045em;font-size:clamp(2.35rem,7vw,5.5rem)}
     .score {flex-wrap:wrap}
@@ -173,15 +174,16 @@
       <div>
         <p class="eyebrow">SpeechBench · speech recognition demo</p>
         <h1 id="page-title">What did the recognizer hear?</h1>
+        <p>Built by <a href="/about/#bio">Ripley Jene Young</a>. A transcript can get every word right and still miss a hesitant pause. What does that mean for trusting a voice assistant?</p>
         <p class="hero-copy" data-simple-copy="This page shows how a speech tool turned a few clips into words. See the test results, try a made-up example, and learn the limits of these small tests." data-detailed-copy="Separate speech-recognition pilots, made easier to inspect. Compare aggregate results, try the scoring rule, and keep the size and limits of the evidence in view.">Separate speech-recognition pilots, made easier to inspect. Compare aggregate results, try the scoring rule, and keep the size and limits of the evidence in view.</p>
         <fieldset class="explanation-toggle" aria-describedby="toggle-note">
           <legend>Explanation style</legend>
           <div class="toggle-options">
-            <label class="toggle-option"><input type="radio" name="explanation-mode" value="simple"><span>Explain it simply</span></label>
-            <label class="toggle-option"><input type="radio" name="explanation-mode" value="detailed" checked><span>Research details</span></label>
+            <label class="toggle-option"><input type="radio" name="explanation-mode" value="simple" checked><span>Explain it simply</span></label>
+            <label class="toggle-option"><input type="radio" name="explanation-mode" value="detailed"><span>Research details</span></label>
           </div>
           <p class="toggle-note" id="toggle-note">Changes explanatory wording only; results, units, methods, and caveats stay the same. This switch does not save or send your choice.</p>
-          <span class="visually-hidden" id="explanation-mode-status" role="status" aria-live="polite">Research details mode selected.</span>
+          <span class="visually-hidden" id="explanation-mode-status" role="status" aria-live="polite">Simple explanation mode selected.</span>
         </fieldset>
         <div class="hero-actions">
           <a class="button" href="#baseline">Explore the baseline <span aria-hidden="true">↓</span></a>
@@ -263,7 +265,7 @@
         </article>
       </div>
       <div class="pilot-note" data-simple-copy="Do not compare CV17 and CV26 as if they were the same test: they use different datasets, models, and text-cleaning rules. The CV26 12 clips are included in the 50-clip run, so those runs overlap. This is a small British-English sample. It does not represent all English or rank models." data-detailed-copy="Interpretation boundary. The CV17 baseline above and these CV26 results are not directly comparable: dataset/release, model, and text normalization differ. Within CV26, the 12-clip pilot is the first 12 of the same deterministic ordering used for the 50-clip run, so the samples overlap and are not independent. This is a small British-English subset, not evidence about all English or a model ranking."><strong>Interpretation boundary.</strong> The CV17 baseline above and these CV26 results are not directly comparable: dataset/release, model, and text normalization differ. Within CV26, the 12-clip pilot is the first 12 of the same deterministic ordering used for the 50-clip run, so the samples overlap and are not independent. This is a small British-English subset, not evidence about all English or a model ranking.</div>
-      <p class="fine-print" data-simple-copy="The full CV26 archive (about 6.97 GiB) was downloaded, but only its official test split was used. The 50 clips were picked in a fixed, repeatable order. The archive files, audio, transcript table, and individual-clip results are not included in this demo." data-detailed-copy="Scope note: the access workflow downloaded the full CV26 archive (7,486,406,897 bytes; about 6.97 GiB). Only the official test split was extracted; 50 deterministically selected recordings were evaluated in the expanded run. The archive, audio, TSV, and per-clip results are excluded from this public demo.">Scope note: the access workflow downloaded the full CV26 archive (7,486,406,897 bytes; about 6.97 GiB). Only the official test split was extracted; 50 deterministically selected recordings were evaluated in the expanded run. The archive, audio, TSV, and per-clip results are excluded from this public demo.</p>
+      <details><summary>How the recordings were selected</summary><p class="fine-print" data-simple-copy="The full CV26 archive (about 6.97 GiB) was downloaded, but only its official test split was used. The 50 clips were picked in a fixed, repeatable order. The archive files, audio, transcript table, and individual-clip results are not included in this demo." data-detailed-copy="Scope note: the access workflow downloaded the full CV26 archive (7,486,406,897 bytes; about 6.97 GiB). Only the official test split was extracted; 50 deterministically selected recordings were evaluated in the expanded run. The archive, audio, TSV, and per-clip results are excluded from this public demo.">Scope note: the access workflow downloaded the full CV26 archive (7,486,406,897 bytes; about 6.97 GiB). Only the official test split was extracted; 50 deterministically selected recordings were evaluated in the expanded run. The archive, audio, TSV, and per-clip results are excluded from this public demo.</p></details>
     </section>
 
     <section class="section" id="calculator" aria-labelledby="calculator-title">
@@ -338,7 +340,7 @@
       const initialHypothesis = 'We listen to the human signal.';
       const copyElements = document.querySelectorAll('[data-simple-copy][data-detailed-copy]');
       const modeStatus = document.querySelector('#explanation-mode-status');
-      let explanationMode = 'detailed';
+      let explanationMode = 'simple';
       const percentLabel = () => explanationMode === 'simple' ? 'toy word error rate' : 'toy WER';
 
       const words = (text) => text.toLocaleLowerCase().replace(/[^\p{L}\p{N}'’-]+/gu, ' ').trim().split(/\s+/u).filter(Boolean);
