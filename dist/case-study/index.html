@@ -24,11 +24,25 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);f
 @media(max-width:640px){.top{align-items:flex-start;padding:17px 0}.top nav{gap:12px;font-size:12px}.hero{padding-top:70px}.shelf-head{align-items:flex-start;flex-direction:column;gap:4px}.card{grid-template-columns:1fr;gap:18px}.cta{white-space:normal}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
+<link rel="stylesheet" href="/r4-nav.css">
 </head>
 <body>
+<a class="r4-skip" href="#main">Skip to content</a>
+<header class="r4-header">
+  <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+  <nav aria-label="Main">
+    <a href="/agenda/">Research</a>
+    <a href="/agenda/#demos">Demos</a>
+    <a href="/notes/">Field notes</a>
+    <a href="/ethics/">Ethics</a>
+    <a href="/about/">About</a>
+    <a href="/work-with-us/">Contact</a>
+  </nav>
+</header>
+
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Research4Humans</a><nav aria-label="Site navigation"><a href="/">Home</a><a href="/#questions">Research questions</a></nav></header>
-<main>
+
+<main id="main"><nav aria-label="Breadcrumb"><a href="/agenda/">Research</a> / Case studies</nav>
 <section class="hero"><p class="eyebrow">Research4Humans · Case studies</p><h1>Research journeys, made visible.</h1><p class="lede">A growing collection of case studies about the questions, design decisions, and technical work behind human-centered research.</p></section>
 <section class="shelf" aria-labelledby="shelf-title"><div class="shelf-head"><h2 id="shelf-title">Available case studies</h2><span class="count">01 · now available</span></div>
 <a class="card" href="/case-study/cue-lens/"><div><span class="number">01 / Perception · Cue Lens Stage 1</span><h3>How much of an expression is enough?</h3><p>Follow the development of a study asking how people recognize an actor’s portrayed emotion from audio, silent video, or both as an expression unfolds.</p></div><span class="cta">Read the case study →</span></a>

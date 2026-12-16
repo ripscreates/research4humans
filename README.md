@@ -8,7 +8,7 @@ beyond the words themselves, and what that means for designing AI people can
 trust.**
 
 Founded and led by [Ripley Jene Young](https://www.linkedin.com/in/ripleyjene)
-— PhD student in Psychology (Media + Technology) at Fielding University, with
+— PhD student in Psychology (Media + Technology) at Fielding Graduate University, with
 an MA in Applied Media Psychology, an MBA, a computer science background, and
 20+ years across tech, corporate, and startups — Research4Humans is built to
 live beyond the dissertation and grow into a collaborative research lab. The
@@ -29,6 +29,8 @@ The work is organized in three pillars:
   [Cognitive Experiments lab](https://research4humans.com/cognitive-experiments/):
   eight interactive demonstrations of classic experiments in attention,
   perception, and memory.
+
+The [demo directory](https://research4humans.com/agenda/#demos) includes [SpeechBench](https://research4humans.com/speechbench/) and an external simulated wave playground.
 
 Growing labs under the program: the **Cognition Lab** (live), a **Sound &
 Speech Lab** (in development, informing Cue Lens and the dissertation), and a

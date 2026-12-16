@@ -6,7 +6,20 @@ conflicts with a newer instruction from Ripley, Ripley's instruction wins —
 and update this file in the same change set.
 
 Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
-Last reviewed: 2026-12-11 (project names and navigation).
+Last reviewed: 2026-12-16 (program navigation and demos).
+
+- Program header: Research opens /agenda/, Demos opens /agenda/#demos,
+  Field notes opens /notes/, Contact opens /work-with-us/. Keep the shared
+  header and r4-nav.css aligned with the standalone Cognition Lab source. Same Words embeds
+  that CSS inline to preserve its offline, no-network policy.
+- Field notes (2026-12-16): update /notes/ and /notes/feed.xml together.
+  Keep existing anchors and feed GUIDs stable. RSS dates refer to site
+  entries. Load third-party players only after explicit visitor action.
+- SpeechBench lives at /speechbench/. Only the public aggregate pilot
+  summaries and synthetic word calculator belong here. No dataset audio,
+  transcripts, identifiers or individual clip results.
+- The BCI Playground is an external educational simulation. Its signals
+  are synthetic. A working demo does not imply a running study.
 
 ## What this site is
 
@@ -106,7 +119,7 @@ the lens; retire "HCI-adjacent / HCI-relevant" hedging in new copy.
 
 ## Design systems (current state, 2026-12-10)
 
-Three visual systems coexist; unifying them is planned (P2), not yet done.
+The program header connects the three visual systems.
 Match the system of the page you are editing; don't half-unify in passing.
 
 - **Main site** (`dist/style.css`): wine/burgundy `#741537`, rose `#ffb4c5`,
@@ -119,7 +132,8 @@ Match the system of the page you are editing; don't half-unify in passing.
 - **Cognition Lab** (in `cog-experiments`): plum `#35134b`, lavender
   `#d8bced`, cream `#fffaf0`; Georgia + Inter/system sans; dark/light themes.
 
-Known inconsistencies to fix only in approved change sets: "Reviewer Portal" link label vs. rehearsal landing page; lab footer says "Prototype v0.2".
+2026-12-16: Link to the protected study rehearsal only from the specialist
+readiness section. Keep the public case study and demo paths separate.
 
 ## Accessibility and privacy baselines
 
