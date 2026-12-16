@@ -14,7 +14,7 @@ const slides = [
   [1, 'What makes an interaction feel human?', 'Read the research questions', '#questions', 11.5],
   [5, 'Can we communicate without speaking?', 'Explore the interactive demos', '/agenda/#demos', 7],
   [0, 'How do we decide what to do next?', 'Explore Cognition Lab', '/cognitive-experiments/', 2.5],
-  [6, 'When AI suggests our next move, who decides?', 'Read about advice taking', '/notes/#advice', 6]
+  [6, 'When AI suggests our next move, who decides?', 'Read about advice taking', '/notes/taking-advice/', 6]
 ].map(([scene, question, link, href, still]) => ({
   scene, question, link, href, still, duration: scene === 0 ? 13 : 15
 }));

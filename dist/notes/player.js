@@ -1,3 +1,11 @@
+// Preserve bookmarks to the original single-page methods notes.
+function openLegacyNote() {
+  const entry = document.getElementById(location.hash.slice(1));
+  if (entry?.matches('.entries a[id]')) location.replace(entry.href);
+}
+openLegacyNote();
+window.addEventListener('hashchange', openLegacyNote);
+
 const button = document.getElementById('load-episode');
 const player = document.getElementById('player');
 button.hidden = false;
