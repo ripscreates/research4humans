@@ -1,82 +1,46 @@
-# Research4Humans ✳
+# <img src="dist/images/r4h-figure.svg" alt="" width="32" height="32" align="absmiddle"> Research4Humans
 
-Welcome — we're glad you're here.
+**Would you change your answer if the same advice sounded more confident?**
 
-**Research4Humans is a human–AI interaction research program studying how
-people understand one another through expression — voice, face, and body —
-beyond the words themselves, and what that means for designing AI people can
-trust.**
+[Research4Humans](https://research4humans.com/) studies how voices, faces and gestures shape human judgment and what that means for designing AI people can trust. [Ripley Jene Young](https://research4humans.com/about/) founded and leads the program, bringing together human-computer interaction and media psychology.
 
-Founded and led by [Ripley Jene Young](https://www.linkedin.com/in/ripleyjene)
-— PhD student in Psychology (Media + Technology) at Fielding Graduate University, with
-an MA in Applied Media Psychology, an MBA, a computer science background, and
-20+ years across tech, corporate, and startups — Research4Humans is built to
-live beyond the dissertation and grow into a collaborative research lab. The
-long-term goal includes hosting and sponsoring other principal investigators
-running related, aligned studies.
+## Start with a two-minute demo
 
-The work is organized in three pillars:
+[**Try Same Words**](https://research4humans.com/same-words-different-weight/). Estimate how many dots you see, hear a second opinion or read the transcript, then decide whether to revise your guess. After you see the answer, compare two recordings of the same sentence in the same synthetic voice.
 
-- **Expression** — how tonality, face, and body carry meaning. Home of
-  [Cue Lens](https://research4humans.com/case-study/cue-lens/), our Stage 1
-  pilot study (IRB review in progress as of December 2026; not currently
-  recruiting).
-- **Trust & agency** — how expressive signals shape judgment and decisions,
-  especially when they come from machines. Try the
-  [Same Words voice demo](https://research4humans.com/same-words-different-weight/).
-- **Translation** — turning findings into design guidance, evaluation
-  methods, datasets, and public education, starting with the
-  [Cognitive Experiments lab](https://research4humans.com/cognitive-experiments/):
-  eight interactive demonstrations of classic experiments in attention,
-  perception, and memory.
+Two people can give advice the same weight, yet only one gets closer to the right answer. See why in [When does taking advice help?](https://research4humans.com/notes/taking-advice/)
 
-The [demo directory](https://research4humans.com/agenda/#demos) includes [SpeechBench](https://research4humans.com/speechbench/) and an external simulated wave playground.
+## Try another demo
 
-Growing labs under the program: the **Cognition Lab** (live), a **Sound &
-Speech Lab** (in development, informing Cue Lens and the dissertation), and a
-future **BCI Lab** (currently in dry-lab and AI-evaluation preparation).
+- **[SpeechBench](https://research4humans.com/speechbench/)**. [Change one word](https://research4humans.com/speechbench/#calculator) to see how transcript errors are scored, then explore results from small speech recognition pilots.
+- **[Cognition Lab](https://research4humans.com/cognitive-experiments/)**. Spot a change in a storefront scene in one of eight demos of attention, perception and memory.
+- **[BCI Playground](https://bcilab-wave-explorer.pentagonal-contraption.workers.dev/)**. Mix simulated waves and look for patterns in noise. This external demo uses no brain recordings.
 
-Fellow researchers, HCI/AI labs, and curious humans are all welcome here.
-For collaboration, speaking, or consulting inquiries, start at
-[Work with us](https://research4humans.com/work-with-us/) or write to
-[ripley@research4humans.com](mailto:ripley@research4humans.com). The fuller
-story lives on the site: [research agenda](https://research4humans.com/agenda/)
-· [about](https://research4humans.com/about/) ·
-[case studies](https://research4humans.com/case-study/).
+Trying a [public demo](https://research4humans.com/agenda/#demos) does not enroll you in a study. [See what stays in your browser](https://research4humans.com/ethics/).
 
----
+## Follow the research
+
+The [research agenda](https://research4humans.com/agenda/) connects expression, trust and AI design. For instance, how can a voice assistant convey uncertainty when it gives advice?
+
+**[Cue Lens](https://research4humans.com/case-study/cue-lens/)** asks how much of an actor’s performance people need to recognize a portrayed emotion. The [study design](https://research4humans.com/case-study/cue-lens/deeper-dive/) explains how the proposed pilot would compare voice alone, silent video and both together.
+
+**December 2026** · Cue Lens Stage 1 is in Institutional Review Board (IRB) review and is not recruiting. Same Words is a study concept with an educational demo.
+
+In [Field notes](https://research4humans.com/notes/), read [How long is half a sentence?](https://research4humans.com/notes/half-a-sentence/), listen to the podcast [Can a voice change your mind?](https://research4humans.com/notes/#episode-01), or [subscribe via RSS](https://research4humans.com/notes/feed.xml).
+
+## Work with us
+
+How would you compare two speakers who deliver the same line at different speeds? [Discuss a collaboration](https://research4humans.com/work-with-us/) or email [ripley@research4humans.com](mailto:ripley@research4humans.com) about speaking or consulting.
 
 ## About this repository
 
-This repo holds the public site, published with Cloudflare Pages from
-`dist/`. There is no build step — `dist/` is the deployable output. Anyone
-(human or AI agent) contributing here should read
-[AGENTS.md](AGENTS.md) first: canonical sources, public-repo safety rules,
-study-status facts, design systems, and the branch + PR workflow. The
-[design unification plan](docs/design-unification-plan.md) describes how the
-site's sections and labs converge on a shared shell with per-lab accents.
+Cloudflare Pages publishes [`dist/`](dist/) directly, with no build step. To preview the site at `http://127.0.0.1:8000/`, run this from the repository root.
 
-The public case-study pages are served from `dist/case-study/`. The
-case-study index is available at https://research4humans.com/case-study/,
-with Cue Lens at `/case-study/cue-lens/` and its deeper dive at
-`/case-study/cue-lens/deeper-dive/`. These pages document the research
-process only; the participant/reviewer portal, experiment code, media, and
-research records remain in private repositories.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
-The Cognitive Experiments learning lab is maintained in the canonical
-repository [ripscreates/cog-experiments](https://github.com/ripscreates/cog-experiments).
-Its static pages are synced to `dist/cognitive-experiments/` and served from:
-
-`https://research4humans.com/cognitive-experiments/`
-
-The private lab repository includes a GitHub Actions sync workflow. It uses
-an `R4H_SYNC_TOKEN` secret with Contents read/write access to this repository
-to keep the published copy current. The R4H copy is generated for hosting;
-edit the canonical lab repository — never `dist/cognitive-experiments/` here.
-
-## Analytics
-
-Cloudflare Web Analytics is enabled for the R4H Pages project. After the next
-deployment it reports page visits by URL, including each case-study and
-experiment page. It does not record the lab's custom browser events or task
-responses. Demo answers stay in the visitor's browser.
+- Read [AGENTS.md](AGENTS.md) before contributing. The [design plan](docs/design-unification-plan.md) describes the shared navigation and visual styles.
+- Cognition Lab syncs from the separate `ripscreates/cog-experiments` repository. Make changes there. The copy in `dist/cognitive-experiments/` is generated.
+- The [public case studies](https://research4humans.com/case-study/) document the research process. Study portals, experiment code, recordings and participant records remain private.
+- Cloudflare Web Analytics reports page visits. Demo answers and response times stay in the browser.
