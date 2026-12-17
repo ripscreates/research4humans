@@ -127,6 +127,10 @@ Match the system of the page you are editing; don't half-unify in passing.
   serif accent words, monospace eyebrows, green ✳ mark. Hero animation is a
   canvas stick-figure scene (`dist/course.js`) with a Pause button and
   `prefers-reduced-motion` respect — keep both.
+- **Site icon** (2026-12-16) uses the waist-up hero figure on burgundy.
+  Keep `dist/images/r4h-figure.svg`, the root multi-size `favicon.ico` and
+  `apple-touch-icon.png` in sync. Same Words embeds the SVG as a data URL
+  so the demo stays self-contained.
 - **Case studies** (`dist/case-study/`, `cue-lens.css`): paper `#f8f7f1`,
   ink `#20352f`, forest green `#345b4a` / `#26483c`, rust `#a96757`; Georgia.
 - **Cognition Lab** (in `cog-experiments`): plum `#35134b`, lavender
