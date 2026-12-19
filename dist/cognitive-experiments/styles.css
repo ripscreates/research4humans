@@ -190,4 +190,49 @@ html body :focus-visible {
 .change-learning-list li { margin: 5px 0; }
 @media (max-width: 650px) { .change-exit { width: 100%; } }
 
-@media (max-width: 380px) { .hero-art { overflow: hidden; } }
+/* Keep the rotated illustration inside its column, including at the two-column breakpoint. */
+.hero > * { min-width: 0; }
+.hero .eyebrow { flex-wrap: wrap; }
+.hero-art .art-orbit { max-width: 82%; }
+.hero-art::before { max-width: 100%; height: auto; aspect-ratio: 1; }
+@media (max-width: 650px) {
+  .hero h1 { font-size: clamp(40px, 13vw, 56px); }
+  .hero-art { min-height: 300px; }
+  .sticker-left { top: 25px; }
+  .sticker-right { bottom: 24px; }
+  .art-note { right: 10px; }
+  .art-smallprint { bottom: 0; }
+}
+
+.lab-tools, .lab-tools nav {display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px}
+.lab-tools {padding-block:12px; justify-content:space-between; border-bottom:1px solid currentColor}
+.lab-tools a {font-size:14px; text-underline-offset:4px; line-height:2.6}
+.lab-tools .theme-toggle {position:static; margin:0; min-width:44px; min-height:44px; justify-content:center; font-size:12px}
+@media (max-width:490px) {
+  .lab-tools,.lab-tools nav {gap:4px 10px}
+  .lab-tools a {font-size:13px}
+  .lab-tools .theme-toggle {width:44px; padding:0}
+  .lab-tools .theme-toggle-label {display:none}
+  .lab-tools .theme-toggle-icon {font-size:18px}
+  .study-grid {grid-template-columns:minmax(0,1fr)}
+  .card-copy {min-height:0}
+  .card-copy h3 {font-size:20px}
+}
+
+/* Match the program footer in both lab themes. */
+.r4-footer, .r4-footer .footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.2rem;
+}
+.r4-footer {
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.3rem, 5vw, 6rem);
+  background: #741537;
+  color: #fff9f5;
+  font: 16px/1.45 "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.r4-footer a { color: inherit; text-underline-offset: 4px; padding-block: .5rem; }
+.r4-footer .footer-meta { font-size: .88rem; color: #ffd3df; }

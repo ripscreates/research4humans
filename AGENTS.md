@@ -6,7 +6,7 @@ conflicts with a newer instruction from Ripley, Ripley's instruction wins —
 and update this file in the same change set.
 
 Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
-Last reviewed: 2026-12-16 (program navigation and demos).
+Last reviewed: 2026-12-18 (Cognition Lab publishing).
 
 - Program header: Research opens /agenda/, Demos opens /agenda/#demos,
   Field notes opens /notes/, Contact opens /work-with-us/. Keep the shared
@@ -53,7 +53,7 @@ publicity pushes without Ripley's explicit go.
 | Surface | Canonical source | Notes |
 | --- | --- | --- |
 | Main site (home, case studies, Same Words) | This repo, `dist/` | Published with Cloudflare Pages from `dist/`. There is no build step and no `wrangler.toml` in this repo; `dist/` IS the deployable output. |
-| Cognitive Experiments lab (`/cognitive-experiments/`) | Private repo `ripscreates/cog-experiments`, `site/` | A GitHub Actions workflow syncs `site/` into this repo's `dist/cognitive-experiments/` on every push to its `main`. NEVER edit `dist/cognitive-experiments/` in this repo — the sync will overwrite it. Lab changes go in `cog-experiments`. |
+| Cognition Lab (`/cognitive-experiments/`) | Private repo `ripscreates/cog-experiments`, `site/` | NEVER hand-edit `dist/cognitive-experiments/`. Make all changes in the canonical lab. Check that the sync step ran after a source merge. The workflow can report success while skipping publication if its credential is unavailable. For a deployment PR, export only the committed `site/` tree and verify the generated copy matches it exactly. |
 | Cue Lens participant / reviewer portals, experiment code, stimuli, research records | Separate private repos | Not in this repo, by design. Do not copy portal code, RAVDESS stimuli, participant data, or research records into this public repo. |
 | Ripley's portfolio | `ripscreates.github.io/research` | Linked from About. Person-level credibility currently lives there; the plan is to bring the essentials on-domain (see roadmap). |
 

@@ -61,9 +61,9 @@
     state.done = false;
     const section = shell();
     const panel = el('div', 'sp-panel');
-    const lead = el('p', 'sp-lead', 'You will see a prime word followed by a target. Decide whether the target is a real English word.');
-    const details = el('p', 'sp-copy', 'Use the “Word” or “Nonword” button, or press W or N. Please respond as soon as you can while remaining accurate. Trials are mixed and shuffled.');
-    const note = el('p', 'sp-note', 'This is a small educational demonstration, not a diagnostic test. Browser timing is approximate and can vary with device, display, focus, and input delay. Responses stay in this page and are not saved.');
+    const lead = el('p', 'sp-lead', 'The first word is the prime. The second is the target. If you see PENCIL then PAPER, decide whether PAPER is a real English word.');
+    const details = el('p', 'sp-copy', 'Choose Word (W) for PAPER or Nonword (N) for a made-up string like FLIRP. Answer as quickly and accurately as you can.');
+    const note = el('p', 'sp-note', 'Timing is approximate. Your device, screen, browser focus and input can affect it. Answers stay in this page.');
     panel.append(lead, details, note);
     if (message) panel.append(el('p', 'sp-status', message));
     const actions = el('div', 'sp-actions');

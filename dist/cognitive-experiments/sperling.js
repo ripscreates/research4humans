@@ -17,8 +17,8 @@
         <section class="sp-stage" data-stage="ready" aria-labelledby="sp-ready-title">
           <h2 id="sp-ready-title">How it works</h2>
           <ol class="sp-steps">
-            <li>First, report as many letters as you can from the whole grid.</li>
-            <li>Then see a different grid; a row cue appears only after it disappears.</li>
+            <li><strong>Whole report.</strong> Enter all the letters you remember from the first grid.</li>
+            <li><strong>Partial report.</strong> After the next grid disappears, a cue tells you which single row to report.</li>
           </ol>
           <p class="sp-caution"><strong>Timing note:</strong> the visual grid is requested for about 150 ms, but actual display timing varies across browsers, devices and refresh rates. This is not a precision timing instrument.</p>
           <fieldset class="sp-mode">
