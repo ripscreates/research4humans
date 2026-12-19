@@ -1,0 +1,32 @@
+/* Program navigation, also distributed with the standalone Cognition Lab. */
+.r4-header {
+  box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; gap:8px 22px; margin:0; max-width:none;
+  min-height:76px; padding:12px clamp(18px,5vw,96px);
+  background:#741537; color:#fff9f5; border-bottom:1px solid #ffffff60;
+  font:16px/1.45 "Helvetica Neue",Arial,sans-serif;
+}
+.r4-header .r4-home {
+  display:inline-flex; align-items:center; gap:8px; color:inherit;
+  font-size:22px; font-weight:750; letter-spacing:-.05em; text-decoration:none;
+}
+.r4-home span {color:#ffb4c5; font-size:30px; line-height:1}
+.r4-header nav {display:flex; align-items:center; gap:2px clamp(12px,2.2vw,38px); flex-wrap:wrap}
+.r4-header nav a {
+  display:inline-flex; align-items:center; min-height:40px; color:inherit;
+  font:400 15px/1.35 "Helvetica Neue",Arial,sans-serif; text-decoration:none;
+}
+.r4-header nav a:is(:hover,:focus-visible,[aria-current]) {text-decoration:underline; text-underline-offset:5px}
+.r4-header a:focus-visible,.r4-skip:focus {outline:3px solid #ffb4c5; outline-offset:3px}
+.r4-skip {position:absolute; left:12px; top:-200px; padding:10px; background:#741537; color:#fff9f5; z-index:50}
+.r4-skip:focus {top:10px}
+@media(max-width:840px) {
+  .r4-header {padding-block:12px 6px; gap:5px}
+  .r4-header nav {width:100%; justify-content:space-between; gap:0 10px}
+  .r4-header nav a {font-size:clamp(13px,3.65vw,15px); min-height:42px}
+  .r4-header .r4-home {font-size:20px}
+}
+@media(max-width:425px) {
+  .r4-header nav {display:grid; grid-template-columns:repeat(3,1fr); gap:0 8px}
+  .r4-header nav a {font-size:14px; min-height:38px}
+}

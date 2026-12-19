@@ -59,8 +59,8 @@
     const section = shell();
     const panel = el('div', 'sr-panel');
     panel.append(
-      el('p', 'sr-lead', 'Study a short list of objects. After the list disappears, select every item you remember seeing.'),
-      el('p', 'sr-copy', 'The standard list is shown for 15 seconds, then hidden before the choices appear. There is no time limit for making your choices.')
+      el('p', 'sr-lead', 'Read a short list. Once it disappears, pick the objects you saw from a set of choices. This tests recognition. Free recall would mean naming them without choices.'),
+      el('p', 'sr-copy', 'Take as long as you need to choose.')
     );
     const durationChoice = document.createElement('fieldset');
     durationChoice.className = 'sr-fieldset sr-duration-choice';
@@ -81,7 +81,7 @@
     durationChoice.append(durationLegend, standardLabel, extendedLabel);
     panel.append(
       durationChoice,
-      el('p', 'sr-note', 'The 30-second extension changes the task. Its results are labeled and should be analyzed separately, not pooled or directly compared with the standard 15-second mode. This is an educational activity, not a diagnostic test; responses stay in this page and are not saved.')
+      el('p', 'sr-note', 'Extra time changes the task. Keep the two modes separate when interpreting scores. Your answers stay in this page.')
     );
     if (message) panel.append(el('p', 'sr-status', message));
     const actions = el('div', 'sr-actions');

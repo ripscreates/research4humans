@@ -1,10 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#35134b"><meta name="description" content="A scene flickers. Can you catch what changed? An interactive learning demo from Research4Humans."><title>Change blindness — Research4Humans Cognition Lab</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="experiment.css"><script src="shared.js" defer></script><script src="change-blindness.js" defer></script></head>
-<body class="experiment-page" data-experiment="change-blindness"><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><a class="wordmark" href="index.html" aria-label="Research4Humans Cognition Lab home"><span class="wordmark-mark" aria-hidden="true">R4</span><span>Research<span class="wordmark-light">4Humans</span></span></a><nav class="topnav" aria-label="Main navigation"><a href="index.html#studies">All studies</a><a href="index.html#about">About</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><a class="top-link" href="https://research4humans.com" target="_blank" rel="noreferrer">Research4Humans <span aria-hidden="true">↗</span></a></header>
-<main id="main" class="experiment-shell"><a class="back-link" href="index.html#studies">← All studies</a><div class="experiment-intro"><div><p class="eyebrow experiment-eyebrow">03 / PERCEPTION / COGNITION LAB</p><h1 id="change-title">Change blindness</h1><p class="experiment-lede">A scene flickers. Can you catch what changed?</p></div><span class="experiment-duration">3 scenes · about 1 minute</span></div>      <article class="demo-panel" id="demo-change" aria-labelledby="change-title">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#35134b"><meta name="description" content="A scene flickers. Can you catch what changed? An interactive learning demo from Research4Humans."><title>Change blindness | Research4Humans Cognition Lab</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="experiment.css"><script src="shared.js" defer></script><script src="change-blindness.js" defer></script><link rel="stylesheet" href="r4-nav.css">
+</head>
+<body class="experiment-page" data-experiment="change-blindness"><a class="skip-link" href="#main">Skip to content</a><header class="r4-header">
+  <a class="r4-home" href="https://research4humans.com/"><span aria-hidden="true">✳</span> Research4Humans</a>
+  <nav aria-label="Main">
+    <a href="https://research4humans.com/agenda/">Research</a>
+    <a href="https://research4humans.com/agenda/#demos">Demos</a>
+    <a href="https://research4humans.com/notes/">Field notes</a>
+    <a href="https://research4humans.com/ethics/">Ethics</a>
+    <a href="https://research4humans.com/about/">About</a>
+    <a href="https://research4humans.com/work-with-us/">Contact</a>
+  </nav>
+</header>
+<div class="lab-tools shell"><nav aria-label="Cognition Lab"><a href="index.html">Cognition Lab</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button></div>
+<main id="main" class="experiment-shell"><a class="back-link" href="index.html#studies">← All demos</a><div class="experiment-intro"><div><p class="eyebrow experiment-eyebrow">03 / PERCEPTION / COGNITION LAB</p><h1 id="change-title">Change blindness</h1><p class="experiment-lede">A scene flickers. Can you catch what changed?</p></div><span class="experiment-duration">3 scenes · about 1 minute</span></div>      <article class="demo-panel" id="demo-change" aria-labelledby="change-title">
         
         <div class="task-screen change-screen" id="change-screen">
-          <div class="task-ready" id="change-ready"><span class="ready-glyph ready-glyph-eye" aria-hidden="true">◉</span><div><strong>Look closely at the whole scene.</strong><p>A brief blank interrupts the image. Watch the storefront and pick the detail that changes.</p><p class="change-motion-warning" id="change-motion-warning" role="alert" hidden>Reduced motion is enabled. This scored visual task repeatedly alternates the scene with brief blank interruptions, so it is paused by default. You can choose the explicit motion override, or read the non-scored text alternative.</p></div><div class="task-ready-actions"><button class="button button-purple" id="change-start" type="button">Start the scenes <span aria-hidden="true">→</span></button><button class="button button-purple" id="change-start-anyway" type="button" hidden>Run the animated task anyway</button><button class="button button-lime" id="change-learning-open" type="button">Read non-scored text alternative</button></div></div>
+          <div class="task-ready" id="change-ready"><span class="ready-glyph ready-glyph-eye" aria-hidden="true">◉</span><div><strong>Look closely at the whole scene.</strong><p>A brief blank interrupts the image. Watch the storefront and pick the detail that changes.</p><p class="change-motion-warning" id="change-motion-warning" role="alert" hidden>Reduced motion is on. The scene repeatedly flashes on and off. It stays paused unless you allow flicker. Read the text version to avoid flashing.</p></div><div class="task-ready-actions"><button class="button button-purple" id="change-start" type="button">Start flickering scenes <span aria-hidden="true">→</span></button><button class="button button-purple" id="change-start-anyway" type="button" hidden>Allow flicker and start</button><button class="button button-lime" id="change-learning-open" type="button">Read instead (unscored)</button></div></div>
           <section class="learning-alternative" id="change-learning" aria-labelledby="change-learning-title" hidden><h3 id="change-learning-title" tabindex="-1">Non-scored text alternative</h3><p class="learning-alternative-note">This version does not show the flickering storefront, collect responses, or measure reaction time. It explains the three changes in words:</p><ol class="change-learning-list"><li>The small flower planter disappears.</li><li>The awning changes from purple to yellow.</li><li>The door sign changes from “OPEN” to “CLOSED.”</li></ol><p class="learning-alternative-note">Brief interruptions can make a change harder to notice than expected. This text walkthrough is not a task result.</p><button class="button button-purple" id="change-learning-return" type="button">Back to task choices</button></section>
           <div class="change-play" id="change-play" hidden>
             <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true"><span id="change-round-label">SCENE 1 OF 3</span><span id="change-score-label">0 found</span></div><div class="progress-track"><span id="change-progress-bar"></span></div>
@@ -32,4 +44,15 @@
           <div class="task-result" id="change-results" hidden aria-live="polite"></div>
         </div>
         <p class="demo-method"><strong>What’s happening?</strong> A brief interruption makes scene changes harder to spot than we expect. Attention helps build a useful view of the world—but not a perfect photographic copy.</p>
-      </article><p class="experiment-note">✳ &nbsp;A short learning demo, not a diagnostic or validated test. Your responses and timing stay in this browser; no analytics service is connected.</p><a class="experiment-next" href="index.html#studies">Explore another study <span aria-hidden="true">↗</span></a></main><footer class="experiment-footer"><span>Research4Humans · Cognition Lab</span><a href="index.html#studies">All studies ↑</a></footer></body></html>
+      </article><p class="experiment-note">✳ &nbsp;This learning demo does not diagnose a condition or enroll you in research. Your answers and response times stay in this browser. <a href="https://research4humans.com/ethics/">Demo privacy</a></p><a class="experiment-next" href="index.html#studies">Explore another demo <span aria-hidden="true">↗</span></a></main>
+<footer class="r4-footer">
+  <span>Research4Humans</span>
+  <span class="footer-links">
+    <a href="mailto:ripley@research4humans.com">ripley@research4humans.com</a>
+    <a href="https://research4humans.com/about/">About</a>
+    <a href="https://research4humans.com/work-with-us/">Contact</a>
+    <a href="#main">Back to top</a>
+  </span>
+  <span class="footer-meta">Last updated December 2026</span>
+</footer>
+</body></html>

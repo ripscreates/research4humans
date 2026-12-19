@@ -4,34 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#35134b">
-  <meta name="description" content="Eight short, playful experiments that make cognitive science easier to see and feel.">
-  <title>Cognitive Experiments — Research4Humans</title>
+  <meta name="description" content="Eight short, playful demos that make cognitive science easier to see and feel.">
+  <title>Cognition Lab | Research4Humans</title>
   <link rel="stylesheet" href="styles.css">
   <script src="shared.js" defer></script>
+<link rel="stylesheet" href="r4-nav.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="Research4Humans, home"><span class="wordmark-mark" aria-hidden="true">R4</span><span>Research<span class="wordmark-light">4Humans</span></span></a>
-    <nav class="topnav" aria-label="Main navigation">
-      <a href="#studies">Studies</a>
-      <a href="#questions">Questions</a>
-      <a href="#about">About</a>
-    </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true">
+  <header class="r4-header">
+  <a class="r4-home" href="https://research4humans.com/"><span aria-hidden="true">✳</span> Research4Humans</a>
+  <nav aria-label="Main">
+    <a href="https://research4humans.com/agenda/">Research</a>
+    <a href="https://research4humans.com/agenda/#demos">Demos</a>
+    <a href="https://research4humans.com/notes/">Field notes</a>
+    <a href="https://research4humans.com/ethics/">Ethics</a>
+    <a href="https://research4humans.com/about/">About</a>
+    <a href="https://research4humans.com/work-with-us/">Contact</a>
+  </nav>
+</header>
+<div class="lab-tools shell"><nav aria-label="Cognition Lab"><a href="#studies">All eight</a><a href="#questions">Questions</a><a href="#about">About the lab</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true">
       <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>
-    </button>
-    <a class="top-link" href="https://research4humans.com" target="_blank" rel="noreferrer">Research4Humans <span aria-hidden="true">↗</span></a>
-  </header>
+    </button></div>
 
   <main id="main">
     <section class="hero shell" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> COGNITION LAB <span class="eyebrow-divider">/</span> INTERACTIVE EXPLORATIONS</p>
-        <h1 id="hero-title">Small experiments.<br><em>Big questions.</em></h1>
-        <p class="hero-lede">Your mind is always making predictions. These quick studies let you catch it in the act—from the words you read to the details you miss.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> COGNITION LAB <span class="eyebrow-divider">/</span> INTERACTIVE DEMOS</p>
+        <h1 id="hero-title">Small demos.<br><em>Big questions.</em></h1>
+        <p class="hero-lede">Your mind is always making predictions. These quick demos let you catch it in the act, from the words you read to the details you miss.</p>
         <div class="hero-actions">
-          <a class="button button-lime" href="#studies">Explore the studies <span aria-hidden="true">↓</span></a>
+          <a class="button button-lime" href="#studies">Explore the demos <span aria-hidden="true">↓</span></a>
           <span class="hero-note"><span aria-hidden="true">◷</span> 8 demos ready · explore at your own pace</span>
         </div>
       </div>
@@ -53,8 +56,8 @@
 
     <section class="studies-section shell" id="studies" aria-labelledby="studies-title">
       <div class="section-heading">
-        <div><p class="eyebrow eyebrow-light">PICK A STUDY</p><h2 id="studies-title">A little science, <em>hands-on.</em></h2></div>
-        <p class="section-intro">Choose a card to open a short, hands-on exploration. Each study has its own page.</p>
+        <div><p class="eyebrow eyebrow-light">PICK A DEMO</p><h2 id="studies-title">A little science, <em>hands-on.</em></h2></div>
+        <p class="section-intro">Choose a demo. Each one opens on its own page.</p>
       </div>
 
       <div class="study-grid" id="study-grid">
@@ -63,8 +66,8 @@
           <div class="card-copy"><div class="card-meta"><span>ATTENTION</span><span class="live-status"><i></i> TRY IT</span></div><h3>Stroop effect</h3><p>Can you ignore a word and name its ink?</p><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="study-card is-live" href="inattentional-blindness.html" data-study="inattentional-blindness">
-          <div class="snapshot snapshot-attention" aria-hidden="true"><span class="snapshot-tag">THE GORILLA TEST</span><div class="court-line"></div><span class="ball ball-one"></span><span class="player player-one"></span><span class="player player-two"></span><span class="unexpected">?</span><span class="snapshot-counter">COUNT THE PASSES</span></div>
-          <div class="card-copy"><div class="card-meta"><span>ATTENTION</span><span class="live-status"><i></i> TRY IT</span></div><h3>Inattentional blindness</h3><p>What do you miss while you focus?</p><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="snapshot snapshot-attention" aria-hidden="true"><span class="snapshot-tag">PASS COUNT</span><div class="court-line"></div><span class="ball ball-one"></span><span class="player player-one"></span><span class="player player-two"></span><span class="unexpected">?</span><span class="snapshot-counter">COUNT THE PASSES</span></div>
+          <div class="card-copy"><div class="card-meta"><span>ATTENTION</span><span class="live-status"><i></i> TRY IT</span></div><h3>Count the passes</h3><p>Follow the ball across the court.</p><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="study-card is-live" href="change-blindness.html" data-study="change-blindness" data-active="true" aria-label="Try the Change blindness demo">
           <div class="snapshot snapshot-change" aria-hidden="true"><span class="snapshot-tag">LIVE DEMO</span><span class="mini-store"><i class="store-roof"></i><i class="store-window"></i><i class="store-door"></i><i class="store-pot"></i></span><span class="flicker-label">A · blink · B</span><span class="snapshot-counter">SPOT THE CHANGE</span></div>
@@ -80,7 +83,7 @@
         </a>
         <a class="study-card is-live" href="schema-recall.html" data-study="schema-recall">
           <div class="snapshot snapshot-schema" aria-hidden="true"><span class="snapshot-tag">A FAMILIAR ROOM</span><div class="schema-room"><i class="room-cabinet"></i><i class="room-table"></i><i class="room-cup">◡</i><i class="room-question">?</i></div><span class="snapshot-counter">WHAT WAS REALLY THERE?</span></div>
-          <div class="card-copy"><div class="card-meta"><span>MEMORY</span><span class="live-status"><i></i> TRY IT</span></div><h3>Schema-guided recall</h3><p>Can expectation rewrite a memory?</p><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="card-copy"><div class="card-meta"><span>MEMORY</span><span class="live-status"><i></i> TRY IT</span></div><h3>Schema-guided recognition</h3><p>Can expectation rewrite a memory?</p><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
         <a class="study-card is-live" href="kanizsa.html" data-study="kanizsa">
           <div class="snapshot snapshot-kanizsa" aria-hidden="true"><span class="snapshot-tag">ILLUSORY EDGES</span><span class="kanizsa-disc disc-a"></span><span class="kanizsa-disc disc-b"></span><span class="kanizsa-disc disc-c"></span><span class="phantom-triangle"></span><span class="snapshot-counter">THE MIND FILLS THE GAP</span></div>
@@ -92,20 +95,29 @@
         </a>
         <article class="study-card more-card" aria-label="More experiments coming soon">
           <div class="more-snapshot" aria-hidden="true"><span class="more-spark spark-one">✳</span><span class="more-spark spark-two">✦</span><span class="more-ellipsis">···</span><span class="more-count">NEXT ROUND</span></div>
-          <div class="card-copy"><div class="card-meta"><span>THE NEXT QUESTION</span><span class="coming-status">IN THE WORKS</span></div><h3>More studies ahead</h3><p>One small question can open a bigger door.</p><span class="card-arrow" aria-hidden="true">✳</span></div>
+          <div class="card-copy"><div class="card-meta"><span>THE NEXT QUESTION</span><span class="coming-status">IN THE WORKS</span></div><h3>More demos ahead</h3><p>One small question can open a bigger door.</p><span class="card-arrow" aria-hidden="true">✳</span></div>
         </article>
       </div>
-      <p class="grid-footnote"><span aria-hidden="true">✳</span> These are learning demos, not research participation or diagnostic tests. Your task answers and scores stay in your browser and are not used as Cue Lens research data. If page-visit analytics are enabled for Research4Humans, they do not include your task responses.</p>
+      <p class="grid-footnote"><span aria-hidden="true">✳</span> These are learning demos, not research participation or diagnostic tests. Your task answers and scores stay in your browser and are not used as Cue Lens research data. Page analytics do not include your task responses. <a href="https://research4humans.com/ethics/">Demo privacy</a></p>
     </section>
 
 <section class="about-band shell" id="about" aria-labelledby="about-title">
-      <div><p class="eyebrow eyebrow-light">A RESEARCH4HUMANS SIDE PROJECT</p><h2 id="about-title">Curiosity is a <em>good first instrument.</em></h2></div>
+      <div><p class="eyebrow eyebrow-light">ABOUT COGNITION LAB</p><h2 id="about-title">Curiosity is a <em>good first instrument.</em></h2></div>
       <p>Research4Humans explores how people perceive, remember, communicate, and decide. These small experiments turn classic ideas into something you can experience for yourself.</p>
-      <a class="button button-outline" href="https://research4humans.com" target="_blank" rel="noreferrer">Visit the main site <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline" href="https://research4humans.com/notes/">Read Field notes <span aria-hidden="true">→</span></a>
     </section>
   </main>
+<footer class="r4-footer">
+  <span>Research4Humans</span>
+  <span class="footer-links">
+    <a href="mailto:ripley@research4humans.com">ripley@research4humans.com</a>
+    <a href="https://research4humans.com/about/">About</a>
+    <a href="https://research4humans.com/work-with-us/">Contact</a>
+    <a href="#main">Back to top</a>
+  </span>
+  <span class="footer-meta">Last updated December 2026</span>
+</footer>
 
-  <footer class="footer shell"><a class="wordmark footer-wordmark" href="#top"><span class="wordmark-mark" aria-hidden="true">R4</span><span>Research<span class="wordmark-light">4Humans</span></span></a><p>Small studies, open questions. <span>Prototype · v0.2</span></p><a href="#top" class="back-top">Back to top ↑</a></footer>
 
 </body>
 </html>

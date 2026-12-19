@@ -11,7 +11,7 @@
     <div class="ib-app" aria-labelledby="ib-title">
       <header class="ib-heading">
         <p class="ib-kicker">ATTENTION · A SHORT DEMONSTRATION</p>
-        <h1 id="ib-title">Count the passes.</h1>
+        <h2 id="ib-title">Count the passes.</h2>
         <p class="ib-lede">Keep track of the ball’s passes. When the brief scene ends, estimate how many you counted.</p>
       </header>
       <div class="ib-card">
@@ -29,7 +29,7 @@
         <section class="ib-stage" data-stage="learning" aria-labelledby="ib-learning-title" hidden>
           <p class="ib-kicker">LEARNING ALTERNATIVE · NOT SCORED</p>
           <h2 id="ib-learning-title" tabindex="-1">Selective attention in words</h2>
-          <p class="ib-copy">A visual version asks you to count ball passes while an unexpected kite crosses the court. Focusing on the pass-counting task can make the extra event easier to miss. This text explanation does not show a scene, collect an answer, or measure response time.</p>
+          <p class="ib-copy">Inattentional blindness is missing something visible while focused on another task. This demo asks you to count ball passes while an unexpected kite crosses the court. Focusing on the pass-counting task can make the extra event easier to miss. This text explanation does not show a scene, collect an answer, or measure response time.</p>
           <button class="ib-button ib-primary" type="button" data-action="learning-return">Back to task choices</button>
         </section>
 
@@ -78,10 +78,10 @@
           <p class="ib-kicker">THE REVEAL</p>
           <h2 id="ib-result-title">A little more was happening.</h2>
           <div class="ib-result-count" data-result-count></div>
-          <p class="ib-event"><strong>The unexpected event:</strong> A dark-gray, diamond-shaped kite crossed the court from left to right, behind the players.</p>
-          <p class="ib-copy">When attention is focused on a task, a visible event can go unnoticed. That’s one example of inattentional blindness—not proof that anyone has poor attention. The pass count in this small demo was <strong>8</strong>.</p>
+          <p class="ib-event"><strong>Inattentional blindness.</strong> A dark gray kite crossed the court from left to right behind the players.</p>
+          <p class="ib-copy">The players completed <strong>8 passes</strong>. Focusing on the ball can make it easy to miss the kite.</p>
           <p class="ib-curiosity">Curiosity prompt: what else might you notice if you watched the scene with a different goal?</p>
-          <p class="ib-caveat">This is an original, simplified learning activity—not a literal reproduction of the famous gorilla study and not a diagnostic test. It has a small, fixed scene; display size, viewing conditions and individual experience vary. Repeating it changes the experience because you now know an unexpected event may occur.</p>
+          <p class="ib-caveat">This short demo cannot assess your attention. Screen size and viewing conditions can affect what you notice. On a second try, you already know what to look for.</p>
           <button class="ib-button ib-primary" type="button" data-action="again">Try again <span aria-hidden="true">↻</span></button>
         </section>
       </div>

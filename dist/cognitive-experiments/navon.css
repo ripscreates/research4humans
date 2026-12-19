@@ -62,3 +62,9 @@ body[data-experiment="navon"] [hidden] { display: none !important; }
 .navon-learning-example { padding: 12px 14px; border-left: 3px solid #704488; border-radius: 0 7px 7px 0; background: #f2eaf5; color: #44364d !important; }
 .navon-button:focus-visible, .navon-choice:focus-visible { outline: 3px solid #17141b; outline-offset: 3px; box-shadow: 0 0 0 6px #ffdc55; }
 .navon-choice[aria-disabled="true"] { cursor: default; opacity: .58; }
+
+.navon-button:not(.navon-primary) {
+  background:var(--navon-paper); color:var(--navon-plum);
+  padding:10px 20px; border:1px solid var(--navon-plum);
+}
+.navon-button:not(.navon-primary):hover {background:#f0e5f7}
