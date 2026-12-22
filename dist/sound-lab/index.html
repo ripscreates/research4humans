@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en" data-reading-mode="academic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sound-Lab is the audio and speech research hub for Research4Humans, connecting SpeechBench, Signal Show, Same Words, and Cue Lens.">
+  <meta property="og:title" content="Sound-Lab | Research4Humans">
+  <meta property="og:description" content="Audio and speech research hub exploring how vocal cues carry meaning and where speech AI flattens them.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:url" content="https://research4humans.com/sound-lab/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <title>Sound-Lab | Research4Humans</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dept-sound">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="r4-header">
+  <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+  <nav aria-label="Main">
+    <a href="/agenda/">Research</a>
+    <a href="/agenda/#demos" aria-current="page">Demos</a>
+    <a href="/notes/">Field notes</a>
+    <a href="/ethics/">Ethics</a>
+    <a href="/about/">About</a>
+    <a href="/work-with-us/">Contact</a>
+  </nav>
+</header>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge" aria-hidden="true">R4H</span>
+        <span class="brand-text">
+          <span class="brand-root">Research4Humans</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-lab">Sound-Lab</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./index.html" aria-current="page">Sound-Lab</a>
+        <a href="/speechbench/lab/">SpeechBench</a>
+        <a href="/signal-show/">Signal Show</a>
+        <a href="/motion-trace-lab/">Motion-Trace Lab</a>
+        <a href="#branches">All Labs</a>
+      </nav>
+      <div class="mode-toggle-wrap" role="group" aria-label="Choose reading level">
+        <button type="button" class="mode-btn" data-set-mode="academic" aria-pressed="true">Researcher</button>
+        <button type="button" class="mode-btn" data-set-mode="eli5" aria-pressed="false">Explain Like I’m 5</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="eli5-banner" role="status">
+    <div class="container eli5-banner-inner">
+      <span><strong>Plain-Language Mode is ON:</strong> Everyday explanations without heavy jargon, backed by the same real science and measured audio!</span>
+      <button type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" data-set-mode="academic">Switch to Researcher terms</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero hero-ambient">
+      <div class="geo-orb geo-orb-1" aria-hidden="true"></div>
+      <div class="geo-orb geo-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-meta">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span data-eli5="Research4Humans Sound &amp; Voice Lab · Local-First · No Tracking">Research4Humans Audio &amp; Speech Department · Ripley Jene Young</span>
+          </p>
+          <h1 data-eli5="How your voice tells a story beyond words, and what AI accidentally erases">How observable vocal cues carry meaning, and where speech AI flattens them</h1>
+          <p class="hero-lede" data-eli5="When a friend says “You’ve got this” in a warm, slow voice, you feel safe. If they rush it like a bored robot, the exact same words feel totally different! Sound-Lab explores how humans hear rhythm, tone, and tiny puffs of air, and tests where computer voice tools miss the point.">
+            Sound-Lab is the audio and speech research hub for Research4Humans. It brings together acoustic perception studies, machine-mediation benchmarks, and cultural-dialogue inquiries grounded in directly measured physical signals and transparent human evaluation protocols.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/speechbench/lab/" data-eli5="Open SpeechBench (Sound &amp; AI Tests)">Explore SpeechBench</a>
+            <a class="btn btn-accent" href="/signal-show/" data-eli5="Try Signal Show (Voice &amp; Trust)">Explore Signal Show Inquiry</a>
+            <a class="btn btn-secondary" href="#protocol" data-eli5="Our Safety Rules">Stimulus Protocol</a>
+          </div>
+        </div>
+
+        <aside class="pipeline-panel" aria-label="Interactive signal pipeline">
+          <div class="pipeline-header">
+            <h2 class="pipeline-title" data-eli5="How a Voice Travels (Click each step!)">Observable Signal Pipeline</h2>
+            <span class="pipeline-hint" data-eli5="Tap 01 to 04">Select a stage to inspect</span>
+          </div>
+          <div class="stage-list" role="group" aria-label="Research pipeline stages">
+            <button type="button" class="stage-btn" data-stage="cue" aria-pressed="true">
+              <span class="stage-num">01</span>
+              <span>
+                <span class="stage-name" data-eli5="The Sound Wave">Physical Acoustic Signal</span>
+                <span class="stage-sub" data-eli5="Puffs of air, voice pitch, speed, and pauses">VOT, F0 contour, RMS envelope, pauses</span>
+              </span>
+              <span class="stage-tag">Observable</span>
+            </button>
+            <button type="button" class="stage-btn" data-stage="human" aria-pressed="false">
+              <span class="stage-num">02</span>
+              <span>
+                <span class="stage-name" data-eli5="How People Hear It">Human Perceptual Baseline</span>
+                <span class="stage-sub" data-eli5="Which word you hear and whether a voice feels trustworthy">Categorical boundaries, stance &amp; trust cues</span>
+              </span>
+              <span class="stage-tag">Cue Lens</span>
+            </button>
+            <button type="button" class="stage-btn" data-stage="mediation" aria-pressed="false">
+              <span class="stage-num">03</span>
+              <span>
+                <span class="stage-name" data-eli5="When AI Steps In">Machine Mediation (ASR / TTS)</span>
+                <span class="stage-sub" data-eli5="AI guessing common words or rewriting slang">Lexical priors, vernacular normalization</span>
+              </span>
+              <span class="stage-tag">SpeechBench</span>
+            </button>
+            <button type="button" class="stage-btn" data-stage="impact" aria-pressed="false">
+              <span class="stage-num">04</span>
+              <span>
+                <span class="stage-name" data-eli5="Did the Meaning Break?">Communicative Impact</span>
+                <span class="stage-sub" data-eli5="Spotting big mix-ups that spelling scores hide">Meaning distortion beyond raw WER</span>
+              </span>
+              <span class="stage-tag">CIS Eval</span>
+            </button>
+          </div>
+          <div class="stage-detail" id="stage-detail" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Visual Big-Picture Explainer Diagram -->
+    <section class="section" style="padding-bottom:34px;">
+      <div class="container">
+        <div class="diagram-card">
+          <div class="diagram-card-head">
+            <h3 data-eli5="The Big Idea in One Picture: Rich Human Voice vs. Flat AI Text">Visual Architecture: Multimodal Signal Richness vs. Machine Flattening</h3>
+            <span class="diagram-tag" data-eli5="Why this lab exists">Core Research Diagram</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 1040 245" role="img" aria-label="Diagram comparing rich human vocal cues with flattened AI transcription">
+            <defs>
+              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="50%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#e11d48"/>
+              </linearGradient>
+              <linearGradient id="boxHuman" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#f3e8ff"/>
+              </linearGradient>
+              <linearGradient id="boxAI" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fffbeb"/>
+                <stop offset="100%" stop-color="#fff1f2"/>
+              </linearGradient>
+              <linearGradient id="boxR4H" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0fdfa"/>
+                <stop offset="100%" stop-color="#eff6ff"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="12" y="20" width="295" height="205" rx="18" fill="url(#boxHuman)" stroke="#bfdbfe" stroke-width="1.5"/>
+            <circle cx="46" cy="52" r="16" fill="#2563eb"/>
+            <text x="46" y="57" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="IBM Plex Mono, monospace">1</text>
+            <text x="72" y="57" fill="#1b1638" font-size="16" font-weight="700">Human Expression</text>
+            <path d="M 32 114 Q 52 72, 72 114 T 112 114 Q 132 62, 152 114 T 192 114 Q 212 84, 232 114 T 278 114" fill="none" stroke="url(#waveGrad)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 32 114 Q 52 138, 72 114 T 112 114 Q 132 150, 152 114 T 192 114 Q 212 132, 232 114 T 278 114" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,4" opacity="0.65"/>
+            <rect x="30" y="152" width="76" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+            <text x="68" y="168" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="600">Timing / VOT</text>
+            <rect x="114" y="152" width="84" height="24" rx="12" fill="#ffffff" stroke="#d8b4fe"/>
+            <text x="156" y="168" text-anchor="middle" fill="#6d28d9" font-size="11" font-weight="600">Pitch &amp; Pace</text>
+            <rect x="206" y="152" width="82" height="24" rx="12" fill="#ffffff" stroke="#fecdd3"/>
+            <text x="247" y="168" text-anchor="middle" fill="#e11d48" font-size="11" font-weight="600">Culture / Voice</text>
+            <text x="32" y="202" fill="#3f3a5c" font-size="12">Rich timing, warmth, pauses &amp; dialect</text>
+
+            <path d="M 314 122 L 352 122" stroke="#6d28d9" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <polygon points="352,115 366,122 352,129" fill="#6d28d9"/>
+
+            <rect x="372" y="20" width="295" height="205" rx="18" fill="url(#boxAI)" stroke="#fde68a" stroke-width="1.5"/>
+            <circle cx="406" cy="52" r="16" fill="#d97706"/>
+            <text x="406" y="57" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="IBM Plex Mono, monospace">2</text>
+            <text x="432" y="57" fill="#1b1638" font-size="16" font-weight="700">AI Mediation Funnel</text>
+            <polygon points="400,82 640,82 570,132 470,132" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="520" y="106" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">ASR / TTS Model Priors</text>
+            <text x="520" y="122" text-anchor="middle" fill="#b45309" font-size="10.5">Flattens prosody &amp; rewrites dialect</text>
+            <rect x="394" y="148" width="122" height="28" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+            <text x="455" y="166" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">"tash" → "Dash"</text>
+            <rect x="524" y="148" width="124" height="28" rx="8" fill="#ffffff" stroke="#fde68a"/>
+            <text x="586" y="166" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">"da" → "the"</text>
+            <text x="394" y="202" fill="#3f3a5c" font-size="12">Standard WER hides silent meaning breaks</text>
+
+            <path d="M 674 122 L 712 122" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <polygon points="712,115 726,122 712,129" fill="#0d9488"/>
+
+            <rect x="732" y="20" width="295" height="205" rx="18" fill="url(#boxR4H)" stroke="#99f6e4" stroke-width="1.5"/>
+            <circle cx="766" cy="52" r="16" fill="#0d9488"/>
+            <text x="766" y="57" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="IBM Plex Mono, monospace">3</text>
+            <text x="792" y="57" fill="#1b1638" font-size="16" font-weight="700">Sound-Lab Work</text>
+            <rect x="752" y="84" width="255" height="32" rx="9" fill="#ffffff" stroke="#fde68a"/>
+            <circle cx="770" cy="100" r="6" fill="#d97706"/>
+            <text x="786" y="104" fill="#1b1638" font-size="12" font-weight="600">SpeechBench: VOT &amp; Beyond-WER</text>
+            <rect x="752" y="124" width="255" height="32" rx="9" fill="#ffffff" stroke="#fecdd3"/>
+            <circle cx="770" cy="140" r="6" fill="#e11d48"/>
+            <text x="786" y="144" fill="#1b1638" font-size="12" font-weight="600">Signal Show &amp; Same Words Inquiries</text>
+            <rect x="752" y="164" width="255" height="32" rx="9" fill="#ffffff" stroke="#99f6e4"/>
+            <circle cx="770" cy="180" r="6" fill="#0d9488"/>
+            <text x="786" y="184" fill="#1b1638" font-size="12" font-weight="600">Cue Lens: Upcoming Human Study</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-eli5="Inside Sound-Lab: Benchmarks, Inquiries, and Upcoming Research">Inside Sound-Lab: Benchmarks, Inquiries, and Upcoming Research</h2>
+          <p class="section-intro" data-eli5="Listen to real sound clips, see colorful pictures of what the sound waves look like, and compare what humans hear versus what AI guesses.">
+            Each area pairs explicit research questions and literature grounding with inspectable artifacts, separating published human findings from local computational evaluations.
+          </p>
+        </div>
+
+        <div class="module-stack">
+          <article class="module-entry featured" id="speechbench-card">
+            <div class="module-art gold" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="84" height="84">
+                <rect x="8" y="14" width="68" height="56" rx="10" fill="#fffdf2" stroke="#f59e0b" stroke-width="2"/>
+                <rect x="18" y="24" width="16" height="36" rx="3" fill="#fef3c7"/>
+                <path d="M 14 42 L 22 26 L 26 56 L 34 38 L 42 20 L 50 64 L 58 28 L 66 52 L 72 42" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="34" y1="20" x2="34" y2="64" stroke="#e11d48" stroke-width="2" stroke-dasharray="3,2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="module-top">
+                <span class="status-chip gold">Sister Bench of Sound-Lab</span>
+                <span class="status-chip">Acoustic &amp; ASR Evaluation</span>
+              </div>
+              <h3 data-eli5="SpeechBench: Why Computers Mishear Puffs of Air and Crucial Words">SpeechBench: Acoustic Perception &amp; Communicative-Impact ASR</h3>
+              <p class="module-rq" data-eli5="Big question: When a sound sits right between “d” and “t” (like dash vs. task), humans use word clues and ear clues together. What does AI do? And why do spelling scores miss dangerous mistakes?">
+                Research questions: (1) How do lexical priors diverge between human categorical perception and ASR decoding across controlled VOT continua? (2) Where does standard Word Error Rate (WER) conceal communicative, pragmatic, and dialectal breakdowns?
+              </p>
+              <p class="module-desc" data-eli5="Play 10 real lab sound clips on an interactive sound-wave screen, see how AI got stuck saying “Dash” and “Desk,” and test our Meaning-Break Checker yourself!">
+                Combines two empirical modules in one interactive evaluation bench: a Ganong VOT monograph driven by real acoustic measurements from 10 Batch 02 WAV files, and a zero-dependency Python evaluation harness scoring WER and CER alongside a six-class Communicative-Impact Error Taxonomy.
+              </p>
+              <div class="module-links">
+                <a class="btn btn-primary" href="/speechbench/lab/" data-eli5="Open SpeechBench">Open SpeechBench</a>
+                <a class="btn btn-secondary" href="/speechbench/lab/#module-2" data-eli5="Try the Meaning-Break Checker">Beyond-WER Explorer</a>
+              </div>
+            </div>
+            <div class="module-meta-col">
+              <div class="meta-block">
+                <h4 data-eli5="What’s inside">Measured artifacts</h4>
+                <ul>
+                  <li data-eli5="10 open-source sound clips (CC0/MIT) with live measured sound waves">10 open-source Batch 03 Klatt formant WAVs (24 kHz PCM, exact 1.000x 80 ms RMS match, CC0/MIT)</li>
+                  <li data-eli5="AI guessed “Dash” 5 out of 5 times and never guessed “Task”">Measured ASR divergence: 5/5 “Dash” on <code>-ash</code>; 4/5 “Desk” + “Das” on <code>-ask</code></li>
+                  <li data-eli5="Live browser tester and Python scoring scripts">Python WER + Communicative-Impact Score (CIS) harness &amp; Common Voice 26.0 pilot runner</li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <h4>Open provenance</h4>
+                <ul>
+                  <li data-eli5="100% open-source audio built with Python (no third-party voice restrictions!); synthetic, not human-tested yet.">Batch 03 stimuli are 100% open-source parametric Klatt synthesis (CC0/MIT), reproducible and cleared for public sharing.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="module-entry signal" id="signal-show">
+            <div class="module-art coral" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="84" height="84">
+                <circle cx="42" cy="42" r="30" fill="#ffffff" stroke="#fda4af" stroke-width="2"/>
+                <path d="M 20 48 C 30 24, 42 62, 64 30" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M 20 56 C 32 48, 48 54, 64 44" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-dasharray="4,3"/>
+                <circle cx="28" cy="36" r="4" fill="#6d28d9"/>
+                <circle cx="56" cy="36" r="4" fill="#0d9488"/>
+              </svg>
+            </div>
+            <div>
+              <div class="module-top">
+                <span class="status-chip coral">Exploratory Inquiry · Cue Lens</span>
+                <span class="status-chip">Same Words &amp; Cultural Dialogue</span>
+              </div>
+              <h3 data-eli5="Signal Show &amp; Same Words: How Tone Builds Trust and How AI Changes Cultural Voice">Signal Show &amp; Same Words: Prosodic Trust &amp; Cultural-Dialogue Inquiries</h3>
+              <p class="module-rq" data-eli5="Big question: How does changing the music of your voice make the exact same sentence (“You’ve got this”) feel warm vs. cold? And why did an AI voice quietly change “Where’s da beef?” into “Where’s the beef?”?">
+                Exploratory inquiries that may develop into future stages of Cue Lens: how non-lexical vocal delivery shifts construct interpersonal stance and trust on identical words, and how TTS/ASR pipelines normalize cultural and vernacular dialogue.
+              </p>
+              <p class="module-desc" data-eli5="Compare real measured pitch curves across 5 voice styles saying “You’ve got this,” listen to excited vs. bored deliveries of “Aight, I’ma holla at ya later,” and inspect how AI rewrites cultural phrasing.">
+                Brings together real pitch (F0) and pacing curves across five deliveries of <em>“You’ve got this,”</em> alongside cultural-dialogue normalization comparisons on <em>“Where’s da beef?”</em> and <em>“Aight, I’ma holla at ya later.”</em>
+              </p>
+              <div class="module-links">
+                <a class="btn btn-primary" href="/signal-show/" data-eli5="Open Signal Show">Open Signal Show Inquiry</a>
+                <a class="btn btn-secondary" href="/signal-show/#cultural-dialogue" data-eli5="Jump to Cultural Dialogue">Inspect Vernacular Diffs</a>
+              </div>
+            </div>
+            <div class="module-meta-col">
+              <div class="meta-block">
+                <h4 data-eli5="What’s inside">Measured artifacts</h4>
+                <ul>
+                  <li data-eli5="Real voice-pitch and loudness curves measured from all 5 “You’ve got this” clips">Measured F0 pitch contours, RMS energy, and active-speech duration across 5 WAV deliveries</li>
+                  <li data-eli5="Side-by-side player for 10 cultural-dialogue clips across voices and moods">Side-by-side intended vs. synthesized wording diffs &amp; SpeechBench CIS scoring link</li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <h4>Boundary note</h4>
+                <ul>
+                  <li data-eli5="Local preview clips only while we verify AI voice sharing rules.">ElevenLabs &amp; VoiceStudio clips remain local-only pending reuse-terms verification.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="module-entry irb-hold" id="cue-lens">
+            <div class="module-art teal" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="84" height="84">
+                <rect x="10" y="14" width="64" height="56" rx="14" fill="#ffffff" stroke="#5eead4" stroke-width="2"/>
+                <circle cx="42" cy="42" r="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+                <circle cx="42" cy="42" r="6" fill="#0d9488"/>
+                <path d="M 18 42 Q 42 18 66 42 Q 42 66 18 42 Z" fill="none" stroke="#0d9488" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="module-top">
+                <span class="status-chip teal">Upcoming Research</span>
+                <span class="status-chip">Pending Ethics Review</span>
+              </div>
+              <h3 data-eli5="Cue Lens: Upcoming Human Listening Study (Waiting for Safety Review)">Cue Lens (Stage 1): Human Baselines for Non-Verbal Expression</h3>
+              <p class="module-rq" data-eli5="Big question: Even if you don’t understand the language someone is speaking, how much can you still understand just from their tone of voice and silent video movements?">
+                Research question: How do human observers interpret vocal prosody, pacing, pauses, and silent visual cues independently of lexical comprehension?
+              </p>
+              <p class="module-desc" data-eli5="The study app is already built and ready to go! Right now it is parked until the university ethics board (IRB) signs off, so nobody is recruited and no human answers are saved yet.">
+                The Stage 1 study interface is built and awaiting final IRB determination. No recruitment, live participant data collection, or response persistence is active while review is in progress. Exploratory inquiries like Signal Show and Same Words may grow into future stages of Cue Lens.
+              </p>
+            </div>
+            <div class="module-meta-col">
+              <div class="meta-block">
+                <h4>Current state</h4>
+                <ul>
+                  <li data-eli5="Ready to run as soon as official ethics approval arrives">Expedited IRB review in progress; no participant data collection active</li>
+                  <li data-eli5="Will provide human listening baselines to compare against AI">Designed to establish human perceptual baselines for Sound-Lab &amp; SpeechBench</li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <h4>Protocol preparation</h4>
+                <ul>
+                  <li>Stimulus metadata standardized in <code>sound-lab/protocol/stimulus_schema.json</code></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="protocol">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-eli5="How We Keep Our Research Honest and Transparent">Methodological Protocol &amp; Current Study Boundaries</h2>
+          <p class="section-intro" data-eli5="Every experiment in Sound-Lab labels exactly what is being measured today, how clips were made, and when ethics review is needed before studying human participants.">
+            Every stimulus and computational run in Sound-Lab carries a machine-readable provenance schema and clear boundaries separating local signal measurements from human-subject studies.
+          </p>
+        </div>
+
+        <div class="protocol-grid">
+          <div class="doc-box">
+            <h3 data-eli5="Sound-Clip Nutrition Label (Stimulus Schema v0.1)">Stimulus Metadata Schema (v0.1.0)</h3>
+            <p data-eli5="Just like food has a nutrition label, every audio clip in our lab gets a transparent recipe card listing how fast it is, how it was made, whether it’s an AI voice or human voice, and whether it’s cleared for public use.">
+              Defines required acoustic measurements, modality tags (<code>voice_only</code>, <code>silent_video</code>, <code>audiovisual</code>), observed vs. intended wording separation, provenance licensing gates, and IRB status flags.
+            </p>
+            <pre class="schema-preview"><code>{
+  "stimulus_id": "SB02_ASH_VOT035ms",
+  "modality": "voice_only",
+  "lexical_content": {
+    "intended_text": "dash / tash continuum",
+    "lexical_status": "real_word"
+  },
+  "acoustic_cues": {
+    "sample_rate_hz": 24000,
+    "vot_ms_nominal": 35,
+    "rms_overall": 0.11848
+  },
+  "provenance": {
+    "source_type": "hybrid_spliced",
+    "reuse_status": "internal_review_only",
+    "listener_validated": false
+  },
+  "irb_gate": {
+    "status": "not_human_subjects_computational",
+    "human_data_collected": false
+  }
+}</code></pre>
+            <a href="./protocol/stimulus_schema.json">View full JSON Schema</a>
+          </div>
+
+          <div class="doc-box">
+            <h3 data-eli5="Three Principles for Current Demos">Measurement Scope &amp; Epistemic Clarity</h3>
+            <p data-eli5="Voice-AI demos work best when they are crystal clear about what a tool actually measured versus what still needs human testing. For our current local benchmarks, we follow three practices:">
+              Clear reporting separates acoustic engineering benchmarks from deeper psychological inference studies. Across our current local demos and computational suites, we follow three transparent practices:
+            </p>
+            <ul>
+              <li data-eli5="<strong>Label what is measured right now:</strong> Current benchmarks measure physical sound features (pitch, speed, pauses, and AI outputs). Any future studies exploring deeper human states or cognitive decoding will run under dedicated validation and ethics protocols."><strong>Explicit measurement scope:</strong> Current local benchmarks measure directly observable acoustic features (VOT, F0, pause ratio, RMS) and model outputs; any future studies investigating deeper internal states or human attributions will use dedicated validation and IRB protocols.</li>
+              <li data-eli5="<strong>Keep humans and robots separate:</strong> Whenever we show real human study results next to AI guesses, we clearly label which is which."><strong>Human vs. machine separation:</strong> Published human perception proportions (e.g., Ganong 1980; Oruk 32-listener data) are always plotted and labeled separately from ASR predictions.</li>
+              <li data-eli5="<strong>Zero sneaky tracking:</strong> Clicking buttons or playing clips stays right on your device. Nothing is sent to a server."><strong>Stateless public interfaces:</strong> Pre-IRB demos collect zero visitor responses, cookies, or trial logs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-eli5="Explore Other Research4Humans Labs">Research4Humans Research Branches</h2>
+          <p class="section-intro" data-eli5="Each branch is its own department inside Research4Humans, with its own look, tools, and questions about how humans understand each other.">
+            Sound-Lab sits alongside our sister departments across speech evaluation, cognitive science, physical handwriting motion, and upcoming multimodal studies.
+          </p>
+        </div>
+
+        <div class="branches-grid">
+          <article class="branch-card speech">
+            <div>
+              <span class="branch-label">Audio &amp; Speech Evaluation · Sister Bench</span>
+              <h3>SpeechBench</h3>
+              <p data-eli5="Tests how AI speech tools handle tricky puffs of air and spots sneaky mistakes that spelling scores hide.">
+                Controlled Ganong VOT acoustic-vs-ASR benchmarks and the six-class Communicative-Impact ASR evaluation suite beyond Word Error Rate.
+              </p>
+            </div>
+            <div><a class="btn btn-secondary" href="/speechbench/lab/">Visit SpeechBench</a></div>
+          </article>
+
+          <article class="branch-card motion">
+            <div>
+              <span class="branch-label">Handwriting &amp; Physical Movement</span>
+              <h3>Motion-Trace Lab</h3>
+              <p data-eli5="Explores how the actual hand movements behind writing (speed, pressure, and pauses) carry expression that flat printed letters erase.">
+                Local-first stroke trajectory analysis comparing continuous physical motion (pressure, speed, direction) against static rasterized text.
+              </p>
+            </div>
+            <div><a class="btn btn-secondary" href="/motion-trace-lab/">Visit Motion-Trace Lab</a></div>
+          </article>
+
+          <article class="branch-card cog">
+            <div>
+              <span class="branch-label">Interactive Cognitive Science</span>
+              <h3>Cognition Lab</h3>
+              <p data-eli5="Eight hands-on classic psychology demonstrations you can try yourself, from color-word Stroop puzzles to change blindness.">
+                Eight interactive cognitive-science learning demonstrations (Stroop, inattentional blindness, change blindness, Sperling grid, semantic priming, schema recall, Kanizsa, and Navon) backed by Zotero references.
+              </p>
+            </div>
+            <div><a class="btn btn-secondary" href="/cognitive-experiments/">Visit Cognition Lab</a></div>
+          </article>
+
+          <article class="branch-card cuelens">
+            <div>
+              <span class="branch-label">Upcoming Research</span>
+              <h3>Cue Lens (with Signal Show &amp; Same Words)</h3>
+              <p data-eli5="Our upcoming human study on understanding voice tone and silent video cues, paired with exploratory inquiries on vocal trust and cultural voice.">
+                Stage 1 human baseline study awaiting final ethics review, accompanied by exploratory inquiries in Signal Show and Same Words that may inform future stages.
+              </p>
+            </div>
+            <div><a class="btn btn-secondary" href="/signal-show/">Explore Signal Show Inquiry</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>Research4Humans · Sound-Lab</strong> · Local-first open research workspace. Your interactions stay in your browser; if aggregate Cloudflare Web Analytics is enabled for Research4Humans, it counts page visits by URL only and never records audio plays, button selections, or research responses.</p>
+      <p><a href="/">R4H Home</a> · <a href="/speechbench/lab/">SpeechBench</a> · <a href="/signal-show/">Signal Show</a> · <a href="/motion-trace-lab/">Motion-Trace Lab</a> · <a href="/cognitive-experiments/">Cognition Lab</a></p>
+    </div>
+  </footer>
+
+  <script src="/shared/r4h-mode.js"></script>
+  <script>
+    (function () {
+      const stages = {
+        cue: {
+          academic: {
+            title: "Stage 01: Physical Acoustic Signal",
+            body: "We extract deterministic signal features directly from waveforms: stop-consonant Voice Onset Time (10 to 110 ms), short-time RMS energy, zero-crossing rate across aspiration-to-voicing joins, fundamental frequency (F0) slope, and pause structure.",
+            cite: "Framework: Brunswik (1956) Lens Model distal cues; Scherer (2003) vocal cue metrology."
+          },
+          eli5: {
+            title: "Step 01: The Sound Wave Itself",
+            body: "Before any brain or computer hears a word, your voice is just wiggles in the air! We measure tiny things like how long a puff of air lasts (in thousandths of a second), how high or low the pitch goes, and how loud or quiet it gets.",
+            cite: "You can see these exact sound-wave wiggles live inside SpeechBench and Signal Show."
+          }
+        },
+        human: {
+          academic: {
+            title: "Stage 02: Human Perceptual Baseline",
+            body: "Human listeners integrate bottom-up acoustic timing with top-down lexical and contextual knowledge (e.g., Ganong 1980 lexical bias at 35 ms VOT) and calibrate interpersonal stance and trust from vocal prosody. Live R4H human baselines (Cue Lens) remain gated on IRB approval.",
+            cite: "Anchors: Ganong (1980); Bidelman, Pearson, & Harrison (2021); Clark & Brennan (1991)."
+          },
+          eli5: {
+            title: "Step 02: How Human Ears Make Sense of It",
+            body: "Your brain is a smart detective! If a sound is blurry between “d” and “t,” your brain checks if it makes a real word you know, and it listens to warmth and pacing to decide if a speaker sounds calm, rushed, or trustworthy.",
+            cite: "Our upcoming human study (Cue Lens) is waiting for university ethics approval before anyone participates."
+          }
+        },
+        mediation: {
+          academic: {
+            title: "Stage 03: Machine Mediation (ASR / TTS)",
+            body: "Speech systems mediate signals through strong language-model priors and normalized synthesis voices, producing systematic distortions such as overriding 110 ms VOT evidence ('Dash' for all -ash tokens) or standardizing cultural phrasing ('Where's da beef?' to 'Where's the beef?').",
+            cite: "Artifacts: SpeechBench Module 1 (Batch 02 Ganong ASR audit) & Signal Show inquiry."
+          },
+          eli5: {
+            title: "Step 03: What Happens When AI Steps In",
+            body: "Computer speech tools love common textbook words so much that they sometimes ignore what the sound actually did, calling every clip “Dash,” or quietly changing cultural slang like “da” into “the.”",
+            cite: "Try listening to these real AI slip-ups in SpeechBench and Signal Show!"
+          }
+        },
+        impact: {
+          academic: {
+            title: "Stage 04: Communicative Impact Beyond WER",
+            body: "Standard Word Error Rate treats a benign contraction change identically to a negation flip or dialectal erasure. SpeechBench pairs WER and CER with a six-class Communicative-Impact Score (CIS) and WER-CIS Divergence Index to expose silent meaning breaks.",
+            cite: "Artifact: speechbench/communicative-asr/eval_harness.py & interactive explorer."
+          },
+          eli5: {
+            title: "Step 04: Did the Mistake Actually Hurt the Meaning?",
+            body: "A normal AI grade only counts how many words didn't match, like a spelling test! Our new score checks if the mistake flipped the meaning upside-down (like erasing the word “NOT”!) or erased someone’s voice and culture.",
+            cite: "Test your own sentences in the live Meaning-Break Checker inside SpeechBench!"
+          }
+        }
+      };
+
+      const buttons = Array.from(document.querySelectorAll(".stage-btn"));
+      const detail = document.getElementById("stage-detail");
+      let currentStage = "cue";
+
+      function renderStage(key) {
+        currentStage = key;
+        const mode = window.R4HMode ? window.R4HMode.get() : "academic";
+        const s = stages[key][mode] || stages[key].academic;
+        buttons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.stage === key)));
+        detail.innerHTML =
+          "<strong>" + s.title + "</strong>" +
+          s.body +
+          '<div class="stage-cite">' + s.cite + "</div>";
+      }
+
+      buttons.forEach((btn) => btn.addEventListener("click", () => renderStage(btn.dataset.stage)));
+      window.addEventListener("r4h:modechange", () => renderStage(currentStage));
+      renderStage("cue");
+    })();
+  </script>
+</body>
+</html>

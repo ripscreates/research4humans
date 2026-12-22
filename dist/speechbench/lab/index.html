@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" data-reading-mode="academic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SpeechBench: Interactive monograph on Ganong VOT acoustic-vs-ASR divergence and Communicative-Impact ASR evaluation beyond WER.">
+  <meta property="og:title" content="SpeechBench | Research4Humans">
+  <meta property="og:description" content="Acoustic perception and communicative-impact ASR evaluation beyond Word Error Rate.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:url" content="https://research4humans.com/speechbench/lab/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <title>SpeechBench | Research4Humans</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dept-speechbench">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="r4-header">
+  <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+  <nav aria-label="Main">
+    <a href="/agenda/">Research</a>
+    <a href="/agenda/#demos" aria-current="page">Demos</a>
+    <a href="/notes/">Field notes</a>
+    <a href="/ethics/">Ethics</a>
+    <a href="/about/">About</a>
+    <a href="/work-with-us/">Contact</a>
+  </nav>
+</header>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge" aria-hidden="true">R4H</span>
+        <span class="brand-text">
+          <span class="brand-root">Research4Humans</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-lab">SpeechBench</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/sound-lab/">Sound-Lab</a>
+        <a href="/speechbench/">SpeechBench Overview</a>
+        <a href="/speechbench/lab/" aria-current="page">SpeechBench Lab</a>
+        <a href="/signal-show/">Signal Show</a>
+        <a href="/motion-trace-lab/">Motion-Trace Lab</a>
+      </nav>
+      <div class="mode-toggle-wrap" role="group" aria-label="Choose reading level">
+        <button type="button" class="mode-btn" data-set-mode="academic" aria-pressed="true">Researcher</button>
+        <button type="button" class="mode-btn" data-set-mode="eli5" aria-pressed="false">Explain Like I’m 5</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="eli5-banner" role="status">
+    <div class="container eli5-banner-inner">
+      <span><strong>Plain-Language Mode is ON:</strong> Big speech-science ideas translated into everyday language, while every sound wave and number stays 100% real!</span>
+      <button type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" data-set-mode="academic">Switch to Researcher terms</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="article-hero hero-ambient">
+      <div class="container article-grid">
+        <div>
+          <p class="article-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span data-eli5="SpeechBench · Sound &amp; AI Test Bench">Sound-Lab Sister Bench · Speech Evaluation &amp; Acoustic Metrology</span>
+          </p>
+          <h1 data-eli5="When AI Ignores Your Ears, and Why Spelling Scores Miss Huge Mistakes">When Lexical Priors Override Acoustics, and Why Word Error Rate Misses Communicative Loss</h1>
+          <p class="article-abstract" data-eli5="Most voice-AI tests work like a simple spelling grade: they just count how many words got messed up. Real human speech is full of tiny timing clues and crucial words like “NOT.” SpeechBench lets you play with 10 real sound waves to see how AI gets tricked by word habits, and test our Meaning-Break Checker yourself!">
+            Automatic Speech Recognition (ASR) is conventionally evaluated by token edit distance (Word Error Rate). Yet human speech perception relies on delicate acoustic timing cues, contextual inference, and pragmatic delivery that machine decoders systematically distort. SpeechBench pairs a measured acoustic inspection of a controlled Voice Onset Time (VOT) Ganong continuum with a formal six-class Communicative-Impact ASR benchmark, exposing where speech AI silently breaks human meaning.
+          </p>
+        </div>
+        <aside class="meta-rail" aria-label="Bench metadata">
+          <dl>
+            <div>
+              <dt>Founder &amp; Lead</dt>
+              <dd>Ripley Jene Young (Research4Humans)</dd>
+            </div>
+            <div>
+              <dt data-eli5="What you can explore here">Measured Open-Source Artifacts</dt>
+              <dd data-eli5="10 open-source sound clips (Batch 03) and 12 AI evaluation cases">10 Batch 03 open-source WAV stimuli (24 kHz PCM, CC0/MIT) · 12-item WER/CIS suite</dd>
+            </div>
+            <div>
+              <dt data-eli5="Open License &amp; Honesty Label">Provenance &amp; Licensing</dt>
+              <dd data-eli5="100% open-source Klatt formant synthesis (CC0/MIT), fully citable and cleared for public sharing. Human study curves cited separately.">100% open-source Klatt (1980) cascade formant synthesis (<code>build_open_vot_batch03.py</code>, CC0/MIT). Synthetic, not yet human-listener-validated.</dd>
+            </div>
+            <div>
+              <dt>Reproducibility</dt>
+              <dd>Pure Python 3 scripts (<code>extract_ganong_acoustics.py</code>, <code>eval_harness.py</code>) · Zero tracking</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="module-bar">
+      <div class="container module-bar-inner">
+        <div class="tab-group" role="tablist" aria-label="SpeechBench modules">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-target="module-1" data-eli5="Part 1: The Puff-of-Air Experiment (Ganong VOT)">
+            Module 1: Ganong VOT Acoustic &amp; ASR Analysis
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="module-2" data-eli5="Part 2: Why Spelling Scores Fail (Beyond WER)">
+            Module 2: Communicative-Impact ASR Explorer (Beyond WER)
+          </button>
+        </div>
+        <div class="provenance-strip" data-eli5="<strong>Quick legend:</strong> Dashed lines = published human studies · Red squares = our local AI test">
+          <strong>Strict separation:</strong> Dashed curves = cited human literature · Solid markers = measured local Batch 02 ASR
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 1: GANONG VOT -->
+    <section class="module-section" id="module-1">
+      <div class="container">
+        <div class="prose-with-margin">
+          <div class="prose">
+            <h2 data-eli5="1. The Puff-of-Air Puzzle: How Your Brain Decides Between “Dash” and “Task”">1. Acoustic Timing vs. Lexical Priors on a Controlled VOT Continuum</h2>
+            <p data-eli5="Put your hand in front of your mouth and say <strong>“dash,”</strong> then say <strong>“task.”</strong> Feel that extra little puff of air on the <strong>“t”</strong>? Scientists call the length of that puff <strong>Voice Onset Time (VOT)</strong>. When the puff is right in the middle (35 thousandths of a second), it sounds halfway between “d” and “t,” so your brain uses word clues! In front of <code>-ash</code>, it leans toward the real word <em>dash</em> (not the made-up word <em>tash</em>). In front of <code>-ask</code>, it leans toward the real word <em>task</em> (not <em>dask</em>).">
+              In English stop consonants such as <strong>/d/ and /t/</strong>, the primary acoustic cue separating a voiced stop from a voiceless aspirated stop is <strong>Voice Onset Time (VOT)</strong>: the millisecond interval between the initial consonant release burst and the onset of periodic vocal-fold vibration in the following vowel. When VOT sits near the ambiguous English boundary (around 30 to 40 ms), human listeners exhibit the classic <strong>Ganong effect</strong> (Ganong, 1980), where lexical knowledge biases categorization toward a real word.
+            </p>
+            <p data-eli5="We synthesized 10 completely open-source test clips that stretch that tiny puff of air from super short (<strong>10 ms</strong>) to super long (<strong>110 ms</strong>) on both <code>-ash</code> and <code>-ask</code>. Below, you can inspect the <strong>actual measured sound waves</strong> from Batch 03, listen to each clip, and compare human curves against our ASR smoke test!">
+              To evaluate machine speech decoders without proprietary voice licensing restrictions, SpeechBench <strong>Batch 03</strong> uses classic Klatt (1980) parametric cascade formant synthesis in pure Python (CC0/MIT) to cross five exact sample-count VOT steps (<strong>10, 35, 60, 85, and 110 ms</strong>) with two opposing lexical frames: <code>-ash</code> (<em>dash / tash</em>) and <code>-ask</code> (<em>task / dask</em>), sharing identical neutral alveolar formant transitions. Below is the <strong>real acoustic signal measured directly from the 10 open-source Batch 03 WAV files</strong>.
+            </p>
+          </div>
+          <aside class="margin-note">
+            <strong data-eli5="100% Open-Source Audio Verified">Batch 03 Open Metrology Verified</strong>
+            <span data-eli5="Every single sound file is generated directly by open Python code (no third-party voice terms!), with both word endings calibrated to the exact same starting volume (1.000x match!) and zero glitches.">
+              All 10 Batch 03 files are 24 kHz, mono, 16-bit PCM generated reproducibly by <code>build_open_vot_batch03.py</code> (CC0/MIT), with exact 100.0 ms silent lead-in, shared 2 ms release burst, symmetric neutral alveolar formant transitions, and an exact <strong>1.000x</strong> RMS match across the calibrated 80 ms vowel onset window.
+            </span>
+          </aside>
+        </div>
+
+        <div class="diagram-card">
+          <div class="diagram-card-head">
+            <h3 data-eli5="Visual Guide: How One Tiny Puff of Air Splits Two Real Words">Visual Schematic: VOT Aspiration Interval &amp; Opposing Lexical Poles</h3>
+            <span class="diagram-tag" data-eli5="Picture Guide">Ganong Paradigm Diagram</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 1040 198" role="img" aria-label="Visual schematic showing how short vs long puff of air interacts with -ash and -ask word endings">
+            <defs>
+              <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#eff6ff"/>
+              </linearGradient>
+              <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fff7ed"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="10" y="14" width="465" height="170" rx="16" fill="#fffdf5" stroke="#e2d8b6" stroke-width="1.5"/>
+            <text x="28" y="42" fill="#171b2e" font-size="15" font-weight="700">1. Stretch the “Puff of Air” (VOT)</text>
+
+            <text x="28" y="76" fill="#2563eb" font-size="12" font-weight="700">10 ms (Short → /d/)</text>
+            <rect x="175" y="61" width="16" height="22" rx="4" fill="#171b2e"/>
+            <rect x="193" y="61" width="22" height="22" rx="4" fill="#fbbf24"/>
+            <rect x="217" y="61" width="235" height="22" rx="6" fill="#2563eb" opacity="0.88"/>
+            <text x="334" y="76" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600">Voiced vowel starts right away</text>
+
+            <text x="28" y="116" fill="#6d28d9" font-size="12" font-weight="700">35 ms (Blurry middle!)</text>
+            <rect x="175" y="101" width="16" height="22" rx="4" fill="#171b2e"/>
+            <rect x="193" y="101" width="68" height="22" rx="4" fill="#fbbf24"/>
+            <text x="227" y="116" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700">Puff</text>
+            <rect x="263" y="101" width="189" height="22" rx="6" fill="#7c3aed" opacity="0.88"/>
+            <text x="357" y="116" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600">Word clues tip the scale!</text>
+
+            <text x="28" y="156" fill="#d97706" font-size="12" font-weight="700">110 ms (Long → /t/)</text>
+            <rect x="175" y="141" width="16" height="22" rx="4" fill="#171b2e"/>
+            <rect x="193" y="141" width="152" height="22" rx="4" fill="#f59e0b"/>
+            <text x="269" y="156" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Long noisy puff of air</text>
+            <rect x="347" y="141" width="105" height="22" rx="6" fill="#d97706" opacity="0.9"/>
+            <text x="399" y="156" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">Vowel</text>
+
+            <path d="M 482 99 L 516 99" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <polygon points="516,92 530,99 516,106" fill="#2563eb"/>
+
+            <rect x="536" y="14" width="492" height="78" rx="14" fill="url(#gBlue)" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="556" y="40" fill="#1d4ed8" font-size="14" font-weight="700">Channel A: Ending in “-ash”</text>
+            <rect x="556" y="50" width="155" height="28" rx="14" fill="#2563eb"/>
+            <text x="633" y="68" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">/d/ + ash = DASH ✓ Real</text>
+            <rect x="722" y="50" width="162" height="28" rx="14" fill="#ffffff" stroke="#93c5fd"/>
+            <text x="803" y="68" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">/t/ + ash = tash ✕ Nonword</text>
+            <text x="900" y="68" fill="#1e3a8a" font-size="11.5" font-weight="700">Pulls toward /d/</text>
+
+            <rect x="536" y="106" width="492" height="78" rx="14" fill="url(#gAmber)" stroke="#fcd34d" stroke-width="1.5"/>
+            <text x="556" y="132" fill="#b45309" font-size="14" font-weight="700">Channel B: Ending in “-ask”</text>
+            <rect x="556" y="142" width="155" height="28" rx="14" fill="#ffffff" stroke="#fcd34d"/>
+            <text x="633" y="160" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">/d/ + ask = dask ✕ Nonword</text>
+            <rect x="722" y="142" width="162" height="28" rx="14" fill="#d97706"/>
+            <text x="803" y="160" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">/t/ + ask = TASK ✓ Real</text>
+            <text x="900" y="160" fill="#92400e" font-size="11.5" font-weight="700">Pulls toward /t/</text>
+          </svg>
+        </div>
+
+        <div class="instrument" aria-label="Interactive Ganong Batch 02 Acoustic Oscilloscope">
+          <div class="instrument-head">
+            <div>
+              <h3 data-eli5="Live Sound-Wave Playground (Open-Source Batch 03 Audio)">Interactive Acoustic Metrology Workbench (Open Batch 03 Measured Data)</h3>
+              <p class="instrument-sub" data-eli5="Pick any puff-of-air length (10 ms to 110 ms) below! Watch the yellow puff zone grow wider, listen to both word endings, and see what the AI guessed.">
+                Step across the 10 to 110 ms VOT continuum to inspect the exact waveform envelope, zero-crossing rate transition from ~4.4 kHz aspiration noise to periodic voicing, and play the matched synthetic tokens.
+              </p>
+            </div>
+            <div class="channel-toggles">
+              <button type="button" class="ch-btn ash" id="toggle-overlay" aria-pressed="true">
+                <span class="ch-dot ash"></span><span class="ch-dot ask"></span>
+                <span data-eli5="Show both waves together">Overlay -ash &amp; -ask</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="vot-controls">
+            <div class="vot-steps" role="group" aria-label="Select nominal VOT step">
+              <button type="button" class="vot-btn" data-vot="10" aria-pressed="false">10 ms<span class="vot-note" data-eli5="Tiny puff (/d/)">Clear /d/ pole</span></button>
+              <button type="button" class="vot-btn" data-vot="35" aria-pressed="true">35 ms<span class="vot-note" data-eli5="Blurry middle!">Ganong midpoint</span></button>
+              <button type="button" class="vot-btn" data-vot="60" aria-pressed="false">60 ms<span class="vot-note" data-eli5="Medium puff (/t/)">Voiceless /t/</span></button>
+              <button type="button" class="vot-btn" data-vot="85" aria-pressed="false">85 ms<span class="vot-note" data-eli5="Big puff (/t/)">Long /t/</span></button>
+              <button type="button" class="vot-btn" data-vot="110" aria-pressed="false">110 ms<span class="vot-note" data-eli5="Giant puff (/t/)">Extreme /t/ pole</span></button>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <div class="svg-panel">
+              <div class="plot-caption-row">
+                <strong data-eli5="Real Sound-Wave Shape (Loudness over Time)">Measured Waveform Envelope (80 to 460 ms window, 2 ms bins)</strong>
+                <span class="legend-inline">
+                  <span class="legend-swatch"><i style="background:#2563eb"></i> -ash (dash / tash)</span>
+                  <span class="legend-swatch"><i style="background:#d97706"></i> -ask (dask / task)</span>
+                  <span class="legend-swatch"><i style="background:#fde68a;height:9px"></i> <span data-eli5="Puff of air">Aspiration interval</span></span>
+                </span>
+              </div>
+              <svg id="waveform-svg" class="acoustic-svg" viewBox="0 0 680 210" role="img" aria-label="Measured waveform envelope of Batch 02 stimuli"></svg>
+
+              <div class="svg-divider"></div>
+
+              <div class="plot-caption-row">
+                <strong data-eli5="Airy Hiss vs. Musical Voice (Zero-Crossing Rate)">Measured Zero-Crossing Rate (ZCR, 10 ms sliding window)</strong>
+                <span data-eli5="High cliff = airy hiss (~4.4 kHz); low floor = smooth vowel (~0.13 to 0.21 kHz)">Separates aperiodic aspiration (~4.4 kHz) from periodic voicing (~0.13 to 0.21 kHz)</span>
+              </div>
+              <svg id="feature-svg" class="acoustic-svg" viewBox="0 0 680 165" role="img" aria-label="Measured zero-crossing rate curve"></svg>
+            </div>
+
+            <div class="side-readout">
+              <div class="audio-card">
+                <div class="audio-card-head">
+                  <strong data-eli5="Listen to the Clips (Stays Private)">Local Playback (Stateless)</strong>
+                  <span class="audio-file-tag" id="audio-file-tag"></span>
+                </div>
+                <div class="audio-pair-btns">
+                  <button type="button" class="play-pair-btn active-ash" id="play-ash-btn">
+                    Play -ash clip
+                    <small>/d/ word: dash · /t/ nonword: tash</small>
+                  </button>
+                  <button type="button" class="play-pair-btn" id="play-ask-btn">
+                    Play -ask clip
+                    <small>/t/ word: task · /d/ nonword: dask</small>
+                  </button>
+                </div>
+                <audio id="ganong-audio" controls preload="metadata"></audio>
+                <p class="audio-status" id="audio-status"></p>
+              </div>
+
+              <table class="metric-table" aria-label="Measured acoustic QC metrics for selected VOT pair">
+                <thead>
+                  <tr>
+                    <th data-eli5="What we measured">Measured Feature</th>
+                    <th style="text-align:right;color:var(--cobalt)">-ash</th>
+                    <th style="text-align:right;color:var(--amber)">-ask</th>
+                  </tr>
+                </thead>
+                <tbody id="vot-metrics-body"></tbody>
+              </table>
+
+              <div class="asr-callout" id="asr-callout" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-with-margin">
+          <div class="prose">
+            <h3 data-eli5="What We Found: Humans Hear the Puff Grow, While AI Got Stuck">Empirical Divergence: Human Categorical Perception vs. Machine ASR Priors</h3>
+            <p data-eli5="In published human listening studies (32 people), when the puff of air sits in the blurry middle (<strong>35 ms</strong>), people hear “t” <strong>35.8%</strong> of the time on <code>-ash</code> and <strong>54.4%</strong> of the time on <code>-ask</code>: a real word-clue nudge of 18.6 points! Once the puff gets huge (60 to 110 ms), human ears clearly hear “t” almost every single time.">
+              Comparing the published human reference data (Oruk Research, reporting N = 32 held-out listeners on the /d/ to /t/ continuum) against the verified Batch 02 ASR smoke test exposes a striking structural asymmetry. At the ambiguous <strong>35 ms VOT midpoint</strong>, human listeners shift their /t/ responses by <strong>+18.6 percentage points</strong> depending on lexical context (35.8% /t/ on <code>-ash</code> vs. 54.4% /t/ on <code>-ask</code>), yet cross reliably to /t/ once acoustic VOT reaches clear voiceless durations (60 to 110 ms).
+            </p>
+            <p data-eli5="The AI speech recognizer did something totally different! Even with a giant 110 ms puff of air, it guessed <strong>“Dash” 5 out of 5 times</strong> on <code>-ash</code>, refusing to believe the sound could be a nonword (<em>tash</em>). On <code>-ask</code>, it never guessed <em>“Task”</em> once; instead it guessed <strong>“Desk”</strong> (4 times) and <strong>“Das”</strong> (once). That shows how heavily AI leans on common word habits and breaks when synthetic sounds miss subtle natural cues.">
+              By contrast, the tested ASR system showed <strong>zero sensitivity to the 100 ms VOT continuum</strong>. Across all five <code>-ash</code> stimuli, including 110 ms VOT where aspiration lasts 2,592 samples, ASR returned <strong>“Dash” 5/5 times</strong>. Across <code>-ask</code>, ASR never produced the expected /t/ real word <em>“Task,”</em> returning lexical neighbor <strong>“Desk”</strong> (4/5) and truncated fragment <strong>“Das”</strong> (at 35 ms). Two distinct mechanisms drive this failure: an <strong>over-dominant language-model prior</strong> that suppresses nonword acoustics (<em>tash</em>), and <strong>synthetic cue fragility</strong> where spliced aspiration lacks natural coarticulatory F1/F2 formant transitions.
+            </p>
+          </div>
+          <aside class="margin-note">
+            <strong data-eli5="Why we upgraded from Batch 02 to Open Batch 03">Batch 02 to Batch 03 Methodological Upgrade</strong>
+            <span data-eli5="Earlier Batch 02 clips used a third-party AI voice whose ending came from “dask,” which biased the vowel and had unclear sharing rules. Batch 03 replaces it with 100% open-source Klatt synthesis using neutral vowel transitions so anyone can reuse, cite, and benchmark new Voice-AI models cleanly!">
+              Archived Batch 02 suffixes came from synthetic Charon tokens (<code>dash</code> and <code>dask</code>) with residual voiced transitions and unverified redistribution terms. Open Batch 03 resolves both issues using symmetric neutral alveolar transitions under CC0/MIT, serving as the springboard for multi-generator Voice-AI survival tests.
+            </span>
+          </aside>
+        </div>
+
+        <div class="instrument">
+          <div class="comparison-grid">
+            <div class="svg-panel">
+              <div class="plot-caption-row">
+                <strong data-eli5="Human Ears (Dashed) vs. AI Guesses (Flat Red Line)">Reported Human Reference vs. Measured Batch 02 ASR (% /t/ Responses)</strong>
+                <span>Solid dots = exact published 35 ms human data · Red squares = Batch 02 ASR</span>
+              </div>
+              <svg id="psychometric-svg" class="acoustic-svg" viewBox="0 0 540 265" role="img" aria-label="Comparison of published human Ganong psychometric reference and measured Batch 02 ASR outputs"></svg>
+            </div>
+            <div>
+              <h4 style="font-size:1.12rem;font-weight:700;margin:0 0 8px;" data-eli5="Three Ideas for How Human Brains Do This">Competing Theoretical Accounts</h4>
+              <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;" data-eli5="Click each idea below to see how scientists think human brains mix ear-clues with word-clues, and why AI behaved differently:">
+                Psycholinguistics debates <em>where</em> lexical knowledge enters speech perception. Inspect how each human model contrasts with Batch 02 ASR behavior:
+              </p>
+              <div class="theory-tabs" role="group" aria-label="Select psycholinguistic account">
+                <button type="button" class="theory-btn" data-theory="merge" aria-pressed="true" data-eli5="Idea 1: Merge (Team Vote)">Merge (Decision Stage)</button>
+                <button type="button" class="theory-btn" data-theory="trace" aria-pressed="false" data-eli5="Idea 2: TRACE (Echo Back)">TRACE (Interactive Feedback)</button>
+                <button type="button" class="theory-btn" data-theory="static" aria-pressed="false" data-eli5="Idea 3: Simple Combo">Static Evidence</button>
+              </div>
+              <div class="theory-panel" id="theory-panel" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: COMMUNICATIVE-IMPACT ASR -->
+    <section class="module-section" id="module-2">
+      <div class="container">
+        <div class="prose-with-margin">
+          <div class="prose">
+            <h2 data-eli5="2. Beyond Spelling Grades: Why Word Error Rate Misses Dangerous AI Mix-Ups">2. Communicative-Impact ASR Benchmark: Measuring What WER Hides</h2>
+            <p data-eli5="Normal AI voice tests use a score called <strong>Word Error Rate (WER)</strong>, which basically counts how many words did not match. Sounds fair, right? Wait until you see what happens! If a robot drops the single word <em>“not”</em> from <em>“I did not approve the robot’s stop,”</em> it gets a tiny <strong>14% error score</strong>, even though it just flipped a safety order completely backwards! Meanwhile, changing <em>“We’re”</em> to <em>“We are”</em> looks like a huge <strong>50% error</strong> even though nobody’s meaning changed at all.">
+              Module 1 demonstrates that ASR errors are rarely random noise; they reflect systematic language-model priors and cue collapse. Yet standard <strong>Word Error Rate (WER)</strong> treats every insertion, deletion, or substitution as equally costly. Deleting <em>“not”</em> in a seven-word robot safety directive yields a modest <strong>14.3% WER</strong> while reversing the speaker’s intent; dropping rising question intonation yields <strong>0.0% WER</strong> while converting a verification check into an assertion; standardizing <em>“Where’s da beef?”</em> into <em>“Where’s the beef?”</em> erases cultural register at <strong>33.3% WER</strong>.
+            </p>
+            <p data-eli5="Our <strong>Communicative-Impact Score (CIS)</strong> grades what actually matters to humans on a scale from <code>0.00</code> (harmless) to <code>1.00</code> (total meaning break), flagging sneaky <strong>Silent Meaning Breaks</strong> where the spelling score looks tiny, yet trust, safety, or culture got broken.">
+              To operationalize communicative fidelity for media psychology and HRI benchmarks, SpeechBench Module 2 pairs Levenshtein WER and CER with a <strong>six-class Communicative-Impact Score (CIS)</strong> aggregated via noisy-OR weighting (<code>1 - prod(1 - w_i)</code>) and a <strong>WER-CIS Divergence Index (<code>CIS - WER</code>)</strong>. Items falling in the upper-left quadrant (<code>WER &lt;= 35%</code>, <code>CIS &gt;= 0.55</code>) are flagged as <strong>Silent Meaning Breaks</strong>.
+            </p>
+          </div>
+          <aside class="margin-note">
+            <strong data-eli5="Ready for the 50-clip Common Voice test">Common Voice 26.0 Pilot Pipeline</strong>
+            <span data-eli5="Our Python scoring script runs automatically on these 12 local diagnostic examples right now, and is ready to score 50 real human clips from Common Voice 26.0 once downloaded.">
+              The deterministic 50-clip Common Voice 26.0 Whisper pilot shares this exact Python harness via <code>speechbench/communicative-asr/run_common_voice_pilot.py</code>. Below are the 12 verified local diagnostic records (5 measured R4H records and 7 controlled stress pairs).
+            </span>
+          </aside>
+        </div>
+
+        <div class="diagram-card">
+          <div class="diagram-card-head">
+            <h3 data-eli5="Spot the Trap: Low Error Score ≠ Safe AI!">Visual Comparison: Why Raw WER Fails Human-Centered Speech Evaluation</h3>
+            <span class="diagram-tag" data-eli5="Visual Example">Silent Meaning Break vs. Benign Drift</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 1040 178" role="img" aria-label="Side-by-side illustration comparing a low-WER high-danger negation drop with a high-WER harmless contraction expansion">
+            <rect x="10" y="12" width="495" height="154" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+            <rect x="28" y="28" width="176" height="24" rx="12" fill="#e11d48"/>
+            <text x="116" y="44" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">SILENT MEANING BREAK</text>
+            <text x="28" y="80" fill="#171b2e" font-size="14" font-weight="700">Human said: “I did <tspan fill="#e11d48" text-decoration="underline">not</tspan> approve the robot’s stop.”</text>
+            <text x="28" y="104" fill="#373c52" font-size="14">AI wrote: “I did approve the robot’s stop.”</text>
+            <rect x="28" y="122" width="185" height="30" rx="8" fill="#ffffff" stroke="#bbf7d0"/>
+            <text x="120" y="141" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">Old WER: 14.3% (Looks fine!)</text>
+            <rect x="226" y="122" width="256" height="30" rx="8" fill="#e11d48"/>
+            <text x="354" y="141" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">R4H Impact (CIS): 1.00: Opposite meaning!</text>
+
+            <rect x="535" y="12" width="495" height="154" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <rect x="553" y="28" width="172" height="24" rx="12" fill="#2563eb"/>
+            <text x="639" y="44" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">HARMLESS SPELLING DRIFT</text>
+            <text x="553" y="80" fill="#171b2e" font-size="14" font-weight="700">Human said: “<tspan fill="#2563eb">We’re</tspan> ready to start.”</text>
+            <text x="553" y="104" fill="#373c52" font-size="14">AI wrote: “<tspan fill="#2563eb">We are</tspan> ready to start.”</text>
+            <rect x="553" y="122" width="190" height="30" rx="8" fill="#ffffff" stroke="#fde68a"/>
+            <text x="648" y="141" text-anchor="middle" fill="#b45309" font-size="12" font-weight="700">Old WER: 50.0% (Looks bad!)</text>
+            <rect x="756" y="122" width="252" height="30" rx="8" fill="#0d9488"/>
+            <text x="882" y="141" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">R4H Impact (CIS): 0.15: Meaning safe!</text>
+          </svg>
+        </div>
+
+        <div class="instrument" aria-label="Communicative-Impact ASR Results Explorer">
+          <div class="instrument-head">
+            <div>
+              <h3 data-eli5="Interactive Danger-Zone Map (Spelling Score vs. Real Harm)">WER vs. Communicative-Impact Explorer (Diagnostic Suite v0.1)</h3>
+              <p class="instrument-sub" data-eli5="Squares = real AI mistakes we measured in our lab (SpeechBench and Signal Show). Circles = test sentences. Click any dot in the pink Danger Zone to see why spelling scores missed it!">
+                Squares represent measured local R4H outputs (Batch 02 Ganong ASR and Signal Show ElevenLabs Empress V4 normalization); circles represent controlled psycholinguistic and HRI stress pairs. Click any point or row to inspect.
+              </p>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-label" data-eli5="Average Spelling Score (WER)">Suite Micro WER</span>
+              <span class="kpi-val" id="kpi-micro-wer">0%</span>
+              <span class="kpi-sub" data-eli5="Words mismatched">Standard token edit distance</span>
+            </div>
+            <div class="kpi-box violet">
+              <span class="kpi-label" data-eli5="Average Meaning Harm (CIS)">Mean Communicative Impact (CIS)</span>
+              <span class="kpi-val" id="kpi-macro-cis">0.00</span>
+              <span class="kpi-sub" data-eli5="0 = safe, 1 = broken meaning">Noisy-OR severity in [0, 1]</span>
+            </div>
+            <div class="kpi-box coral">
+              <span class="kpi-label" data-eli5="Sneaky Silent Breaks">Silent Meaning Breaks</span>
+              <span class="kpi-val danger" id="kpi-silent-breaks">0 / 0</span>
+              <span class="kpi-sub" data-eli5="Small WER, huge meaning break">Low WER (&lt;=35%) with CIS &gt;= 0.55</span>
+            </div>
+            <div class="kpi-box amber">
+              <span class="kpi-label" data-eli5="How Much WER Missed">Mean Divergence (CIS - WER)</span>
+              <span class="kpi-val" id="kpi-divergence">0.00</span>
+              <span class="kpi-sub" data-eli5="Plus (+) = WER hid the harm">Positive = WER understates harm</span>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <label for="filter-provenance">Source filter:</label>
+            <select id="filter-provenance" class="filter-select">
+              <option value="ALL">All 12 diagnostic items</option>
+              <option value="measured">Measured local R4H records only (5)</option>
+              <option value="controlled">Controlled stress pairs only (7)</option>
+            </select>
+
+            <label for="filter-tag">Error type:</label>
+            <select id="filter-tag" class="filter-select">
+              <option value="ALL">All error categories</option>
+              <option value="LEXICAL_POLARITY_INVERSION">Lexical / Polarity Inversion (w=1.00)</option>
+              <option value="PHONETIC_BOUNDARY_COLLAPSE">Phonetic Boundary Collapse (w=0.85)</option>
+              <option value="DIALECTAL_VERNACULAR_ERASURE">Dialectal / Vernacular Erasure (w=0.80)</option>
+              <option value="PRAGMATIC_STANCE_FLATTENING">Pragmatic &amp; Stance Flattening (w=0.70)</option>
+              <option value="PROSODIC_STRUCTURAL_LOSS">Prosodic / Structural Loss (w=0.55)</option>
+              <option value="BENIGN_ORTHOGRAPHIC_DRIFT">Benign Orthographic Drift (w=0.15)</option>
+            </select>
+          </div>
+
+          <div class="scatter-grid">
+            <div class="svg-panel">
+              <div class="plot-caption-row">
+                <strong data-eli5="Old Spelling Score (Left to Right) vs. Real Harm (Bottom to Top)">WER vs. Communicative-Impact Score (CIS)</strong>
+                <span>Squares = measured local · Circles = controlled pairs</span>
+              </div>
+              <svg id="scatter-svg" class="acoustic-svg" viewBox="0 0 540 285" role="img" aria-label="Scatter plot comparing WER and Communicative-Impact Score"></svg>
+            </div>
+            <div class="theory-panel" id="selected-item-inspector" aria-live="polite"></div>
+          </div>
+
+          <div class="eval-table-wrap">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Item &amp; Source</th>
+                  <th>Reference vs. Observed Hypothesis</th>
+                  <th>WER</th>
+                  <th>CIS</th>
+                  <th>CIS - WER</th>
+                  <th>Regime &amp; Taxonomy Tags</th>
+                </tr>
+              </thead>
+              <tbody id="eval-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="sandbox-box">
+            <h4 data-eli5="Try It Yourself: Meaning-Break Checker!">Interactive Rule-Screener Sandbox (Client-Side Mirror of <code>eval_harness.py</code>)</h4>
+            <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-secondary);" data-eli5="Type any sentence a human says and what an AI hears, or click a quick example button, to see if the old spelling score misses a meaning break! Everything stays right in your browser.">
+              Test how the deterministic taxonomy separates low-WER meaning breaks from high-WER benign drift. All computation stays in your browser; nothing is logged or transmitted.
+            </p>
+            <div class="sandbox-presets">
+              <button type="button" class="preset-btn" data-ref="I did not approve the robot's stop." data-hyp="I did approve the robot's stop.">Preset: Negation Drop</button>
+              <button type="button" class="preset-btn" data-ref="Where's da beef?" data-hyp="Where's the beef?">Preset: Vernacular Erasure</button>
+              <button type="button" class="preset-btn" data-ref="You're sure the arm stopped?" data-hyp="You're sure the arm stopped.">Preset: Zero-WER Question Loss</button>
+              <button type="button" class="preset-btn" data-ref="We're ready to start." data-hyp="We are ready to start.">Preset: Benign Contraction</button>
+            </div>
+            <div class="sandbox-grid">
+              <div class="field-group">
+                <label for="sandbox-ref" data-eli5="What the human actually said">Reference utterance</label>
+                <input id="sandbox-ref" type="text" value="Honestly, I did not approve the stop?">
+              </div>
+              <div class="field-group">
+                <label for="sandbox-hyp" data-eli5="What the AI wrote down">Observed ASR / TTS hypothesis</label>
+                <input id="sandbox-hyp" type="text" value="I did approve the stop.">
+              </div>
+            </div>
+            <div class="sandbox-output" id="sandbox-output" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Voice-AI Generator Survival Scorecard -->
+        <div class="instrument" id="generator-scorecard" aria-label="Voice-AI Generator Survival Scorecard">
+          <div class="instrument-head">
+            <div>
+              <h3 data-eli5="Voice-AI Generator Survival Board: Which Speech Tools Survive Our Tests?">Voice-AI Generator Survival Scorecard (Springboard Harness)</h3>
+              <p class="instrument-sub" data-eli5="Compare how different voice generators and speech-to-text tools hold up on tricky puffs of air (Ganong), cultural slang, and meaning breaks. Add new voice models anytime with compare_generators.py!">
+                Cross-system summary generated by <code>speechbench/communicative-asr/compare_generators.py</code> tracking Ganong boundary survival, vernacular retention, and provenance across tested voice pipelines.
+              </p>
+            </div>
+          </div>
+          <div class="eval-table-wrap" style="margin-top:0;">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Voice-AI System &amp; Provenance</th>
+                  <th>Ganong VOT Survival</th>
+                  <th>Vernacular / Prosody Audit</th>
+                  <th>Key Result</th>
+                </tr>
+              </thead>
+              <tbody id="generator-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="module-section" id="references">
+      <div class="container">
+        <div class="prose">
+          <h2 data-eli5="3. Research Papers &amp; Sources Behind This Lab">3. References &amp; Methodological Provenance</h2>
+        </div>
+        <ol class="refs-list">
+          <li>Ganong, W. F. (1980). Phonetic categorization in auditory word perception. <em>Journal of Experimental Psychology: Human Perception and Performance</em>, 6(1), 110 to 125. <a href="https://doi.org/10.1037/0096-1523.6.1.110">doi:10.1037/0096-1523.6.1.110</a></li>
+          <li>McClelland, J. L., &amp; Elman, J. L. (1986). The TRACE model of speech perception. <em>Cognitive Psychology</em>, 18(1), 1 to 86.</li>
+          <li>Norris, D., McQueen, J. M., &amp; Cutler, A. (2000). Merging information in speech recognition: Feedback is never necessary. <em>Behavioral and Brain Sciences</em>, 23(3), 299 to 325.</li>
+          <li>Bidelman, G. M., Pearson, C., &amp; Harrison, A. (2021). Lexical influences on categorical speech perception are driven by a temporoparietal circuit. <em>Journal of Cognitive Neuroscience</em>, 33(5), 840 to 853. <a href="https://direct.mit.edu/jocn/article/33/5/840/97374/Lexical-Influences-on-Categorical-Speech">MIT Press</a></li>
+          <li>Yi (Oruk Research). <em>How word knowledge shapes the sounds we hear.</em> <a href="https://oruk.ai/research/how-word-knowledge-shapes-the-sounds-we-hear">oruk.ai/research</a></li>
+          <li>Examining Phone Interpolation in Text-to-Speech Continua for Speech Perception Research (2026 preprint). <a href="https://arxiv.org/html/2612.11353v1">arXiv:2612.11353v1</a></li>
+          <li>Brunswik, E. (1956). <em>Perception and the Representative Design of Psychological Experiments.</em> University of California Press.</li>
+          <li>Clark, H. H., &amp; Brennan, S. E. (1991). Grounding in communication. In <em>Perspectives on Socially Shared Cognition</em> (pp. 127 to 149). APA.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>Research4Humans · SpeechBench</strong> · Open-source evaluation workspace (Batch 03 stimuli released under CC0-1.0 / MIT via <code>build_open_vot_batch03.py</code>). Your sandbox entries and playback stay in your browser; if aggregate Cloudflare Web Analytics is enabled for Research4Humans, it counts page visits by URL only and never records task interactions.</p>
+      <p><a href="/">R4H Home</a> · <a href="/sound-lab/">Sound-Lab</a> · <a href="/signal-show/">Signal Show</a> · <a href="/motion-trace-lab/">Motion-Trace Lab</a> · <a href="/cognitive-experiments/">Cognition Lab</a></p>
+    </div>
+  </footer>
+
+  <script src="/shared/r4h-mode.js"></script>
+  <script src="data/ganong_batch02_measured.js"></script>
+  <script src="data/communicative_eval_results.js"></script>
+  <script src="data/generator_survival_scorecard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
