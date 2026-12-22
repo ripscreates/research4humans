@@ -14,7 +14,7 @@ Two people can give advice the same weight, yet only one gets closer to the righ
 
 - **[SpeechBench](https://research4humans.com/speechbench/)**. [Change one word](https://research4humans.com/speechbench/#calculator) to see how transcript errors are scored, then explore results from small speech recognition pilots.
 - **[Cognition Lab](https://research4humans.com/cognitive-experiments/)**. Spot a change in a storefront scene in one of eight demos of attention, perception and memory.
-- **[BCI Playground](https://bcilab-wave-explorer.pentagonal-contraption.workers.dev/)**. Mix simulated waves and look for patterns in noise. This external demo uses no brain recordings.
+- **[BCI Playground](https://research4humans.com/bci-lab/)**. Mix simulated waves and test a synthetic decoder to see how patterns appear in noise. Browser-only; uses no brain recordings.
 
 Trying a [public demo](https://research4humans.com/agenda/#demos) does not enroll you in a study. [See what stays in your browser](https://research4humans.com/ethics/).
 
