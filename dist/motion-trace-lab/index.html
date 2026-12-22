@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-reading-mode="academic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Motion-Trace Lab: Exploring written expression as continuous physical motion rather than flat text, built local-first for Research4Humans.">
+  <meta property="og:title" content="Motion-Trace Lab | Research4Humans">
+  <meta property="og:description" content="Local-first handwriting kinematics comparing reMarkable physical trajectories against static raster images and coordinate-only handwriting models.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:url" content="https://research4humans.com/motion-trace-lab/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <title>Motion-Trace Lab | Research4Humans</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dept-motion">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="r4-header">
+  <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+  <nav aria-label="Main">
+    <a href="/agenda/">Research</a>
+    <a href="/agenda/#demos" aria-current="page">Demos</a>
+    <a href="/notes/">Field notes</a>
+    <a href="/ethics/">Ethics</a>
+    <a href="/about/">About</a>
+    <a href="/work-with-us/">Contact</a>
+  </nav>
+</header>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge" aria-hidden="true">R4H</span>
+        <span class="brand-text">
+          <span class="brand-root">Research4Humans</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-lab">Motion-Trace Lab</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/sound-lab/">Sound-Lab</a>
+        <a href="/speechbench/lab/">SpeechBench</a>
+        <a href="/signal-show/">Signal Show</a>
+        <a href="./index.html" aria-current="page">Motion-Trace Lab</a>
+      </nav>
+      <div class="mode-toggle-wrap" role="group" aria-label="Choose reading level">
+        <button type="button" class="mode-btn" data-set-mode="academic" aria-pressed="true">Researcher</button>
+        <button type="button" class="mode-btn" data-set-mode="eli5" aria-pressed="false">Explain Like I’m 5</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="eli5-banner" role="status">
+    <div class="container eli5-banner-inner">
+      <span><strong>Plain-Language Mode is ON:</strong> Everyday guide to how handwriting moves like a dance, and what gets lost when computers flatten it into a still photo!</span>
+      <button type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" data-set-mode="academic">Switch to Researcher terms</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="motion-hero hero-ambient">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker-pill">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span data-eli5="Motion-Trace Lab · Handwriting &amp; Movement">Research4Humans Handwriting &amp; Kinematics Department · Local-First</span>
+          </p>
+          <h1 data-eli5="Handwriting Is Physical Movement, Not Just Flat Ink on a Page">Written Expression as Physical Motion, Not Just Static Text</h1>
+          <p class="motion-lede" data-eli5="When someone writes or draws by hand, their pen speeds up, slows down, pauses, and presses harder or softer. A flat screenshot erases all of that movement! Motion-Trace Lab studies real stroke trajectories locally on your device, regardless of what language is being written.">
+            Motion-Trace Lab examines continuous handwriting and drawing trajectories (stroke ordering, velocity shifts, dwell pauses, and pen pressure) as observable, non-lexical physical expression regardless of script or language. All analysis runs strictly locally with zero uploads or response storage.
+          </p>
+        </div>
+        <aside class="meta-card" aria-label="Department metadata">
+          <dl>
+            <div>
+              <dt data-eli5="Real Sample Loaded">Measured Local Capture</dt>
+              <dd data-eli5="49 real pen points from a reMarkable tablet calligraphy stroke">reMarkable <code>rmscene 0.8.0</code> · Page 10, Stroke 162 (49 points, 6 channels)</dd>
+            </div>
+            <div>
+              <dt data-eli5="Privacy Promise">Execution Boundary</dt>
+              <dd data-eli5="Runs 100% on your computer with zero uploads or tracking">Strictly local-only execution; zero uploads or cloud response storage</dd>
+            </div>
+            <div>
+              <dt>Open Schema &amp; Validator</dt>
+              <dd><a href="./schema/motion_trace_schema.json"><code>motion_trace_schema.json</code></a> · <code>analyze_motion_trace.py</code></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Visual Comparison Diagram -->
+    <section class="lab-section" style="padding-bottom:30px;">
+      <div class="container">
+        <div class="diagram-card">
+          <div class="diagram-card-head">
+            <h3 data-eli5="Picture Guide: What Disappears When You Flatten a Pen Stroke into a Photo">Visual Comparison: Continuous Kinematic Trace vs. Static Raster Image</h3>
+            <span class="diagram-tag" data-eli5="Why motion matters">Stroke vs. Raster Loss</span>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 1040 164" role="img" aria-label="Comparison showing a rich multi-channel pen trajectory on the left and a flat black silhouette on the right">
+            <rect x="10" y="14" width="490" height="136" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+            <text x="28" y="42" fill="#0f766e" font-size="14.5" font-weight="700">Dynamic Motion Trace (6 Observable Channels)</text>
+            <path d="M 38 98 C 84 52, 138 118, 198 76 S 320 112, 430 66" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="38" cy="98" r="6" fill="#2563eb"/>
+            <circle cx="198" cy="76" r="6" fill="#d97706"/>
+            <circle cx="430" cy="66" r="6" fill="#e11d48"/>
+            <text x="28" y="132" fill="#344e46" font-size="12">Preserves stroke order, pressure ramp (0 to 187), speed, and dwell pauses</text>
+
+            <path d="M 508 82 L 534 82" stroke="#475569" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <polygon points="534,76 546,82 534,88" fill="#475569"/>
+
+            <rect x="552" y="14" width="476" height="136" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="570" y="42" fill="#334155" font-size="14.5" font-weight="700">Flattened Raster Image (2 Static Coordinates)</text>
+            <path d="M 580 98 C 626 52, 680 118, 740 76 S 862 112, 972 66" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+            <text x="570" y="132" fill="#64748b" font-size="12">Only static (x, y) pixels survive; order, pressure, speed, and pauses vanish</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Replay Workbench -->
+    <section class="lab-section" id="replay">
+      <div class="container">
+        <div class="prose-row">
+          <div class="prose">
+            <h2 data-eli5="1. Watch a Real Pen Stroke Move Point by Point">1. Interactive Kinematic Replay: reMarkable Calligraphy Stroke 162</h2>
+            <p data-eli5="Below is a real 49-point pen stroke captured on a reMarkable tablet! Press <strong>Replay Pen Motion</strong> or drag the slider to watch how the hand paused, ramped up pressure from 0 to 187, curved sharply, and lifted off the page. Then click <strong>Static Raster</strong> to see all of those hidden clues vanish instantly.">
+              Rather than relying solely on coordinate-only corpora, this workbench loads a real 49-point calligraphy trajectory parsed via <code>rmscene 0.8.0</code> (<code>x, y, pressure, speed, direction, width</code>). Toggle between dynamic channels and the flattened raster silhouette to inspect exactly what conventional image-only OCR pipelines discard.
+            </p>
+          </div>
+          <aside class="guard-note">
+            <strong data-eli5="Current Lab Focus: Physical Stroke Baselines">Baseline Kinematic Scope</strong>
+            <span data-eli5="Right now, this workbench measures physical pen movement (speed, pressure, and turning curves) to build clean human baselines before testing AI-generated handwriting models like PenGPT.">
+              This baseline workbench measures directly observable stroke geometry and kinematics (order, pressure, speed, direction, and dwell pauses), establishing grounded human reference traces for future comparative studies with generative handwriting models such as PenGPT.
+            </span>
+          </aside>
+        </div>
+
+        <div class="instrument" aria-label="Interactive stroke trajectory replay instrument">
+          <div class="instrument-head">
+            <div>
+              <h3 data-eli5="Live Stroke Replay vs. Flat Picture Comparator">Stroke-vs-Raster Kinematic Workbench (Real Local Capture)</h3>
+              <p class="instrument-sub" data-eli5="Switch how the stroke is colored (Pressure, Speed, Order, or Flat Raster) and scrub through all 49 captured points.">
+                Inspect all 49 sequential samples alongside synchronized pressure and velocity profiles extracted by <code>analyze_motion_trace.py</code>.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="play-replay-btn" data-eli5="Replay Pen Motion">Play Stroke Replay</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label" data-eli5="Captured Pen Points">Sampled Points</span>
+              <span class="kpi-val" id="kpi-points">49</span>
+              <span class="kpi-sub">6 kinematic channels each</span>
+            </div>
+            <div class="kpi-box indigo">
+              <span class="kpi-label" data-eli5="Total Pen Travel">Total Path Length</span>
+              <span class="kpi-val" id="kpi-path">0 px</span>
+              <span class="kpi-sub">Continuous Euclidean trace</span>
+            </div>
+            <div class="kpi-box ochre">
+              <span class="kpi-label" data-eli5="Pen Pressure Range">Pressure Range</span>
+              <span class="kpi-val" id="kpi-pressure">0 to 187</span>
+              <span class="kpi-sub">Zero on touch-down to peak</span>
+            </div>
+            <div class="kpi-box slate">
+              <span class="kpi-label" data-eli5="Tiny Pause Moments">Zero-Speed Dwells</span>
+              <span class="kpi-val" id="kpi-dwells">0</span>
+              <span class="kpi-sub">Points where speed = 0</span>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="mode-pills" role="group" aria-label="Choose stroke visualization channel">
+              <button type="button" class="viz-btn" data-viz="pressure" aria-pressed="true" data-eli5="Color by Pressure">Color: Pressure</button>
+              <button type="button" class="viz-btn" data-viz="speed" aria-pressed="false" data-eli5="Color by Speed">Color: Speed</button>
+              <button type="button" class="viz-btn" data-viz="order" aria-pressed="false" data-eli5="Color by Start to Finish">Color: Stroke Order</button>
+              <button type="button" class="viz-btn raster" data-viz="raster" aria-pressed="false" data-eli5="Flatten to Static Picture">Static Raster (Flattened)</button>
+            </div>
+          </div>
+
+          <div class="replay-grid">
+            <div class="canvas-panel">
+              <div class="panel-caption">
+                <strong data-eli5="2D Pen Path on the Page">Spatial Trajectory Canvas (Stroke 162)</strong>
+                <span>Line width tracks real captured pen width</span>
+              </div>
+              <svg id="stroke-svg" class="stroke-svg" viewBox="0 0 440 340" role="img" aria-label="Interactive spatial trajectory of captured pen stroke"></svg>
+              <div class="scrubber-row">
+                <label for="point-scrubber" style="font-size:12.5px;font-weight:700;color:var(--muted);">Scrub:</label>
+                <input id="point-scrubber" type="range" min="2" max="49" value="49">
+                <span class="scrubber-val" id="scrubber-val">Point 49 / 49</span>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="panel-caption">
+                <strong data-eli5="Pressure (Green) and Speed (Orange) Along the Stroke">Synchronized Pressure (Teal) &amp; Speed (Ochre) Profile</strong>
+                <span>Sample index #1 to #49</span>
+              </div>
+              <svg id="profile-svg" class="profile-svg" viewBox="0 0 500 275" role="img" aria-label="Chart of pen pressure and speed across the 49 captured points"></svg>
+              <div class="point-readout" id="point-readout" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset & Provenance Comparison -->
+    <section class="lab-section" id="dry-lab">
+      <div class="container">
+        <div class="prose-row">
+          <div class="prose">
+            <h2 data-eli5="2. Human Pen Motion vs. Coordinate-Only AI Proxy (Dry-Lab Baseline)">2. Dry-Lab Baseline: Human reMarkable Kinematics vs. Coordinate-Only Model Output</h2>
+            <p data-eli5="Most AI handwriting generators only predict flat (x, y) dots at steady speed, without pen pressure or tiny human pauses! Below, watch your real reMarkable stroke replay side by side against a constant-speed coordinate-only reconstruction so you can immediately see the movement gap we will test against models like PenGPT.">
+              Generative handwriting models trained on coordinate-only corpora typically predict smooth <code>(x, y)</code> polylines without pressure modulation, tool width variation, or natural motor dwell pauses. This dry-lab comparator replays the captured reMarkable stroke alongside a uniform arc-length coordinate-only proxy to quantify the kinematic gap ahead of PenGPT and open-model evaluations.
+            </p>
+          </div>
+          <aside class="guard-note">
+            <strong data-eli5="Ready for Your Next reMarkable Notebook">Batch Baseline Toolkit Ready</strong>
+            <span data-eli5="Use our printable 1-page reMarkable prompt sheet and local Python batch script to turn 40 to 60 of your own strokes into a complete baseline dataset offline!">
+              Expand this baseline locally using <code>REMARKABLE_PROMPT_SHEET.md</code> and <code>scripts/batch_rmscene_ingester.py</code> to compile multi-stroke human baseline datasets offline.
+            </span>
+          </aside>
+        </div>
+
+        <div class="instrument" aria-label="Side-by-side human vs coordinate-only kinematic comparator">
+          <div class="instrument-head">
+            <div>
+              <h3 data-eli5="Side-by-Side Sync Replay: Human Pen (Left) vs. Flat-Speed AI Proxy (Right)">Synchronized Dual Replay: 6-Channel Human Trace vs. Coordinate-Only Proxy</h3>
+              <p class="instrument-sub" data-eli5="Hit Sync Replay! Notice how the human stroke pauses, thickens, and presses harder on curves while the synthetic proxy glides at one robotic thickness and speed.">
+                Press Sync Replay to observe how human dwell pauses, pressure ramps, and calligraphy width modulation diverge from a uniform-velocity coordinate-only path.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="dual-replay-btn" data-eli5="Play Side-by-Side Replay">Sync Dual Replay</button>
+          </div>
+
+          <div class="replay-grid">
+            <div class="canvas-panel">
+              <div class="panel-caption">
+                <strong style="color:var(--accent);" data-eli5="Human reMarkable Capture (Rich Movement)">Human reMarkable Trace (6 Channels)</strong>
+                <span>Pressure 0 to 187 · 9 dwell pauses · 3.38x width</span>
+              </div>
+              <svg id="dual-human-svg" class="stroke-svg" viewBox="0 0 420 260" role="img" aria-label="Human reMarkable stroke trajectory with pressure and width"></svg>
+            </div>
+            <div class="canvas-panel">
+              <div class="panel-caption">
+                <strong style="color:#475569;" data-eli5="Coordinate-Only AI Proxy (Flat Speed &amp; Width)">Coordinate-Only Proxy (2 Channels)</strong>
+                <span>Flat pressure 0 · 0 dwell pauses · 1.00x width</span>
+              </div>
+              <svg id="dual-proxy-svg" class="stroke-svg" viewBox="0 0 420 260" role="img" aria-label="Uniform-speed coordinate-only reconstruction of the same stroke"></svg>
+            </div>
+          </div>
+
+          <div class="audit-table-wrap" style="margin-top:18px;box-shadow:none;">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Kinematic Dimension</th>
+                  <th>Human reMarkable Baseline (Measured)</th>
+                  <th>Coordinate-Only Model Proxy</th>
+                  <th>Dry-Lab Benchmark Implication</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pressure Modulation</strong></td>
+                  <td>0 to 187 (peak at 88% of stroke)</td>
+                  <td>Flat 0 (absent)</td>
+                  <td>Tests whether generative models capture force ramp-up and lift-off taper.</td>
+                </tr>
+                <tr>
+                  <td><strong>Zero-Speed Dwell Pauses</strong></td>
+                  <td>9 micro-dwell points (speed = 0)</td>
+                  <td>0 dwells (uniform glide)</td>
+                  <td>Isolates motor hesitation and anchor pauses absent in smoothed splines.</td>
+                </tr>
+                <tr>
+                  <td><strong>Stroke Width Ratio</strong></td>
+                  <td>3.38x (width 8 to 27)</td>
+                  <td>1.00x (uniform 10)</td>
+                  <td>Reveals how physical nib tilt and pressure shape expressive ink geometry.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section" id="datasets">
+      <div class="container">
+        <div class="prose-row">
+          <div class="prose">
+            <h2 data-eli5="3. Comparing Two Handwriting Data Sources Honestly">3. Trajectory Sources &amp; Provenance Audit</h2>
+            <p data-eli5="Not every handwriting dataset saves the same clues! Public datasets like UJI Pen Characters give us lots of examples of shapes and stroke order, while tablet captures like reMarkable also record how hard and fast the pen moved. We keep both clearly documented so we never mix up what each dataset can prove.">
+              Different trajectory sources expose different subsets of physical motion. Below is the provenance and kinematic capability comparison guiding local stroke-vs-raster experiments, including the open version check between UJI Pen Characters v1 and v2.
+            </p>
+          </div>
+          <aside class="guard-note">
+            <strong data-eli5="Model &amp; Data Honesty">Checkpoint Provenance Gate</strong>
+            <span data-eli5="Any external AI handwriting checkpoints (like PenGPT) stay offline until their training-data licenses are fully verified.">
+              External handwriting model checkpoints (e.g., PenGPT, whose code is Apache-2.0 while training corpora remain unreleased) stay behind rights and provenance review before any public model outputs are shared.
+            </span>
+          </aside>
+        </div>
+
+        <div class="audit-table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Source &amp; License</th>
+                <th>Scope</th>
+                <th>Stroke Order</th>
+                <th>Pressure &amp; Speed</th>
+                <th>Timestamps</th>
+                <th>Current Audit Status</th>
+              </tr>
+            </thead>
+            <tbody id="corpus-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>Research4Humans · Motion-Trace Lab</strong> · Strictly local-first kinematic workspace. Zero uploads or cloud response storage; if aggregate Cloudflare Web Analytics is enabled for Research4Humans, it counts page visits by URL only and never records canvas interactions.</p>
+      <p><a href="/">R4H Home</a> · <a href="/sound-lab/">Sound-Lab</a> · <a href="/speechbench/lab/">SpeechBench</a> · <a href="/signal-show/">Signal Show</a> · <a href="/cognitive-experiments/">Cognition Lab</a></p>
+    </div>
+  </footer>
+
+  <script src="/shared/r4h-mode.js"></script>
+  <script src="data/motion_trace_measured.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

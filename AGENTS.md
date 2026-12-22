@@ -6,7 +6,7 @@ conflicts with a newer instruction from Ripley, Ripley's instruction wins —
 and update this file in the same change set.
 
 Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
-Last reviewed: 2026-12-18 (Cognition Lab publishing).
+Last reviewed: 2026-12-21 (Sound-Lab, SpeechBench Lab, Signal Show, and Motion-Trace Lab launch).
 
 - Program header: Research opens /agenda/, Demos opens /agenda/#demos,
   Field notes opens /notes/, Contact opens /work-with-us/. Keep the shared
@@ -15,9 +15,8 @@ Last reviewed: 2026-12-18 (Cognition Lab publishing).
 - Field notes (2026-12-16): update /notes/ and /notes/feed.xml together.
   Keep existing anchors and feed GUIDs stable. RSS dates refer to site
   entries. Load third-party players only after explicit visitor action.
-- SpeechBench lives at /speechbench/. Only the public aggregate pilot
-  summaries and synthetic word calculator belong here. No dataset audio,
-  transcripts, identifiers or individual clip results.
+- SpeechBench overview and WER calculator live at `/speechbench/` (public aggregate pilot summaries and synthetic word calculator only; no Common Voice dataset audio or individual clip transcripts). The interactive Ganong VOT (open-source CC0/MIT Batch 03 Klatt synthesis), Beyond-WER Communicative-Impact explorer, and Voice-AI Generator Survival Scorecard live at `/speechbench/lab/`.
+- New lab departments published 2026-12-21: `/sound-lab/` (Audio & Speech hub), `/speechbench/lab/` (open-source Ganong VOT & Beyond-WER lab), `/signal-show/` (Cue Lens exploratory inquiry on prosodic trust, cultural dialogue, and bold stick-figure visual match), and `/motion-trace-lab/` (local-first reMarkable handwriting kinematics). All share `/shared/r4h-theme.css` and `/shared/r4h-mode.js` (persistent Researcher / Explain Like I'm 5 toggle) beneath the burgundy `r4-header` program bar.
 - The BCI Playground is an external educational simulation. Its signals
   are synthetic. A working demo does not imply a running study.
 
