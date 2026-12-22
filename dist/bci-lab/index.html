@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a synthetic EEG-like signal, its oscillatory ingredients, noise, artifacts, and frequency spectrum. Educational simulation only.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>BCI Playground · Wave Explorer and Signal-to-Feature Decoder | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="BCI Playground · Wave Explorer and Signal-to-Feature Decoder | Research4Humans">
+  <meta property="og:description" content="Explore a synthetic EEG-like signal, its oscillatory ingredients, noise, artifacts, and frequency spectrum. Educational simulation only.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BCI Playground · Wave Explorer and Signal-to-Feature Decoder | Research4Humans">
+  <meta name="twitter:description" content="Explore a synthetic EEG-like signal, its oscillatory ingredients, noise, artifacts, and frequency spectrum. Educational simulation only.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #111b2c;
+      --panel-2: #0e1828;
+      --line: #66788d;
+      --text: #eef4fa;
+      --muted: #9caec1;
+      --quiet: #71859b;
+      --teal: #55e0c1;
+      --blue: #75b8ff;
+      --violet: #b29bff;
+      --gold: #ffc879;
+      --coral: #ff8f8f;
+      --green: #79e6bb;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .23);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 6% -5%, rgba(38, 145, 144, .17), transparent 34rem),
+        radial-gradient(ellipse at 100% 12%, rgba(83, 101, 183, .15), transparent 34rem),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a { color: #a5d7ff; text-underline-offset: 3px; }
+    a:hover { color: #d5edff; }
+    button, input { font: inherit; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #9fe9e1;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(151, 174, 199, .12);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+      color: #08201e; background: var(--teal); box-shadow: 0 0 26px rgba(85, 224, 193, .16);
+    }
+    .brand-name { font-weight: 700; letter-spacing: -.02em; }
+    .brand-sub { color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .top-note { display: flex; align-items: center; gap: 9px; color: #b5c7d7; font-size: 12px; font-weight: 650; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px rgba(85,224,193,.55); }
+    .hero { padding: 49px 0 29px; }
+    .eyebrow { color: var(--teal); font-size: 11px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 10px 0 12px; font-size: clamp(34px, 5vw, 54px); line-height: 1.02; letter-spacing: -.055em; }
+    .hero-copy { max-width: 720px; margin: 0; color: #b1c0cf; font-size: 16px; }
+    .hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .synthetic-badge {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px;
+      color: #d0faf1; background: rgba(43, 139, 121, .13); border: 1px solid rgba(85, 224, 193, .28);
+      border-radius: 999px; font-size: 11px; font-weight: 750; letter-spacing: .04em;
+    }
+    .notice {
+      display: flex; align-items: flex-start; gap: 12px; margin: 8px 0 22px; padding: 13px 15px;
+      color: #e8d9b2; background: rgba(145, 111, 47, .12); border: 1px solid rgba(236, 193, 105, .23);
+      border-radius: 13px; font-size: 13px;
+    }
+    .notice strong { color: #ffe2a4; }
+    .notice-icon { color: #ffd482; font-weight: 800; line-height: 1.5; }
+    .explorer-grid { display: grid; grid-template-columns: minmax(280px, 345px) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+    .card {
+      background: linear-gradient(145deg, rgba(20, 32, 50, .96), rgba(15, 25, 41, .96));
+      border: 1px solid rgba(147, 169, 192, .14); border-radius: 18px; box-shadow: var(--shadow);
+    }
+    .controls-card { padding: 19px 18px 18px; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .card-title { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .card-kicker { color: var(--quiet); font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .microcopy { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .tiny-badge { padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; color: #a9bbce; font-size: 10px; white-space: nowrap; }
+    .preset-label { margin: 18px 0 8px; color: #a3b4c6; font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset {
+      padding: 6px 9px; color: #ccdae6; background: #0c1726; border: 1px solid #26364b; border-radius: 8px;
+      cursor: pointer; font-size: 11px; transition: background .15s ease, border-color .15s ease;
+    }
+    .preset:hover { background: #17263a; border-color: #4e6b82; }
+    .slider-list { margin-top: 16px; }
+    .control { padding: 10px 0 11px; border-top: 1px solid rgba(139, 161, 185, .1); }
+    .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 5px; }
+    .control-label { display: flex; align-items: baseline; gap: 7px; font-size: 12px; font-weight: 700; }
+    .control-label .freq { color: var(--quiet); font-size: 10px; font-weight: 550; }
+    output { color: #d9e9f2; font-variant-numeric: tabular-nums; font-size: 11px; }
+    input[type="range"] {
+      display: block; width: 100%; height: 18px; margin: 0; accent-color: var(--teal); cursor: pointer;
+    }
+    .control:nth-child(2) input { accent-color: var(--blue); }
+    .control:nth-child(3) input { accent-color: var(--violet); }
+    .control:nth-child(4) input { accent-color: var(--gold); }
+    .control:nth-child(5) input { accent-color: var(--coral); }
+    .control:nth-child(6) input { accent-color: #c3b0ff; }
+    .slider-hint { display: flex; justify-content: space-between; color: #718499; font-size: 9px; }
+    .quiet-divider { height: 1px; margin: 4px 0 6px; background: rgba(139, 161, 185, .13); }
+    .reset-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 13px; }
+    .local-note { color: #8799ac; font-size: 10px; }
+    .reset {
+      padding: 7px 10px; color: #c8d8e7; background: transparent; border: 1px solid #314358;
+      border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 650;
+    }
+    .reset:hover { background: #19283b; }
+    .visuals-card { min-width: 0; padding: 19px 19px 14px; }
+    .visuals-head { margin-bottom: 13px; }
+    .live-reading { text-align: right; }
+    .live-reading span { display: block; color: var(--quiet); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .live-reading strong { color: #d1eee9; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .chart-block { padding: 12px 0 5px; border-top: 1px solid rgba(139, 161, 185, .12); }
+    .chart-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .chart-heading h3 { margin: 0; font-size: 12px; }
+    .chart-heading span { color: var(--quiet); font-size: 10px; }
+    .canvas-wrap { width: 100%; height: 198px; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .chart-caption { margin: 4px 0 0; color: #8295a9; font-size: 10px; }
+    .band-legend { display: flex; flex-wrap: wrap; gap: 7px 12px; margin: 6px 0 3px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; color: #a9b9c8; font-size: 10px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .section { margin-top: 40px; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+    .section h2 { margin: 4px 0 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.04em; }
+    .section-lede { max-width: 500px; margin: 0; color: var(--muted); font-size: 13px; }
+    .pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+    .step {
+      min-height: 172px; padding: 15px 15px 14px; background: rgba(17, 27, 44, .8); border: 1px solid rgba(147, 169, 192, .14); border-radius: 14px;
+    }
+    .step-num { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .step-num .arrow { color: #52677d; font-size: 17px; }
+    .step h3 { margin: 0 0 6px; font-size: 14px; }
+    .step p { margin: 0; color: #a2b3c4; font-size: 11px; }
+    .step .mini { display: inline-block; margin-top: 9px; padding: 3px 6px; color: #d1c1ff; background: rgba(137, 112, 212, .12); border: 1px solid rgba(170, 147, 242, .18); border-radius: 6px; font-size: 9px; }
+    .reality-note { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .note-card { padding: 16px 17px; background: rgba(17, 27, 44, .63); border: 1px solid rgba(147, 169, 192, .12); border-radius: 14px; }
+    .note-card h3 { margin: 0 0 8px; font-size: 13px; }
+    .note-card p { margin: 0; color: #a2b3c4; font-size: 12px; }
+    .note-card ul { margin: 7px 0 0; padding-left: 18px; color: #a2b3c4; font-size: 11px; }
+    .note-card li + li { margin-top: 4px; }
+    .research-card { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px 19px; }
+    .research-item { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+    .research-icon { width: 34px; height: 34px; display: grid; place-items: center; color: var(--teal); background: rgba(85,224,193,.1); border: 1px solid rgba(85,224,193,.19); border-radius: 10px; font-weight: 800; }
+    .research-item h3 { margin: 0 0 4px; font-size: 12px; }
+    .research-item p { margin: 0; color: #a2b3c4; font-size: 11px; }
+    .research-item a { font-size: 11px; }
+    .source-note { color: #8295a9; font-size: 10px; }
+    .footer { margin-top: 36px; padding: 16px 0 27px; border-top: 1px solid rgba(151,174,199,.12); color: #8192a5; font-size: 10px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 900px) {
+      .explorer-grid { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 12px; }
+      .controls-card, .visuals-card { padding-left: 14px; padding-right: 14px; }
+      .canvas-wrap { height: 175px; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 24px, 560px); }
+      .topbar { height: 62px; }
+      .brand-sub { display: none; }
+      .top-note { font-size: 10px; }
+      .hero { padding: 34px 0 23px; }
+      .hero-row { display: block; }
+      .hero-copy { font-size: 14px; }
+      .hero-row .synthetic-badge { margin-top: 15px; }
+      .notice { font-size: 12px; }
+      .explorer-grid { grid-template-columns: 1fr; }
+      .controls-card { order: 1; }
+      .visuals-card { order: 2; }
+      .canvas-wrap { height: 190px; }
+      .pipeline { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .step { min-height: 0; padding: 13px; }
+      .step-num .arrow { display: none; }
+      .reality-note, .research-card { grid-template-columns: 1fr; }
+      .section { margin-top: 32px; }
+      .section-top { display: block; }
+      .section-lede { margin-top: 8px; }
+      .footer-row { display: block; }
+      .footer-row span { display: block; margin-top: 4px; }
+    }
+    @media (max-width: 400px) {
+      .wrap { width: calc(100% - 18px); }
+      .pipeline { grid-template-columns: 1fr; }
+      .live-reading { display: none; }
+      .chart-heading span { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    .skip-link { position: absolute; z-index: 100; top: 8px; left: 8px; transform: translateY(-160%); padding: 10px 14px; color: #06231f; background: var(--teal); border-radius: 8px; font-weight: 750; }
+    .skip-link:focus { transform: translateY(0); }
+    .theme-button { min-height: 40px; padding: 8px 12px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .theme-button:hover { background: var(--panel-2); }
+    .explain-button { min-height: 40px; padding: 8px 12px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .explain-button[aria-pressed="true"] { color: var(--action-text); background: var(--action-bg); border-color: var(--action-bg); }
+    .explain-button:hover { filter: brightness(1.08); }
+    .topbar-actions { display: flex; align-items: center; gap: 14px; }
+    .decoder-layout { display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .decoder-controls, .decoder-results { padding: 18px; min-width: 0; }
+    .decoder-controls h3, .decoder-results h3 { margin: 0; font-size: 14px; }
+    .decoder-copy { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+    .decoder-control { padding: 14px 0; border-top: 1px solid var(--line); }
+    .decoder-control:first-of-type { margin-top: 14px; }
+    .decoder-control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .decoder-control label { font-size: 12px; font-weight: 750; }
+    .decoder-control output { color: var(--text); font-size: 12px; font-weight: 700; }
+    .decoder-control input[type="range"] { display: block; width: 100%; min-height: 30px; accent-color: var(--teal); }
+    .decoder-hint { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+    .decoder-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .decoder-actions button { min-height: 44px; padding: 9px 12px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12px; }
+    .decoder-actions button.primary { color: var(--action-text); background: var(--action-bg); border-color: var(--action-bg); }
+    .decoder-actions button:hover { filter: brightness(1.08); }
+    .decoder-privacy { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+    .decoder-note { margin: 0 0 16px; }
+    .decoder-results-head { display: flex; justify-content: space-between; align-items: start; gap: 14px; }
+    .decoder-badges { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+    .decoder-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--panel-2); font-size: 10px; font-weight: 750; }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 15px 0; }
+    .metric { min-width: 0; padding: 11px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; }
+    .metric-label { display: block; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .metric strong { display: block; margin-top: 4px; color: var(--text); font-size: 19px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .feature-chart-wrap { margin-top: 13px; padding: 10px 10px 5px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
+    .feature-chart { display: block; width: 100%; height: auto; min-height: 160px; }
+    .feature-chart text { fill: var(--chart-axis); font: 11px system-ui, sans-serif; }
+    .chart-summary { margin: 5px 2px 2px; color: var(--muted); font-size: 11px; }
+    .trial-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 13px; padding: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    .trial-card h4 { margin: 0 0 7px; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .trial-card p { margin: 3px 0; font-size: 12px; }
+    .trial-outcome { display: inline-block; margin-top: 4px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .trial-outcome[data-correct="true"] { color: var(--success); }
+    .trial-outcome[data-correct="false"] { color: var(--error); }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .confusion-table, .ledger-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .confusion-table caption, .ledger-table caption { padding: 6px 0 9px; color: var(--muted); text-align: left; font-weight: 750; }
+    .confusion-table th, .confusion-table td, .ledger-table th, .ledger-table td { padding: 8px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .confusion-table th, .ledger-table th { color: var(--text); background: var(--panel-2); }
+    .confusion-table td, .ledger-table td { color: var(--text); }
+    .matrix-good { color: var(--success); font-weight: 800; }
+    .matrix-error { color: var(--error); font-weight: 800; }
+    .ledger-details { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .ledger-details summary { padding: 11px 12px; color: var(--text); cursor: pointer; font-size: 12px; font-weight: 750; }
+    .ledger-details .table-wrap { padding: 0 10px 10px; }
+    .ledger-table tr.current-trial { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .legend-symbol { display: inline-block; width: 18px; height: 3px; background: var(--band-color); border-top: 1px dashed currentColor; }
+    .band-legend .legend-dot { border-radius: 0; width: 18px; height: 4px; background: var(--band-pattern) !important; }
+    .band-legend .legend-item:nth-child(1) { --band-pattern: repeating-linear-gradient(to right, var(--band-color) 0 2px, transparent 2px 5px); }
+    .band-legend .legend-item:nth-child(2) { --band-pattern: repeating-linear-gradient(to right, var(--band-color) 0 6px, transparent 6px 9px); }
+    .band-legend .legend-item:nth-child(3) { --band-pattern: repeating-linear-gradient(to right, var(--band-color) 0 3px, transparent 3px 5px, var(--band-color) 5px 6px, transparent 6px 9px); }
+    .band-legend .legend-item:nth-child(4) { --band-pattern: repeating-linear-gradient(to right, var(--band-color) 0 8px, transparent 8px 11px); }
+    .band-legend .legend-item:nth-child(5) { --band-pattern: repeating-linear-gradient(to right, var(--band-color) 0 1px, transparent 1px 4px); }
+    .band-legend .legend-item:nth-child(1) { --band-color: var(--band-delta); }
+    .band-legend .legend-item:nth-child(2) { --band-color: var(--band-theta); }
+    .band-legend .legend-item:nth-child(3) { --band-color: var(--band-alpha); }
+    .band-legend .legend-item:nth-child(4) { --band-color: var(--band-beta); }
+    .band-legend .legend-item:nth-child(5) { --band-color: var(--band-gamma); }
+    :root {
+      --teal-dark: #006e61; --action-bg: #55e0c1; --action-text: #08201e; --focus: #53d9ff; --success: #79e6bb; --error: #ff9c9c;
+      --chart-axis: #b4c3d1; --chart-grid: rgba(185,203,219,.25); --chart-strong-grid: rgba(204,219,232,.40);
+      --band-delta: #55e0c1; --band-theta: #75b8ff; --band-alpha: #b29bff; --band-beta: #ffc879; --band-gamma: #ff8f8f;
+      --link: #a5d7ff;
+    }
+    a { color: var(--link); }
+    a:hover { color: var(--text); }
+    .chart-caption, .source-note, .footer { color: var(--muted); }
+    .chart-caption { font-size: 11px; }
+    .chart-heading span { color: var(--muted); }
+    .band-legend .legend-item { color: var(--text); font-size: 11px; }
+    .slider-hint { font-size: 10px; }
+    .theme-button, .explain-button, .preset, .reset, .tiny-badge, .decoder-actions button, .decoder-pill, .metric, .feature-chart-wrap, .trial-card, .confusion-table th, .confusion-table td, .ledger-table th, .ledger-table td, .ledger-details { border-color: var(--line); }
+    .step p, .note-card p, .note-card ul, .research-item p { color: var(--muted); }
+    .tiny-badge, .preset-label, .control-label .freq, .slider-hint, .local-note, .live-reading span,
+    .live-reading strong, .research-icon, .step-num .arrow { color: var(--muted); }
+    .synthetic-badge { color: var(--text); }
+    button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline-color: var(--focus); }
+    @media (max-width: 760px) {
+      .decoder-layout { grid-template-columns: 1fr; }
+      .decoder-results-head { display: block; }
+      .decoder-badges { justify-content: flex-start; margin-top: 8px; }
+    }
+    @media (max-width: 500px) {
+      .topbar { height: auto; min-height: 62px; flex-wrap: wrap; padding: 8px 0; }
+      .topbar-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+      .top-note { display: none; }
+      .theme-button, .explain-button { min-height: 44px; padding: 7px 9px; font-size: 10px; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric-grid .metric:last-child { grid-column: 1 / -1; }
+      .trial-card { grid-template-columns: 1fr; }
+      .feature-chart { min-height: 130px; }
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f6fa; --panel: #ffffff; --panel-2: #edf2f7; --line: #7b8798;
+      --text: #182436; --muted: #405166; --quiet: #4b5d72;
+      --teal: #006b5a; --teal-dark: #006b5a; --action-bg: #006b5a; --action-text: #ffffff; --blue: #075a91; --violet: #60429a;
+      --gold: #735000; --coral: #a1393c; --green: #176b4a;
+      --shadow: 0 12px 30px rgba(31, 47, 67, .10); --focus: #005fcc;
+      --success: #176b4a; --error: #9f2727; --link: #075985;
+      --chart-axis: #33465b; --chart-grid: rgba(44,64,87,.22); --chart-strong-grid: rgba(35,53,76,.42);
+      --band-delta: #006b5a; --band-theta: #075a91; --band-alpha: #60429a; --band-beta: #735000; --band-gamma: #a1393c;
+    }
+    :root[data-theme="light"] body { background: radial-gradient(ellipse at 6% -5%, rgba(27,130,119,.08), transparent 34rem), radial-gradient(ellipse at 100% 12%, rgba(76,103,153,.08), transparent 34rem), var(--bg); }
+    :root[data-theme="light"] .topbar, :root[data-theme="light"] .footer { border-color: #a0aab7; }
+    :root[data-theme="light"] .top-note { color: #33475e; }
+    :root[data-theme="light"] .hero-copy { color: #405166; }
+    :root[data-theme="light"] .brand-mark { color: #ffffff; }
+    :root[data-theme="light"] .synthetic-badge { color: #155647; background: #e5f5ef; border-color: #578a78; }
+    :root[data-theme="light"] .notice { color: #4e3d14; background: #fff5d8; border-color: #92752c; }
+    :root[data-theme="light"] .notice strong, :root[data-theme="light"] .notice-icon { color: #49370d; }
+    :root[data-theme="light"] .card { background: #fff; border-color: #8794a5; }
+    :root[data-theme="light"] .tiny-badge { color: #33475e; border-color: #7b8798; }
+    :root[data-theme="light"] .preset { color: #24364b; background: #eef3f8; border-color: #7b8798; }
+    :root[data-theme="light"] .preset:hover { background: #dfe8f1; border-color: #53667b; }
+    :root[data-theme="light"] output { color: #24364b; }
+    :root[data-theme="light"] .reset { color: #24364b; border-color: #65758a; }
+    :root[data-theme="light"] .reset:hover { background: #e4ebf2; }
+    :root[data-theme="light"] .step, :root[data-theme="light"] .note-card { background: #fff; border-color: #8794a5; }
+    :root[data-theme="light"] .step .mini { color: #4d347a; background: #efe9fb; border-color: #8777a7; }
+    :root[data-theme="light"] .research-icon { color: #006b5a; background: #e5f5ef; border-color: #578a78; }
+
+    :root[data-theme="light"] .theme-button, :root[data-theme="light"] .explain-button { color: #182436; background: #fff; border-color: #65758a; }
+    :root[data-theme="light"] .explain-button[aria-pressed="true"] { color: #fff; background: #006b5a; border-color: #006b5a; }
+    :root[data-theme="light"] .chart-caption, :root[data-theme="light"] .source-note, :root[data-theme="light"] .footer { color: #405166; }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme]) { color-scheme: light; }
+    }
+    .r4-header a, .r4-header a:hover, .r4-header a:focus-visible { color: #fff9f5; }
+    .r4-header .r4-home span { color: #ffb4c5; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="r4-skip" href="#top">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+  <div class="wrap topbar" role="region" aria-label="BCI Playground controls">
+    <a class="brand" href="#top" aria-label="BCILab Decoder Playground, top of page">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span><span class="brand-name">BCILab</span><span class="brand-sub">&nbsp; Decoder Playground</span></span>
+    </a>
+    <div class="topbar-actions"><div class="top-note"><span class="dot" aria-hidden="true"></span> Browser-only · no data sent</div><button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button><button class="theme-button" id="theme-toggle" type="button">Use light theme</button></div>
+  </div>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Module 01 · Signal ingredients</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title">Wave Explorer</h1>
+          <p class="hero-copy" data-simple="We mix pretend wiggles with a little mess. Watch how the made-up signal looks as time passes and at different speeds.">Mix a few simple rhythms with noise and artifact. Watch how the same synthetic signal looks over time and across frequencies.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> SYNTHETIC SIGNAL · NOT EEG</div>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div><strong data-simple="A pretend example, not a brain recording.">Teaching model, not a brain recording.</strong> <span data-simple="This page draws every line with simple math. The heights are made-up numbers. The band names are rough labels; they do not tell us what someone thinks, feels, or how healthy they are.">Every curve here is generated by simple math in this page. Its amplitudes are arbitrary, and its frequency-band labels are approximate conventions, not labels for thoughts, emotions, focus, or health.</span></div>
+    </div>
+
+    <section class="explorer-grid" aria-label="Synthetic signal controls and visualizations">
+      <div class="card controls-card">
+        <div class="card-head">
+          <div>
+            <div class="card-kicker" data-simple="Make a pretend signal">Signal builder</div>
+            <h2 class="card-title" id="controls-title">Adjust the ingredients</h2>
+            <p class="microcopy" data-simple="Move a slider to make one kind of pretend wiggle bigger or smaller. These numbers are not real brain readings.">Strength is relative and unitless.</p>
+          </div>
+          <span class="tiny-badge" title="The made-up line has 256 points for each second shown." data-simple="256 pretend points each second">256 samples/s</span>
+        </div>
+
+        <div class="preset-label" data-simple="Ready-made pretend mixes">Quick mixes</div>
+        <div class="preset-row" aria-label="Signal presets">
+          <button class="preset" type="button" data-preset="alpha" data-simple="More of one middle-speed wiggle">Alpha prominent</button>
+          <button class="preset" type="button" data-preset="slow" data-simple="More slow wiggles">Slow mix</button>
+          <button class="preset" type="button" data-preset="noisy" data-simple="More random and blinky bumps">Noisy mix</button>
+        </div>
+
+        <div class="slider-list">
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="delta">Delta <span class="freq" title="Approximate frequency range; band boundaries vary." data-simple-title="About how fast these pretend wiggles move; names can vary." data-simple="very slow wiggles">~0.5-4 Hz</span></label><output id="delta-out" for="delta">24%</output></div>
+            <input id="delta" type="range" min="0" max="100" value="24" aria-describedby="band-note">
+            <div class="slider-hint"><span>off</span><span data-simple="how big in this pretend mix">relative strength</span><span>strong</span></div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="theta">Theta <span class="freq" title="Approximate frequency range; band boundaries vary." data-simple-title="About how fast these pretend wiggles move; names can vary." data-simple="slow wiggles">~4-8 Hz</span></label><output id="theta-out" for="theta">16%</output></div>
+            <input id="theta" type="range" min="0" max="100" value="16" aria-describedby="band-note">
+            <div class="slider-hint"><span>off</span><span>relative strength</span><span>strong</span></div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="alpha">Alpha <span class="freq" title="Approximate frequency range; band boundaries vary." data-simple-title="About how fast these pretend wiggles move; names can vary." data-simple="middle-speed wiggles">~8-13 Hz</span></label><output id="alpha-out" for="alpha">72%</output></div>
+            <input id="alpha" type="range" min="0" max="100" value="72" aria-describedby="band-note">
+            <div class="slider-hint"><span>off</span><span>relative strength</span><span>strong</span></div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="beta">Beta <span class="freq" title="Approximate frequency range; band boundaries vary." data-simple-title="About how fast these pretend wiggles move; names can vary." data-simple="faster wiggles">~13-30 Hz</span></label><output id="beta-out" for="beta">28%</output></div>
+            <input id="beta" type="range" min="0" max="100" value="28" aria-describedby="band-note">
+            <div class="slider-hint"><span>off</span><span>relative strength</span><span>strong</span></div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="gamma">Gamma <span class="freq" title="Approximate frequency range; band boundaries vary." data-simple-title="About how fast these pretend wiggles move; names can vary." data-simple="very fast wiggles">~30+ Hz</span></label><output id="gamma-out" for="gamma">14%</output></div>
+            <input id="gamma" type="range" min="0" max="100" value="14" aria-describedby="band-note">
+            <div class="slider-hint"><span>off</span><span>relative strength</span><span>strong</span></div>
+          </div>
+          <div class="quiet-divider" aria-hidden="true"></div>
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="noise" data-simple="Random pretend bumps">Random noise</label><output id="noise-out" for="noise">14%</output></div>
+            <input id="noise" type="range" min="0" max="100" value="14">
+            <div class="slider-hint"><span>none</span><span data-simple="how much">mix level</span><span>high</span></div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label class="control-label" for="artifact" data-simple="Pretend blink / muscle-like bumps">Blink / muscle-like artifact</label><output id="artifact-out" for="artifact">12%</output></div>
+            <input id="artifact" type="range" min="0" max="100" value="12">
+            <div class="slider-hint"><span>none</span><span data-simple="how much pretend bumping">synthetic artifact mix</span><span>high</span></div>
+          </div>
+        </div>
+        <p id="band-note" class="sr-only" data-simple="These names are rough labels for how fast a made-up wiggle moves. The number ranges can differ. Nothing here is measured from a brain.">Frequency ranges are approximate teaching conventions. The generated signal is not a brain measurement.</p>
+        <div class="reset-row">
+          <span class="local-note" data-simple="These pretend settings stay here and are not saved.">Changes stay in this tab; nothing is saved.</span>
+          <button class="reset" id="reset" type="button">Reset mix</button>
+        </div>
+      </div>
+
+      <div class="card visuals-card">
+        <div class="card-head visuals-head">
+          <div>
+            <div class="card-kicker" data-simple="See the pretend signal">Live visualization</div>
+            <h2 class="card-title">One mixture, two views</h2>
+          </div>
+          <div class="live-reading"><span data-simple="Biggest shown wiggle speed">Strongest shown peak</span><strong id="peak-reading">--</strong></div>
+        </div>
+
+        <div class="chart-block">
+        <div class="chart-heading"><h3 data-simple="The wiggle over time">Time-domain trace</h3><span data-simple="2 seconds · how tall the pretend wiggle is">2-second window · relative amplitude (a.u.)</span></div>
+          <div class="canvas-wrap"><canvas id="waveform" role="img" aria-describedby="wave-caption" aria-label="Plot of the synthetic signal over two seconds. A text description follows."></canvas></div>
+          <p class="chart-caption" id="wave-caption" data-simple="This wiggly line is made by adding the pretend rhythms, pretend random bumps, and pretend blink-like bumps you picked. It is not a brain recording.">The curve is the sum of the selected oscillations, deterministic random noise, and a synthetic blink/muscle-like artifact.</p>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-heading"><h3 data-simple="How much wiggle at each speed">Frequency spectrum</h3><span data-simple="Each bump is compared with the biggest one">Relative level · dB from the largest peak</span></div>
+          <div class="canvas-wrap"><canvas id="spectrum" role="img" aria-describedby="spectrum-caption" aria-label="Frequency spectrum of the same synthetic signal from zero to sixty hertz. A text description follows."></canvas></div>
+          <div class="band-legend" aria-label="Approximate frequency-band conventions" data-simple-aria-label="Names for pretend wiggles that move at different speeds">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--band-delta)"></span><span data-simple="Delta · very slow">Delta</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--band-theta)"></span><span data-simple="Theta · slow">Theta</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--band-alpha)"></span><span data-simple="Alpha · middle speed">Alpha</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--band-beta)"></span><span data-simple="Beta · faster">Beta</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--band-gamma)"></span><span data-simple="Gamma · very fast">Gamma</span></span>
+          </div>
+          <p class="chart-caption" id="spectrum-caption" data-simple="A tall bump means this pretend mix has more wiggle at that speed. Real brain-sensor pictures depend on many things. This one is only a toy, not a brain reading.">A peak shows energy at a frequency in this toy mixture. Real EEG spectra are shaped by the person, task, sensors, reference, artifacts, and analysis choices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pipeline-title">
+      <div class="section-top">
+        <div><div class="eyebrow">From measurement to interaction</div><h2 id="pipeline-title">Where a decoder would fit</h2></div>
+        <p class="section-lede" data-simple="A real helper needs more than a wiggle name. People need to know the task, measure real signals, check the guess, and choose safe actions carefully.">A practical HCI system needs more than a rhythm label: it needs a defined task, a measured signal, a validated estimate, and a careful action policy.</p>
+      </div>
+      <div class="pipeline">
+        <article class="step">
+          <div class="step-num">01 · Record <span class="arrow" aria-hidden="true">→</span></div>
+          <h3>Signal + task</h3>
+          <p data-simple="First, real sensors take careful measurements while a person does a known task. This page records nothing.">Collect neural measurements under an approved, clearly defined task and acquisition protocol. This page records nothing.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02 · Represent <span class="arrow" aria-hidden="true">→</span></div>
+          <h3>Features</h3>
+          <p data-simple="Next, clean a small piece of the signal and measure a useful part. Noise and bumps can change what we measure.">Preprocess a window and derive task-relevant features, such as band power or a time-locked response. Noise and artifacts can alter them.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03 · Estimate <span class="arrow" aria-hidden="true">→</span></div>
+          <h3>Task-specific model</h3>
+          <p data-simple="A computer rule learns from real examples and makes a guess about a specific task. It can be wrong, and different people can have different signals.">A model trained and tested on suitable recordings estimates a defined label. Uncertainty, false activations, and person-to-person variation matter.</p>
+          <span class="mini">Not a thought reader</span>
+        </article>
+        <article class="step">
+          <div class="step-num">04 · Respond <span class="arrow" aria-hidden="true">✓</span></div>
+          <h3>HCI action policy</h3>
+          <p data-simple="If the guess is good enough, a tool might offer an action. A person should be able to check it, say yes, or safely wait.">An interface may turn a sufficiently reliable task estimate into a candidate action, with feedback, confirmation, and a safe “wait” option.</p>
+        </article>
+      </div>
+      <div class="reality-note">
+        <article class="note-card">
+          <h3>What this toy can show</h3>
+          <p data-simple="It shows how pretend wiggles change when we add or remove them, and how pretend mess can hide a pattern.">How adding or reducing simple oscillations changes a waveform and its spectrum, and how noise or artifact can obscure a pattern.</p>
+        </article>
+        <article class="note-card">
+          <h3>What Wave Explorer cannot show</h3>
+          <ul>
+            <li data-simple="It does not copy a real person's brain or real sensor readings.">It does not model an individual brain, electrode montage, or real EEG variability.</li>
+            <li data-simple="It cannot find what someone means, tell if they are sick, or control a tool. The decoder below is pretend too.">Wave Explorer does not extract features, train a classifier, infer intent, diagnose, or trigger an HCI action. The separate decoder below is also a toy.</li>
+            <li data-simple="It cannot tell us how well a real decoder would work.">It provides no evidence of real-world decoder accuracy, usability, or performance.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="context-title">
+      <div class="section-top">
+        <div><div class="eyebrow">Research context</div><h2 id="context-title">Real models use recorded data</h2></div>
+        <p class="section-lede">These examples help place the toy in context; neither model powers this page.</p>
+      </div>
+      <div class="card research-card">
+        <article class="research-item">
+          <div class="research-icon" aria-hidden="true">UB</div>
+          <div>
+            <h3>Meta FAIR · Universal Brain</h3>
+            <p>A research model for existing recordings across EEG, MEG, intracranial EEG, fMRI, and fNIRS. It is not a sensor or a direct readout of unprompted thoughts.</p>
+            <a href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener noreferrer">Read the project repository ↗</a>
+          </div>
+        </article>
+        <article class="research-item">
+          <div class="research-icon" aria-hidden="true">BD</div>
+          <div>
+            <h3>Meta FAIR · Brain Perception Decoder</h3>
+            <p>A specific research study reconstructed video, sound, and language from roughly 30-second fMRI windows while participants watched films. The generated output is an imperfect inference, not a literal replay. It is not the method used here.</p>
+            <a href="https://github.com/facebookresearch/brain-perception-decoder" target="_blank" rel="noopener noreferrer">Repository</a>
+            <span class="source-note"> · </span>
+            <a href="https://raw.githubusercontent.com/facebookresearch/brain-perception-decoder/main/paper/brain_perception_decoder.pdf" target="_blank" rel="noopener noreferrer">Research paper (PDF) ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="source-note" style="margin:9px 2px 0">Band edges shown above are approximate conventions; common definitions differ at boundaries and by context. See, for example, the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9749579/" target="_blank" rel="noopener noreferrer">review of EEG band ranges and signal artifacts ↗</a>. A frequency band alone does not identify a thought, emotion, level of focus, or diagnosis.</p>
+    </section>
+
+    <section class="section" id="signal-decoder" aria-labelledby="decoder-title">
+      <div class="section-top">
+        <div><div class="eyebrow" data-simple="Part 2 · numbers and a sorting rule">Module 02 · Feature and model</div><h2 id="decoder-title" data-simple="Pretend number sorter">Signal-to-Feature Decoder</h2></div>
+        <p class="section-lede" data-simple="Here, a simple pretend rule sorts made-up examples into A or B. Change the pretend mess or the dividing line and see when its guesses are right or wrong.">Follow labeled, simulated trials through one unitless feature and a simple threshold classifier. Change noise, mismatch, and the decision boundary to see uncertainty and errors.</p>
+      </div>
+      <div class="notice decoder-note" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <div><strong data-simple="A see-through pretend game, not brain decoding.">Transparent toy model, not EEG decoding.</strong> <span data-simple="A and B are just names we made up. All numbers are made for this page. They do not tell us about a person or what real brain tools can do.">“Pattern A” and “Pattern B” are arbitrary labels. The feature values and confidence proxy are generated for this demo; they do not describe a person, mental state, or real decoder performance.</span></div>
+      </div>
+      <div class="decoder-layout">
+        <section class="card decoder-controls" aria-labelledby="decoder-controls-title">
+          <div class="card-kicker" data-simple="Change the pretend game">Model controls</div>
+          <h3 id="decoder-controls-title" data-simple="Change the pretend settings">Change the synthetic conditions</h3>
+          <p class="decoder-copy" data-simple="Each setting makes the same 24 pretend examples again, so we can compare them fairly.">Each setting regenerates the same 24 trials from a fixed formula, so comparisons are reproducible.</p>
+          <div class="decoder-control">
+            <div class="decoder-control-head"><label for="decoder-noise" data-simple="Pretend bumps">Measurement noise</label><output id="decoder-noise-out" for="decoder-noise">20%</output></div>
+            <input id="decoder-noise" type="range" min="0" max="100" step="5" value="20" aria-describedby="decoder-noise-help">
+            <div class="decoder-hint"><span data-simple="few bumps">low</span><span data-simple="many bumps">high</span></div>
+            <p class="decoder-copy" id="decoder-noise-help" data-simple="From 0 to 100. More noise adds more pretend bumps to the examples.">Range 0-100%; step 5%. Adds repeatable variation around each group's expected feature value.</p>
+          </div>
+          <div class="decoder-control">
+            <div class="decoder-control-head"><label for="decoder-mismatch" data-simple="How much A and B blend together">Parameter mismatch</label><output id="decoder-mismatch-out" for="decoder-mismatch">10%</output></div>
+            <input id="decoder-mismatch" type="range" min="0" max="100" step="5" value="10" aria-describedby="decoder-mismatch-help">
+            <div class="decoder-hint"><span data-simple="easy to tell apart">matched</span><span data-simple="more alike">shifted</span></div>
+            <p class="decoder-copy" id="decoder-mismatch-help" data-simple="From 0 to 100. More mismatch makes A and B look more alike, but the rule keeps its old dividing line.">Range 0-100%; step 5%. Pulls the two groups of example values closer together, while the rule keeps its old threshold.</p>
+          </div>
+          <div class="decoder-control">
+            <div class="decoder-control-head"><label for="decoder-threshold" data-simple="Guess-changing line">Decision threshold</label><output id="decoder-threshold-out" for="decoder-threshold">50%</output></div>
+            <input id="decoder-threshold" type="range" min="25" max="75" step="1" value="50" aria-describedby="decoder-threshold-help">
+            <div class="decoder-hint"><span data-simple="line at 25%">25%</span><span data-simple="line at 75%">75%</span></div>
+            <p class="decoder-copy" id="decoder-threshold-help" data-simple="Move the line from 25% to 75%. Numbers below the line get an A guess; numbers on or above it get a B guess. Press Apply to use the new line.">Range 25-75%; step 1%. Values below the applied threshold predict A; values at or above it predict B. Apply to update the rule.</p>
+          <div class="decoder-actions"><button class="primary" id="apply-threshold" type="button" data-simple="Use this line">Apply threshold</button></div>
+          </div>
+          <div class="decoder-actions"><button id="next-trial" type="button" data-simple="Next pretend example">Next synthetic trial</button><button id="reset-decoder" type="button" data-simple="Start the pretend game again">Reset decoder</button></div>
+          <p class="decoder-privacy">No response is collected or saved. All trial values are computed in this browser tab; there is no network request.</p>
+        </section>
+
+        <section class="card decoder-results" aria-labelledby="decoder-results-title">
+          <div class="decoder-results-head">
+            <div><div class="card-kicker" data-simple="See what the rule did">Inspectable output</div><h3 id="decoder-results-title" data-simple="Number → guess → what happened">Feature → prediction → outcome</h3></div>
+            <div class="decoder-badges"><span class="decoder-pill" data-simple="24 pretend examples">24 synthetic trials</span><span class="decoder-pill" id="applied-threshold-pill">Applied threshold: 50%</span></div>
+          </div>
+          <div class="metric-grid" aria-label="Overall trial results" data-simple-aria-label="How the rule did on these pretend examples">
+            <div class="metric"><span class="metric-label" data-simple="Right guesses">Correct</span><strong id="correct-count">--</strong></div>
+            <div class="metric"><span class="metric-label" data-simple="Wrong guesses">Errors</span><strong id="error-count">--</strong></div>
+            <div class="metric"><span class="metric-label" data-simple="Right guesses in this pretend set (not a real-world score)">Accuracy in this toy set</span><strong id="accuracy-value">--</strong></div>
+          </div>
+          <div class="feature-chart-wrap">
+            <svg class="feature-chart" id="feature-chart" viewBox="0 0 560 190" role="img" aria-labelledby="feature-chart-title feature-chart-desc">
+              <title id="feature-chart-title" data-simple="Made-up numbers for 24 pretend examples">Synthetic feature values across 24 labeled trials</title>
+              <desc id="feature-chart-desc" data-simple="Each dot is one made-up number from 0 to 1. Circles are A; triangles are B; X marks a wrong guess. The up-and-down line is the rule's dividing line.">Each point shows one simulated feature value on a zero-to-one scale. Circles mark Pattern A trials, triangles mark Pattern B trials, and an X marks a classification error. The vertical line is the applied decision threshold.</desc>
+            </svg>
+              <p class="chart-summary" id="feature-chart-summary" data-simple="These are made-up numbers. Circles are A, triangles are B, and X means a wrong guess. The line is the rule's dividing line.">Feature values are unitless and synthetic. Circles identify A, triangles identify B, and X markers identify errors; the threshold is shown as a vertical line.</p>
+          </div>
+          <div class="trial-card" aria-labelledby="selected-trial-title">
+            <div>
+              <h4 id="selected-trial-title"><span data-simple="Pretend example">Selected synthetic trial</span> <span id="selected-trial-number">1 of 24</span></h4>
+              <p><strong data-simple="Made-up answer:">Known label:</strong> <span id="selected-actual">--</span> · <strong data-simple="Number:">Feature:</strong> <span id="selected-feature">--</span></p>
+              <p><strong data-simple="Rule's guess:">Prediction:</strong> <span id="selected-prediction">--</span> · <strong data-simple="Distance-from-line number:">Confidence proxy:</strong> <span id="selected-confidence">--</span></p>
+              <span class="trial-outcome" id="selected-outcome" data-correct="true">--</span>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:13px">
+            <table class="confusion-table" id="confusion-table">
+            <caption data-simple="A count of each pretend answer and the rule's guess, out of 24">Confusion matrix · counts out of the 24 synthetic trials</caption>
+              <thead><tr><th scope="col" data-simple="Pretend answer ↓ / rule's guess →">Known label ↓ / Prediction →</th><th scope="col" data-simple="Pretend A">Pattern A</th><th scope="col" data-simple="Pretend B">Pattern B</th></tr></thead>
+              <tbody><tr><th scope="row" data-simple="Pretend A">Pattern A</th><td id="matrix-aa">--</td><td id="matrix-ab">--</td></tr><tr><th scope="row" data-simple="Pretend B">Pattern B</th><td id="matrix-ba">--</td><td id="matrix-bb">--</td></tr></tbody>
+            </table>
+          </div>
+          <details class="ledger-details">
+            <summary data-simple="See all 24 pretend examples">Inspect all 24 synthetic trials</summary>
+            <div class="table-wrap"><table class="ledger-table" id="trial-ledger">
+              <caption data-simple="Made-up numbers, guesses, distance from the line, and whether each guess matched">Generated feature values, predictions, confidence proxy, and outcomes</caption>
+              <thead><tr><th scope="col" data-simple="Example">Trial</th><th scope="col" data-simple="Pretend answer">Known label</th><th scope="col" data-simple="Made-up number">Feature (unitless)</th><th scope="col" data-simple="Rule's guess">Prediction</th><th scope="col" data-simple="Distance from line, not chance">Confidence proxy</th><th scope="col" data-simple="Did the guess match?">Outcome</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </details>
+          <p class="decoder-copy" style="margin-top:12px" data-simple="The confidence number only tells how far a dot is from the line. It is not a real chance of being right. Shapes and words also show the answers, not just colors.">Confidence proxy is a teaching shortcut based only on distance from the threshold, not a measured chance of being right. The chart uses both color and shape/marker labels; the table carries the same values in text.</p>
+        </section>
+      </div>
+      <p class="sr-only" id="decoder-live" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-row"><strong>BCILab Decoder Playground · Wave Explorer</strong><span>Synthetic educational demo · no live device access · no input storage</span></div>
+    <div style="margin-top:5px">The signal and all controls run locally in your browser. Source links open only if you choose them. <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <script>
+    (() => {
+      'use strict';
+      const SAMPLE_RATE = 256;
+      const SAMPLE_COUNT = 512;
+      const WINDOW_SECONDS = SAMPLE_COUNT / SAMPLE_RATE;
+      const bandDefs = [
+        { id: 'delta', hz: 2.5, token: '--band-delta' },
+        { id: 'theta', hz: 6, token: '--band-theta' },
+        { id: 'alpha', hz: 10, token: '--band-alpha' },
+        { id: 'beta', hz: 20, token: '--band-beta' },
+        { id: 'gamma', hz: 36, token: '--band-gamma' }
+      ];
+      const defaults = { delta: 24, theta: 16, alpha: 72, beta: 28, gamma: 14, noise: 14, artifact: 12 };
+      const presets = {
+        alpha: { delta: 10, theta: 14, alpha: 82, beta: 15, gamma: 6, noise: 12, artifact: 7 },
+        slow: { delta: 76, theta: 62, alpha: 18, beta: 8, gamma: 3, noise: 16, artifact: 10 },
+        noisy: { delta: 30, theta: 26, alpha: 48, beta: 34, gamma: 24, noise: 68, artifact: 58 }
+      };
+      const ids = [...bandDefs.map(b => b.id), 'noise', 'artifact'];
+      const inputs = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+      const outputs = Object.fromEntries(ids.map(id => [id, document.getElementById(`${id}-out`)]));
+      const waveCanvas = document.getElementById('waveform');
+      const spectrumCanvas = document.getElementById('spectrum');
+      const peakReading = document.getElementById('peak-reading');
+      let lastSignal = new Float32Array(SAMPLE_COUNT);
+      let lastPeakHz = null;
+      const isSimple = () => document.documentElement.dataset.explanations === 'simple';
+
+      function readValues() {
+        const values = {};
+        for (const id of ids) values[id] = Number(inputs[id].value);
+        return values;
+      }
+
+      function gaussian(t, center, width) {
+        const z = (t - center) / width;
+        return Math.exp(-0.5 * z * z);
+      }
+
+      function makeSignal(values) {
+        // Fixed seed makes a given control setting reproducible. No user data are read or retained.
+        let seed = 0x51A7E;
+        const random = () => {
+          seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+          return ((seed >>> 0) / 4294967295) * 2 - 1;
+        };
+        const signal = new Float32Array(SAMPLE_COUNT);
+        const artifactMix = values.artifact / 100;
+        const noiseMix = values.noise / 100;
+        for (let i = 0; i < SAMPLE_COUNT; i++) {
+          const t = i / SAMPLE_RATE;
+          let y = 0;
+          for (const band of bandDefs) {
+            const strength = (values[band.id] / 100) * 0.85;
+            y += strength * Math.sin(2 * Math.PI * band.hz * t + 0.22 * bandDefs.indexOf(band));
+          }
+          // A simple blink-like transient and a brief higher-frequency muscle-like burst.
+          const blink = 1.35 * gaussian(t, 0.76, 0.022) - 0.68 * gaussian(t, 0.81, 0.035) + 0.92 * gaussian(t, 1.54, 0.028);
+          const muscleWindow = gaussian(t, 0.47, 0.14) + 0.75 * gaussian(t, 1.66, 0.12);
+          const muscle = 0.32 * muscleWindow * (Math.sin(2 * Math.PI * 43 * t) + 0.45 * Math.sin(2 * Math.PI * 51 * t));
+          y += artifactMix * (blink + muscle);
+          y += noiseMix * 0.5 * random();
+          signal[i] = y;
+        }
+        return signal;
+      }
+
+      function fft(real, imag) {
+        const n = real.length;
+        for (let i = 1, j = 0; i < n; i++) {
+          let bit = n >> 1;
+          for (; j & bit; bit >>= 1) j ^= bit;
+          j ^= bit;
+          if (i < j) {
+            [real[i], real[j]] = [real[j], real[i]];
+            [imag[i], imag[j]] = [imag[j], imag[i]];
+          }
+        }
+        for (let size = 2; size <= n; size <<= 1) {
+          const half = size >> 1;
+          const angle = -2 * Math.PI / size;
+          const wStepR = Math.cos(angle), wStepI = Math.sin(angle);
+          for (let start = 0; start < n; start += size) {
+            let wR = 1, wI = 0;
+            for (let k = 0; k < half; k++) {
+              const even = start + k, odd = even + half;
+              const tR = wR * real[odd] - wI * imag[odd];
+              const tI = wR * imag[odd] + wI * real[odd];
+              const uR = real[even], uI = imag[even];
+              real[even] = uR + tR; imag[even] = uI + tI;
+              real[odd] = uR - tR; imag[odd] = uI - tI;
+              const nextWR = wR * wStepR - wI * wStepI;
+              wI = wR * wStepI + wI * wStepR; wR = nextWR;
+            }
+          }
+        }
+      }
+
+      function prepareSpectrum(signal) {
+        const real = new Float64Array(SAMPLE_COUNT);
+        const imag = new Float64Array(SAMPLE_COUNT);
+        for (let i = 0; i < SAMPLE_COUNT; i++) {
+          const hann = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (SAMPLE_COUNT - 1));
+          real[i] = signal[i] * hann;
+        }
+        fft(real, imag);
+        const bins = [];
+        let maxMag = 0, peakIndex = 1;
+        for (let k = 1; k <= Math.floor(60 * SAMPLE_COUNT / SAMPLE_RATE); k++) {
+          const mag = Math.hypot(real[k], imag[k]);
+          bins.push({ hz: k * SAMPLE_RATE / SAMPLE_COUNT, mag });
+          if (mag > maxMag) { maxMag = mag; peakIndex = k; }
+        }
+        return { bins, maxMag, peakHz: peakIndex * SAMPLE_RATE / SAMPLE_COUNT };
+      }
+
+      function setupCanvas(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        const w = Math.max(280, rect.width);
+        const h = Math.max(150, rect.height);
+        const targetW = Math.round(w * dpr), targetH = Math.round(h * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW; canvas.height = targetH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function chartToken(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+      function drawWave(signal) {
+        const { ctx, w, h } = setupCanvas(waveCanvas);
+        const left = 43, right = w - 12, top = 11, bottom = h - 25;
+        const plotW = right - left, plotH = bottom - top;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '10px system-ui, sans-serif';
+        ctx.lineWidth = 1;
+        for (let v = -4; v <= 4; v += 2) {
+          const y = top + (4 - v) / 8 * plotH;
+          ctx.strokeStyle = v === 0 ? chartToken('--chart-strong-grid') : chartToken('--chart-grid');
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(v), left - 8, y);
+        }
+        for (let s = 0; s <= 4; s++) {
+          const x = left + (s / 4) * plotW;
+          ctx.strokeStyle = chartToken('--chart-grid'); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillText(`${(s * 0.5).toFixed(s === 0 || s === 4 ? 0 : 1)}s`, x, bottom + 6);
+        }
+        const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+        gradient.addColorStop(0, 'rgba(85,224,193,.10)'); gradient.addColorStop(.5, 'rgba(85,224,193,.015)'); gradient.addColorStop(1, 'rgba(85,224,193,.08)');
+        ctx.beginPath();
+        signal.forEach((v, i) => {
+          const x = left + (i / (signal.length - 1)) * plotW;
+          const y = top + (4 - Math.max(-5.8, Math.min(5.8, v))) / 8 * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(right, bottom); ctx.lineTo(left, bottom); ctx.closePath(); ctx.fillStyle = gradient; ctx.fill();
+        ctx.beginPath();
+        signal.forEach((v, i) => {
+          const x = left + (i / (signal.length - 1)) * plotW;
+          const y = top + (4 - Math.max(-5.8, Math.min(5.8, v))) / 8 * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = chartToken('--teal'); ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.stroke();
+      }
+
+      function drawSpectrum(spectrum) {
+        const { ctx, w, h } = setupCanvas(spectrumCanvas);
+        const left = 43, right = w - 12, top = 11, bottom = h - 25;
+        const plotW = right - left, plotH = bottom - top;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '10px system-ui, sans-serif'; ctx.lineWidth = 1;
+        const dbFloor = -50;
+        for (let db = -50; db <= 0; db += 10) {
+          const y = top + (0 - db) / 50 * plotH;
+          ctx.strokeStyle = db === 0 ? chartToken('--chart-strong-grid') : chartToken('--chart-grid');
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(`${db}`, left - 8, y);
+        }
+        for (let hz = 0; hz <= 60; hz += 10) {
+          const x = left + hz / 60 * plotW;
+          ctx.strokeStyle = chartToken('--chart-grid'); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(hz), x, bottom + 6);
+        }
+        // Faint marker lines show approximate band centers used by this toy.
+        for (const b of bandDefs) {
+          const x = left + b.hz / 60 * plotW;
+          ctx.strokeStyle = `${chartToken(b.token)}99`; ctx.setLineDash([[2, 2], [7, 2], [3, 2, 1, 2], [9, 2], [1, 3]][bandDefs.indexOf(b)]);
+          ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.setLineDash([]);
+        }
+        const points = spectrum.bins.map(bin => {
+          const db = spectrum.maxMag > 0 ? Math.max(dbFloor, 20 * Math.log10(Math.max(1e-9, bin.mag / spectrum.maxMag))) : dbFloor;
+          return { x: left + bin.hz / 60 * plotW, y: top + (0 - db) / 50 * plotH };
+        });
+        const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+        gradient.addColorStop(0, 'rgba(117,184,255,.25)'); gradient.addColorStop(1, 'rgba(117,184,255,.015)');
+        ctx.beginPath(); ctx.moveTo(points[0].x, bottom);
+        for (const p of points) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(points[points.length - 1].x, bottom); ctx.closePath(); ctx.fillStyle = gradient; ctx.fill();
+        ctx.beginPath(); points.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.strokeStyle = chartToken('--blue'); ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.stroke();
+        if (spectrum.maxMag > 1e-9) {
+          const peakX = left + spectrum.peakHz / 60 * plotW;
+          ctx.fillStyle = chartToken('--text'); ctx.beginPath(); ctx.arc(peakX, top + 5, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function draw() {
+        const values = readValues();
+        for (const id of ids) outputs[id].value = `${values[id]}%`;
+        lastSignal = makeSignal(values);
+        const spectrum = prepareSpectrum(lastSignal);
+        lastPeakHz = spectrum.peakHz;
+        peakReading.textContent = spectrum.maxMag > 1e-9 ? `${spectrum.peakHz.toFixed(spectrum.peakHz % 1 ? 1 : 0)} Hz · ${isSimple() ? 'pretend' : 'synthetic'}` : (isSimple() ? 'No pretend wiggles' : 'No signal');
+        drawWave(lastSignal);
+        drawSpectrum(spectrum);
+        const strongestBand = bandDefs.reduce((best, band) => values[band.id] > values[best.id] ? band : best, bandDefs[0]);
+        const strongestValue = values[strongestBand.id];
+        let minSignal = Infinity, maxSignal = -Infinity;
+        for (const sample of lastSignal) { minSignal = Math.min(minSignal, sample); maxSignal = Math.max(maxSignal, sample); }
+        document.getElementById('wave-caption').textContent = isSimple()
+          ? `This pretend line mixes ${strongestBand.id} wiggles (${strongestValue}%), random bumps (${values.noise}%), and pretend blink-like bumps (${values.artifact}%). Its made-up height ranges from ${minSignal.toFixed(2)} to ${maxSignal.toFixed(2)}. It is not a brain reading.`
+          : `Synthetic 2-second trace. Largest selected oscillation: ${strongestBand.id} at ${strongestValue}%, near ${strongestBand.hz} Hz. Noise ${values.noise}%; synthetic artifact ${values.artifact}%. Relative range ${minSignal.toFixed(2)} to ${maxSignal.toFixed(2)} a.u.; not EEG.`;
+        document.getElementById('spectrum-caption').textContent = spectrum.maxMag > 1e-9
+          ? (isSimple() ? `The biggest pretend bump is near ${spectrum.peakHz.toFixed(1)} wiggles each second. The graph compares bump sizes in this made-up mix. It is not a brain reading.` : `Strongest displayed synthetic peak near ${spectrum.peakHz.toFixed(1)} Hz, shown relative to the largest peak. Frequency-band conventions vary; this spectrum is not a brain measurement.`)
+          : (isSimple() ? 'There are no pretend wiggles, so this graph is empty. It is not a brain reading.' : 'No signal is active. The spectrum is empty because all synthetic ingredients are turned off. This is not an EEG measurement.');
+        waveCanvas.setAttribute('aria-label', isSimple()
+          ? `Made-up wiggly line for ${WINDOW_SECONDS.toFixed(0)} seconds. Pretend random bumps ${values.noise} percent; pretend blink-like bumps ${values.artifact} percent. Not a brain reading.`
+          : `Synthetic signal trace over ${WINDOW_SECONDS.toFixed(0)} seconds, with ${values.noise} percent random noise mix and ${values.artifact} percent synthetic artifact mix. Arbitrary relative amplitude.`);
+        spectrumCanvas.setAttribute('aria-label', spectrum.maxMag > 1e-9
+          ? (isSimple() ? `Made-up wiggle sizes from zero to sixty wiggles each second. Biggest bump near ${spectrum.peakHz.toFixed(1)} wiggles each second. Not a brain reading.` : `Relative frequency spectrum of the same synthetic signal from zero to sixty hertz. Strongest displayed peak near ${spectrum.peakHz.toFixed(1)} hertz. This is not an EEG measurement.`)
+          : (isSimple() ? 'No pretend wiggles are turned on. This is not a brain reading.' : 'No signal. All synthetic ingredients are turned off.'));
+      }
+
+      for (const input of Object.values(inputs)) input.addEventListener('input', draw);
+      document.getElementById('reset').addEventListener('click', () => {
+        for (const [id, value] of Object.entries(defaults)) inputs[id].value = value;
+        draw();
+      });
+      document.querySelectorAll('[data-preset]').forEach(button => {
+        button.addEventListener('click', () => {
+          const preset = presets[button.dataset.preset];
+          for (const [id, value] of Object.entries(preset)) inputs[id].value = value;
+          draw();
+        });
+      });
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer); resizeTimer = setTimeout(draw, 80);
+      }, { passive: true });
+      document.addEventListener('bcilab-themechange', draw);
+      document.addEventListener('bcilab-explanationschange', draw);
+      draw();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const explainButton = document.getElementById('explain-toggle');
+      const explainStatus = document.getElementById('explain-status');
+      const isSimple = () => root.dataset.explanations === 'simple';
+      const explanatoryCopy = [...document.querySelectorAll('[data-simple]')].map(node => ({
+        node,
+        regular: node.textContent
+      }));
+      function updateExplanations() {
+        const simple = isSimple();
+        explainButton.setAttribute('aria-pressed', String(simple));
+        explainStatus.textContent = simple ? 'Simple explanations are on. Synthetic data are still pretend, not real brain readings.' : 'Explanations are in regular language. Synthetic data are still pretend, not real brain readings.';
+        for (const item of explanatoryCopy) item.node.textContent = simple ? item.node.dataset.simple : item.regular;
+        document.querySelectorAll('[data-simple-aria-label]').forEach(node => {
+          if (!node.dataset.regularAriaLabel) node.dataset.regularAriaLabel = node.getAttribute('aria-label') || '';
+          node.setAttribute('aria-label', simple ? node.dataset.simpleAriaLabel : node.dataset.regularAriaLabel);
+        });
+        document.querySelectorAll('[data-simple-title]').forEach(node => {
+          if (!node.dataset.regularTitle) node.dataset.regularTitle = node.getAttribute('title') || '';
+          node.setAttribute('title', simple ? node.dataset.simpleTitle : node.dataset.regularTitle);
+        });
+        document.dispatchEvent(new Event('bcilab-explanationschange'));
+      }
+      explainButton.addEventListener('click', () => {
+        root.dataset.explanations = isSimple() ? 'regular' : 'simple';
+        updateExplanations();
+      });
+      updateExplanations();
+      const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+      let themeOverride = null;
+      function applyTheme() {
+        const theme = themeOverride || (systemTheme.matches ? 'light' : 'dark');
+        root.dataset.theme = theme;
+        themeButton.textContent = theme === 'dark' ? 'Use light theme' : 'Use dark theme';
+        themeButton.setAttribute('aria-label', `${theme === 'dark' ? 'Use light' : 'Use dark'} theme`);
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b1220' : '#f3f6fa';
+        document.dispatchEvent(new Event('bcilab-themechange'));
+      }
+      themeButton.addEventListener('click', () => {
+        const current = root.dataset.theme || (systemTheme.matches ? 'light' : 'dark');
+        themeOverride = current === 'dark' ? 'light' : 'dark';
+        applyTheme();
+      });
+      systemTheme.addEventListener?.('change', () => { if (!themeOverride) applyTheme(); });
+      applyTheme();
+
+      const COUNT = 24;
+      const controls = {
+        noise: document.getElementById('decoder-noise'),
+        mismatch: document.getElementById('decoder-mismatch'),
+        threshold: document.getElementById('decoder-threshold')
+      };
+      const valueOutputs = {
+        noise: document.getElementById('decoder-noise-out'),
+        mismatch: document.getElementById('decoder-mismatch-out'),
+        threshold: document.getElementById('decoder-threshold-out')
+      };
+      const live = document.getElementById('decoder-live');
+      let appliedThreshold = 0.50;
+      let selectedIndex = 0;
+      let trials = [];
+      let announceTimer;
+      const label = kind => isSimple() ? `pretend ${kind}` : `Pattern ${kind}`;
+      function fixedNoise(i) {
+        const x = Math.sin((i + 1) * 127.1 + (i % 2 ? 311.7 : 74.7)) * 43758.5453123;
+        return (x - Math.floor(x)) * 2 - 1;
+      }
+      function makeTrials() {
+        const noise = Number(controls.noise.value) / 100;
+        const mismatch = Number(controls.mismatch.value) / 100;
+        return Array.from({ length: COUNT }, (_, i) => {
+          const actual = i % 2 === 0 ? 'A' : 'B';
+          const center = actual === 'A' ? 0.32 + 0.18 * mismatch : 0.68 - 0.18 * mismatch;
+          const spread = 0.02 + 0.36 * noise;
+          const feature = Math.max(0.01, Math.min(0.99, center + fixedNoise(i) * spread));
+          const prediction = feature < appliedThreshold ? 'A' : 'B';
+          const confidence = Math.min(99, 50 + Math.round(Math.abs(feature - appliedThreshold) * 100));
+          return { index: i, actual, feature, prediction, confidence, correct: actual === prediction };
+        });
+      }
+      function currentMetrics() {
+        const matrix = { AA: 0, AB: 0, BA: 0, BB: 0 };
+        for (const t of trials) matrix[t.actual + t.prediction]++;
+        const correct = trials.filter(t => t.correct).length;
+        return { matrix, correct, errors: COUNT - correct, accuracy: Math.round(correct / COUNT * 100) };
+      }
+      function renderChart() {
+        const svg = document.getElementById('feature-chart');
+        const left = 46, right = 535, top = 21, bottom = 148;
+        const width = right - left;
+        const thresholdX = left + appliedThreshold * width;
+        const noisePct = Number(controls.noise.value);
+        const mismatchPct = Number(controls.mismatch.value);
+        const summary = isSimple()
+          ? `Here are ${COUNT} pretend examples. Mess: ${noisePct}%. A/B look-alike amount: ${mismatchPct}%. The dividing line is ${Math.round(appliedThreshold * 100)}%. Circles are A, triangles are B, and X marks a wrong guess.`
+          : `${COUNT} deterministic simulated trials. ${noisePct}% noise and ${mismatchPct}% mismatch; threshold ${Math.round(appliedThreshold * 100)}%. Circles are Pattern A, triangles are Pattern B, and X markers are errors.`;
+        svg.setAttribute('aria-label', summary);
+        let pieces = isSimple()
+          ? `<title id="feature-chart-title">Made-up numbers for 24 pretend examples</title><desc id="feature-chart-desc">${summary} Numbers go from zero to one. The vertical line is the rule's dividing line.</desc>`
+          : `<title id="feature-chart-title">Synthetic feature values across 24 labeled trials</title><desc id="feature-chart-desc">${summary} Values run from zero to one on a unitless scale.</desc>`;
+        pieces += `<rect x="${left}" y="${top}" width="${width}" height="${bottom-top}" rx="5" fill="var(--chart-bg, transparent)" stroke="var(--line)"/>`;
+        for (let k = 0; k <= 4; k++) {
+          const x = left + k * width / 4;
+          const val = (k / 4).toFixed(2);
+          pieces += `<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="var(--chart-grid)" stroke-dasharray="2 4"/><text x="${x}" y="167" text-anchor="middle">${val}</text>`;
+        }
+        pieces += `<line x1="${thresholdX}" y1="${top-5}" x2="${thresholdX}" y2="${bottom+1}" stroke="var(--text)" stroke-width="2" stroke-dasharray="6 4"/><text x="${Math.min(right-2, Math.max(left+2, thresholdX))}" y="13" text-anchor="${thresholdX > left+width*.82 ? 'end' : 'middle'}">${isSimple() ? 'line' : 'threshold'} ${Math.round(appliedThreshold*100)}%</text>`;
+        pieces += isSimple()
+          ? `<text x="${left}" y="186" text-anchor="start">0 · smaller number</text><text x="${right}" y="186" text-anchor="end">1 · bigger number</text>`
+          : `<text x="${left}" y="186" text-anchor="start">0 · lower feature</text><text x="${right}" y="186" text-anchor="end">1 · higher feature</text>`;
+        trials.forEach((t, i) => {
+          const x = left + t.feature * width;
+          const y = t.actual === 'A' ? 65 + (i % 4) * 11 : 111 + (i % 4) * 8;
+          const stroke = t.actual === 'A' ? 'var(--band-delta)' : 'var(--band-theta)';
+          if (t.actual === 'A') pieces += `<circle cx="${x}" cy="${y}" r="5" fill="var(--panel)" stroke="${stroke}" stroke-width="2"/>`;
+          else pieces += `<path d="M ${x} ${y-5} L ${x+5} ${y+4} L ${x-5} ${y+4} Z" fill="${stroke}" stroke="var(--panel)" stroke-width="1"/>`;
+          if (!t.correct) pieces += `<path d="M ${x-3} ${y-3} L ${x+3} ${y+3} M ${x+3} ${y-3} L ${x-3} ${y+3}" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round"/>`;
+          if (i === selectedIndex) pieces += `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--focus)" stroke-width="2"/>`;
+        });
+        pieces += `<text x="${left-8}" y="88" text-anchor="end">A ○</text><text x="${left-8}" y="132" text-anchor="end">B △</text>`;
+        svg.innerHTML = pieces;
+        document.getElementById('feature-chart-summary').textContent = isSimple()
+          ? `${summary} An X means the rule guessed wrong. A ring marks the example we are looking at now. These are made-up numbers, not brain readings.`
+          : summary + ' An X overlays each incorrect prediction; the outlined point is the selected trial.';
+      }
+      function renderLedger() {
+        const body = document.querySelector('#trial-ledger tbody');
+        body.innerHTML = trials.map(t => `<tr class="${t.index === selectedIndex ? 'current-trial' : ''}"><th scope="row">${t.index + 1}</th><td>${label(t.actual)}</td><td>${t.feature.toFixed(3)}</td><td>${label(t.prediction)}</td><td>${t.confidence}%${isSimple() ? ' (distance from line)' : ''}</td><td>${isSimple() ? (t.correct ? 'Right guess' : 'Wrong guess') : (t.correct ? 'Correct' : 'Incorrect')}</td></tr>`).join('');
+      }
+      function render() {
+        valueOutputs.noise.value = `${controls.noise.value}%`;
+        valueOutputs.mismatch.value = `${controls.mismatch.value}%`;
+        valueOutputs.threshold.value = `${controls.threshold.value}%`;
+        trials = makeTrials();
+        selectedIndex = ((selectedIndex % COUNT) + COUNT) % COUNT;
+        const selected = trials[selectedIndex];
+        const metrics = currentMetrics();
+        document.getElementById('correct-count').textContent = `${metrics.correct} / ${COUNT}`;
+        document.getElementById('error-count').textContent = `${metrics.errors} / ${COUNT}`;
+        document.getElementById('accuracy-value').textContent = `${metrics.accuracy}%`;
+        document.getElementById('applied-threshold-pill').textContent = isSimple() ? `Line: ${Math.round(appliedThreshold * 100)}%` : `Applied threshold: ${Math.round(appliedThreshold * 100)}%`;
+        document.getElementById('selected-trial-number').textContent = isSimple() ? `${selected.index + 1} of ${COUNT} pretend examples` : `${selected.index + 1} of ${COUNT}`;
+        document.getElementById('selected-actual').textContent = label(selected.actual);
+        document.getElementById('selected-feature').textContent = selected.feature.toFixed(3);
+        document.getElementById('selected-prediction').textContent = label(selected.prediction);
+        document.getElementById('selected-confidence').textContent = isSimple() ? `${selected.confidence}% (how far from the line)` : `${selected.confidence}% (distance proxy)`;
+        const outcome = document.getElementById('selected-outcome');
+        outcome.textContent = isSimple() ? (selected.correct ? 'Right guess' : 'Not quite') : (selected.correct ? 'Correct prediction' : 'Incorrect prediction');
+        outcome.dataset.correct = String(selected.correct);
+        for (const [id, value] of Object.entries(metrics.matrix)) {
+          const cell = document.getElementById(`matrix-${id.toLowerCase()}`);
+          cell.textContent = String(value);
+          cell.className = id[0] === id[1] ? 'matrix-good' : 'matrix-error';
+        }
+        renderChart();
+        renderLedger();
+      }
+      function announceLater(reason) {
+        clearTimeout(announceTimer);
+        announceTimer = setTimeout(() => {
+          const m = currentMetrics();
+          live.textContent = isSimple()
+            ? `${reason} The pretend rule made ${m.errors} wrong guesses out of ${COUNT}. It got ${m.accuracy} percent right in this pretend set. This is not a real brain test.`
+            : `${reason} ${m.errors} errors among ${COUNT} synthetic trials; ${m.accuracy}% accuracy in this toy set.`;
+        }, 700);
+      }
+      controls.noise.addEventListener('input', () => { render(); announceLater(isSimple() ? 'Pretend bumps changed.' : 'Noise updated.'); });
+      controls.mismatch.addEventListener('input', () => { render(); announceLater(isSimple() ? 'How alike the pretend groups look has changed.' : 'Parameter mismatch updated.'); });
+      controls.threshold.addEventListener('input', () => { valueOutputs.threshold.value = `${controls.threshold.value}%`; });
+      document.getElementById('apply-threshold').addEventListener('click', () => {
+        const requestedThreshold = Number(controls.threshold.value) / 100;
+        if (requestedThreshold === appliedThreshold) return;
+        appliedThreshold = requestedThreshold;
+        render();
+        live.textContent = isSimple()
+          ? `The dividing line is now ${controls.threshold.value} percent. The pretend rule made ${currentMetrics().errors} wrong guesses out of ${COUNT}. It got ${currentMetrics().accuracy} percent right in these pretend examples. This is not a real brain test.`
+          : `Decision threshold applied at ${controls.threshold.value} percent. ${currentMetrics().errors} errors among ${COUNT} synthetic trials; ${currentMetrics().accuracy}% accuracy in this toy set.`;
+      });
+      document.getElementById('next-trial').addEventListener('click', () => {
+        selectedIndex = (selectedIndex + 1) % COUNT;
+        render();
+        const t = trials[selectedIndex];
+        live.textContent = isSimple()
+          ? `Pretend example ${selectedIndex + 1}: its made-up answer is ${label(t.actual)}. The rule guessed ${label(t.prediction)} and was ${t.correct ? 'right' : 'wrong'}.`
+          : `Showing trial ${selectedIndex + 1}: known label ${label(t.actual)}, predicted ${label(t.prediction)}, ${t.correct ? 'correct' : 'incorrect'}.`;
+      });
+      document.getElementById('reset-decoder').addEventListener('click', () => {
+        controls.noise.value = 20; controls.mismatch.value = 10; controls.threshold.value = 50;
+        appliedThreshold = .5; selectedIndex = 0; render();
+        live.textContent = isSimple()
+          ? 'The pretend game is back to its starting settings. The dividing line is 50 percent.'
+          : 'Decoder reset. The threshold is 50 percent and the default synthetic conditions are restored.';
+      });
+      document.addEventListener('bcilab-explanationschange', render);
+      render();
+    })();
+  </script>
+
+</body>
+</html>
