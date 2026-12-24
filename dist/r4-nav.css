@@ -30,3 +30,104 @@
   .r4-header nav {display:grid; grid-template-columns:repeat(3,1fr); gap:0 8px}
   .r4-header nav a {font-size:14px; min-height:38px}
 }
+
+/* Shared Research4Humans mailing list signup band (deep burgundy with warm-white ink). */
+section.r4-signup {
+  box-sizing:border-box;
+  margin:0;
+  padding:clamp(28px,4vw,44px) clamp(18px,5vw,96px);
+  background:#741537;
+  color:#fff9f5;
+  border-top:1px solid rgba(255,180,197,.35);
+  border-bottom:1px solid rgba(255,180,197,.25);
+  font:400 16px/1.55 "Helvetica Neue",Inter,system-ui,-apple-system,Arial,sans-serif;
+  text-align:left;
+}
+.page-main > section.r4-signup--card,
+section.r4-signup.r4-signup--card {
+  margin:clamp(22px,3vw,36px) clamp(1.3rem,5vw,6rem);
+  padding:clamp(24px,3.5vw,34px) clamp(20px,3.5vw,34px);
+  border:1px solid rgba(255,180,197,.38);
+  border-radius:18px;
+  box-shadow:0 14px 36px rgba(52,8,24,.18);
+}
+section.r4-signup * { box-sizing:border-box; }
+section.r4-signup .r4-signup-inner { max-width:960px; margin:0 auto; }
+section.r4-signup .r4-signup-eyebrow {
+  margin:0 0 8px;
+  color:#ffb4c5;
+  font:700 12px/1.3 "Helvetica Neue",Inter,system-ui,Arial,sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+section.r4-signup h2.r4-signup-title {
+  margin:0 0 10px;
+  color:#fff9f5;
+  font:700 clamp(22px,3vw,30px)/1.18 "Helvetica Neue",Inter,system-ui,Arial,sans-serif;
+  letter-spacing:-.025em;
+}
+section.r4-signup p.r4-signup-body {
+  margin:0 0 18px;
+  max-width:66ch;
+  color:#ffeef2;
+  font:400 16px/1.55 "Helvetica Neue",Inter,system-ui,Arial,sans-serif;
+}
+section.r4-signup .r4-signup-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 12px;
+  margin:0 0 14px;
+}
+section.r4-signup a.r4-signup-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:11px 20px;
+  border-radius:999px;
+  font:700 15px/1.25 "Helvetica Neue",Inter,system-ui,Arial,sans-serif;
+  text-decoration:none;
+  transition:background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+section.r4-signup a.r4-signup-btn--primary,
+section.r4-signup a.r4-signup-btn--primary:visited {
+  background:#fff9f5;
+  color:#741537;
+  border:1.5px solid #fff9f5;
+}
+section.r4-signup a.r4-signup-btn--primary:hover,
+section.r4-signup a.r4-signup-btn--primary:focus-visible {
+  background:#ffe3eb;
+  border-color:#ffe3eb;
+  color:#5b0f2a;
+}
+section.r4-signup a.r4-signup-btn--secondary,
+section.r4-signup a.r4-signup-btn--secondary:visited {
+  background:rgba(255,249,245,.1);
+  color:#fff9f5;
+  border:1.5px solid #ffb4c5;
+}
+section.r4-signup a.r4-signup-btn--secondary:hover,
+section.r4-signup a.r4-signup-btn--secondary:focus-visible {
+  background:rgba(255,180,197,.22);
+  border-color:#fff9f5;
+  color:#fff9f5;
+}
+section.r4-signup a.r4-signup-btn:focus-visible {
+  outline:3px solid #ffb4c5;
+  outline-offset:3px;
+}
+section.r4-signup p.r4-signup-fine {
+  margin:0;
+  max-width:74ch;
+  color:#f8dce4;
+  font:400 13px/1.5 "Helvetica Neue",Inter,system-ui,Arial,sans-serif;
+}
+@media(max-width:600px) {
+  section.r4-signup .r4-signup-actions { flex-direction:column; align-items:stretch; }
+  section.r4-signup a.r4-signup-btn { width:100%; text-align:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  section.r4-signup a.r4-signup-btn { transition:none; }
+}
