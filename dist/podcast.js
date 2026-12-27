@@ -1,7 +1,7 @@
 // Homepage podcast section: show the most recent field notes episode from
-// /notes/feed.xml, with a shuffle to another available episode. The static
-// HTML already shows the latest episode, so no-JS and fetch failures are fine.
-// Future episodes reach the homepage by adding a Podcast item to feed.xml.
+// /notes/feed.xml. The static HTML already shows the latest episode, so
+// no-JS and fetch failures are fine. Future episodes reach the homepage by
+// adding a Podcast item to feed.xml.
 (function () {
   var label = document.getElementById("podcast-label");
   var title = document.getElementById("podcast-title");
@@ -9,13 +9,10 @@
   var play = document.getElementById("podcast-play");
   var spotify = document.getElementById("podcast-spotify");
   var youtube = document.getElementById("podcast-youtube");
-  var shuffle = document.getElementById("podcast-shuffle");
   if (!label || !title || !desc || !play) return;
 
   var SPOTIFY_SHOW = "https://open.spotify.com/show/1a8Mhk8oZnlDzYkpqryNF0";
   var YOUTUBE_CHANNEL = "https://www.youtube.com/@research4humans";
-  var episodes = [];
-  var current = -1;
 
   function text(item, tag) {
     var el = item.getElementsByTagName(tag)[0];
@@ -30,10 +27,7 @@
     return "";
   }
 
-  function render(index, isLatest) {
-    var ep = episodes[index];
-    if (!ep) return;
-    current = index;
+  function render(ep) {
     label.textContent = "Podcast · Episode " + ep.number;
     var words = ep.title.split(" ");
     var last = words.pop();
@@ -42,9 +36,7 @@
     em.textContent = last;
     title.appendChild(em);
     desc.textContent = "";
-    desc.appendChild(document.createTextNode(
-      (isLatest ? "Latest episode" : "From the archive, episode " + ep.number) +
-      " of "));
+    desc.appendChild(document.createTextNode("Latest episode of "));
     var show = document.createElement("em");
     show.textContent = "Field notes from Research4Humans";
     desc.appendChild(show);
@@ -62,6 +54,7 @@
     .then(function (xml) {
       var doc = new DOMParser().parseFromString(xml, "text/xml");
       var items = doc.getElementsByTagName("item");
+      var episodes = [];
       for (var i = 0; i < items.length; i++) {
         var category = text(items[i], "category");
         if (category.indexOf("Podcast") !== 0) continue;
@@ -81,18 +74,7 @@
         });
       }
       episodes.sort(function (a, b) { return b.date - a.date; });
-      if (!episodes.length) return;
-      render(0, true);
-      if (shuffle && episodes.length > 1) {
-        shuffle.hidden = false;
-        shuffle.addEventListener("click", function () {
-          var next = current;
-          while (next === current) {
-            next = Math.floor(Math.random() * episodes.length);
-          }
-          render(next, next === 0);
-        });
-      }
+      if (episodes.length) render(episodes[0]);
     })
     .catch(function () { /* static latest episode stays */ });
 })();
