@@ -2,6 +2,7 @@
 
 .study-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.3rem}.study-links a{display:inline-block;padding:.5rem .75rem;border:1px solid var(--wine);color:var(--wine);font-size:.91rem;text-decoration:none}.study-links a:hover,.study-links a:focus-visible{background:var(--wine);color:var(--white)}
 .study-links button{position:static;display:inline-block;padding:.5rem .75rem;border:1px solid var(--wine);border-radius:0;background:transparent;color:var(--wine);font:inherit;font-size:.91rem;cursor:pointer}
+.study-links button[hidden]{display:none}
 .study-links button:hover,.study-links button:focus-visible{background:var(--wine);color:var(--white)}.resource-note{margin-top:.7rem;color:#6a4653;font-size:.88rem}
 
 /* P0 identity layer (Dec 2026): positioning, pillars, agenda/about/work-with-us pages.
