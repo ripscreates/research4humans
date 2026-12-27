@@ -14,9 +14,9 @@
 .page-main h2 {scroll-margin-top:2rem}
 .episode {max-width:43rem; margin-top:1.5rem}
 .episode iframe {display:block; width:100%; aspect-ratio:16/9; border:0; margin-bottom:1rem}
-#load-episode {position:static; background:var(--wine); color:var(--white); padding:.8rem 1.2rem; border:0; font:inherit; font-weight:650; border-radius:2rem}
-#load-episode:hover {background:#59132e}
-#load-episode:focus-visible {outline-color:var(--wine)}
+.load-episode {position:static; background:var(--wine); color:var(--white); padding:.8rem 1.2rem; border:0; font:inherit; font-weight:650; border-radius:2rem}
+.load-episode:hover {background:#59132e}
+.load-episode:focus-visible {outline-color:var(--wine)}
 .episode-links {justify-content:flex-start}
 @media(max-width:690px) {
   .entries a {grid-template-columns:1fr auto; gap:.3rem .7rem}
