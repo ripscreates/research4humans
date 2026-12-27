@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Research4Humans redesigned BCI Lab from an engineering telemetry cockpit into four 1-minute stick-figure demos modeled on Cognition Lab, while preserving the original workbench as a footer Easter egg.">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>Redesigning BCI Lab | Research4Humans Case Study</title>
+  <link rel="canonical" href="https://research4humans.com/case-study/bci-lab/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Redesigning BCI Lab | Research4Humans Case Study">
+  <meta property="og:description" content="From engineering cockpit to curiosity first: how we rebuilt BCI Lab around 1-minute stick-figure demos and kept the original workbench alive as an Easter egg.">
+  <meta property="og:url" content="https://research4humans.com/case-study/bci-lab/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Redesigning BCI Lab | Research4Humans Case Study">
+  <meta name="twitter:description" content="From engineering cockpit to curiosity first: how we rebuilt BCI Lab around 1-minute stick-figure demos and kept the original workbench alive as an Easter egg.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/case-study/cue-lens.css">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <style>
+    body { margin: 0; }
+    .bci-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 26px 0 10px;
+    }
+    .bci-compare-col {
+      background: #fdfcf8;
+      border: 1px solid #cbd6cc;
+      padding: 22px 24px;
+    }
+    .bci-compare-col--after {
+      border-color: #345b4a;
+      background: #f2f7f3;
+    }
+    .bci-compare-col h3 {
+      font: 400 1.45rem/1.2 Georgia, "Times New Roman", serif;
+      margin: 8px 0 12px;
+      color: #20352f;
+    }
+    .bci-compare-col ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #46574f;
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+    }
+    .bci-journey-list {
+      display: grid;
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .bci-journey-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
+      gap: 12px 18px;
+      align-items: center;
+      padding: 18px 20px;
+      background: #fdfcf8;
+      border: 1px solid #cbd6cc;
+    }
+    .bci-journey-row strong {
+      display: block;
+      font: 400 1.2rem/1.25 Georgia, "Times New Roman", serif;
+      color: #20352f;
+      margin-bottom: 4px;
+    }
+    .bci-journey-row p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #516359;
+    }
+    .bci-journey-arrow {
+      font-size: 20px;
+      font-weight: 700;
+      color: #a96757;
+    }
+    .bci-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    @media (max-width: 720px) {
+      .bci-compare,
+      .bci-journey-row {
+        grid-template-columns: 1fr;
+      }
+      .bci-journey-arrow {
+        transform: rotate(90deg);
+        justify-self: start;
+      }
+    }
+  </style>
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+  <a class="r4-skip" href="#cover-main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="cs-cover">
+    <div class="csc-header">
+      <a class="csc-brand" href="/case-study/" aria-label="Case studies home">
+        <span class="csc-mark" aria-hidden="true">B</span>
+        <span>BCI Lab</span>
+      </a>
+      <nav class="csc-nav" aria-label="Case study navigation">
+        <a href="#friction">Before</a>
+        <a href="#journey">Before to after</a>
+        <a href="#easter-egg">Easter egg</a>
+        <a href="/bci-lab/">Open live lab</a>
+      </nav>
+    </div>
+
+    <main id="cover-main">
+      <nav class="trail" aria-label="Breadcrumb">
+        <a href="/agenda/">Research</a> / <a href="/case-study/">Case studies</a> / BCI Lab
+      </nav>
+
+      <section class="csc-hero" aria-labelledby="cover-title">
+        <div>
+          <p class="csc-kicker">Design case study · Case study 02</p>
+          <h1 id="cover-title">From engineering cockpit to <em>curiosity first.</em></h1>
+          <p class="csc-lede">Our first BCI Playground worked technically, yet felt like it belonged on another website. This case study follows how we rebuilt it around four one-minute stick-figure demos modeled on Cognition Lab, while keeping the original multi-slider simulator alive as a quiet Easter egg.</p>
+          <p class="csc-status">December 2026 · Public learning demo (synthetic signals only; not a recruiting study).</p>
+          <div class="csc-actions">
+            <a class="csc-button csc-button-primary" href="/bci-lab/">Try the redesigned BCI Lab</a>
+            <a class="csc-button csc-button-secondary" href="/bci-lab/workbench/">Visit the original workbench</a>
+          </div>
+        </div>
+
+        <figure class="csc-figure" role="img" aria-label="Before and after diagram comparing the earlier dark engineering dashboard with the redesigned stick-figure BCI Lab cards">
+          <svg viewBox="0 0 520 348" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="518" height="346" fill="#f8f8f2" stroke="#d8e1d8"/>
+            <text x="26" y="34" fill="#a96757" font-size="11" font-family="Arial, sans-serif" font-weight="700" letter-spacing="2">USER JOURNEY · BEFORE TO AFTER</text>
+
+            <!-- Left panel: Before -->
+            <rect x="24" y="54" width="204" height="232" rx="12" fill="#182534" stroke="#364a60" stroke-width="1.5"/>
+            <text x="40" y="78" fill="#75b8ff" font-size="10" font-family="ui-monospace, monospace" font-weight="700">BEFORE · WORKBENCH</text>
+            <rect x="40" y="92" width="172" height="44" rx="6" fill="#0f1824" stroke="#3a526a"/>
+            <path d="M48 116 L64 104 L76 124 L92 102 L106 126 L124 108 L142 120 L164 105 L184 122 L204 112" fill="none" stroke="#55e0c1" stroke-width="2"/>
+            <!-- Sliders & matrix -->
+            <line x1="42" y1="158" x2="206" y2="158" stroke="#455d75" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="132" cy="158" r="6" fill="#55e0c1"/>
+            <line x1="42" y1="180" x2="206" y2="180" stroke="#455d75" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="96" cy="180" r="6" fill="#ffc879"/>
+            <line x1="42" y1="202" x2="206" y2="202" stroke="#455d75" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="164" cy="202" r="6" fill="#b29bff"/>
+            <rect x="40" y="220" width="80" height="26" rx="5" fill="#23364b"/>
+            <rect x="130" y="220" width="80" height="26" rx="5" fill="#23364b"/>
+            <text x="126" y="272" text-anchor="middle" fill="#a8b9cb" font-size="10.5" font-family="Arial, sans-serif">Sliders &amp; telemetry first</text>
+
+            <!-- Center arrow -->
+            <path d="M240 170 L276 170" stroke="#a96757" stroke-width="3" stroke-linecap="round"/>
+            <path d="M268 162 L278 170 L268 178" fill="none" stroke="#a96757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Right panel: After -->
+            <rect x="290" y="54" width="206" height="232" rx="12" fill="#ffffff" stroke="#345b4a" stroke-width="2"/>
+            <text x="306" y="78" fill="#345b4a" font-size="10" font-family="ui-monospace, monospace" font-weight="700">AFTER · BCI LAB</text>
+            <circle cx="393" cy="144" r="46" fill="#fce4e8"/>
+            <line x1="336" y1="192" x2="450" y2="192" stroke="#cbd6cc" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Bold R4H stick figure -->
+            <g stroke="#20352f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="393" cy="122" r="15" fill="#ffffff"/>
+              <path d="M385 118 L391 121 L385 124" stroke="#a96757" stroke-width="2.6"/>
+              <path d="M401 118 L395 121 L401 124" stroke="#a96757" stroke-width="2.6"/>
+              <path d="M393 137 L393 166"/>
+              <path d="M393 148 Q374 143 366 135"/>
+              <path d="M393 148 Q412 143 420 135"/>
+              <path d="M393 166 L381 190"/>
+              <path d="M393 166 L405 190"/>
+            </g>
+            <rect x="310" y="210" width="166" height="36" rx="18" fill="#345b4a"/>
+            <text x="393" y="233" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Arial, sans-serif">Brain or blink? &#8594;</text>
+            <text x="393" y="272" text-anchor="middle" fill="#596b61" font-size="10.5" font-family="Arial, sans-serif">1-minute experience first</text>
+
+            <text x="26" y="324" fill="#718077" font-size="11" font-family="Arial, sans-serif">Both versions remain live: /bci-lab/ for first-time visitors, /bci-lab/workbench/ as an Easter egg</text>
+          </svg>
+          <figcaption>Two doors into the same signal ideas: felt experience upfront, full workbench tucked quietly underneath</figcaption>
+        </figure>
+      </section>
+
+      <dl class="csc-overview" aria-label="Case study overview">
+        <div><dt>Surface</dt><dd>BCI Lab (/bci-lab/)</dd></div>
+        <div><dt>Role</dt><dd>UX, visual &amp; interaction design</dd></div>
+        <div><dt>Lens</dt><dd>HCI + media psychology</dd></div>
+        <div><dt>Status</dt><dd>Live public demo</dd></div>
+      </dl>
+
+      <section class="csc-section" id="friction" aria-labelledby="friction-title">
+        <p class="csc-label">01 / The friction</p>
+        <h2 id="friction-title">When a learning demo feels like an instrument panel.</h2>
+        <p>The earlier BCI Playground was scientifically careful and ran cleanly in the browser. It let visitors inspect five brainwave paradigms, toggle frequency lenses, tune noise and mismatch sliders, and watch a 24-trial synthetic decoder update a confusion matrix in real time.</p>
+        <p>Yet stepping back and looking at it beside <a href="/cognitive-experiments/">Cognition Lab</a>, <a href="/sound-lab/">Sound-Lab</a>, and <a href="/signal-show/">Signal Show</a>, I was on the fence about keeping it on Research4Humans at all. Technically it worked, but as a visitor experience it created three immediate walls.</p>
+
+        <div class="csc-question">
+          <span>Design question</span>
+          <p>How do you let someone feel why non-invasive brain-computer interfaces are fragile and fascinating, without asking them to operate a signal-processing dashboard first?</p>
+        </div>
+
+        <div class="csc-design-grid">
+          <article class="csc-card">
+            <span class="csc-card-label">01 / Cognitive load</span>
+            <h3>Controls before curiosity</h3>
+            <p>Even after splitting into multiple pages, the wave explorer ran nearly 1,000 lines of multi-lens telemetry and the decoder opened directly into sliders and matrices.</p>
+          </article>
+          <article class="csc-card">
+            <span class="csc-card-label">02 / Visual break</span>
+            <h3>A different website</h3>
+            <p>A dark-navy, neon-teal cockpit paired with thin-line clipart icons (eyeballs, lightbulbs, scalp maps) clashed with R4H’s warm editorial palettes and bold stick figures.</p>
+          </article>
+          <article class="csc-card">
+            <span class="csc-card-label">03 / Entry barrier</span>
+            <h3>Built for engineers first</h3>
+            <p>First-time visitors, students, and interdisciplinary collaborators had to decode the interface before they could experience the underlying human question.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="csc-section" id="benchmark" aria-labelledby="benchmark-title">
+        <p class="csc-label">02 / The benchmark</p>
+        <h2 id="benchmark-title">Borrowing what already worked across Research4Humans.</h2>
+        <p>Instead of inventing a fourth visual language, we looked closely at the two parts of Research4Humans that already felt effortless to enter.</p>
+
+        <div class="bci-compare">
+          <div class="bci-compare-col">
+            <span class="csc-card-label">Interaction rhythm</span>
+            <h3>Cognition Lab’s 60-second arc</h3>
+            <ul>
+              <li>One curiosity question per card ("Can you ignore a word and name its ink?").</li>
+              <li>A calm Ready screen with one primary button and a non-scored text walkthrough alternative.</li>
+              <li>Short, focused rounds where you feel the cognitive phenomenon yourself.</li>
+              <li>A two-sentence "What’s happening?" explanation only after you have experienced it.</li>
+            </ul>
+          </div>
+          <div class="bci-compare-col bci-compare-col--after">
+            <span class="csc-card-label">Visual identity</span>
+            <h3>Main site &amp; Signal Show’s stick figures</h3>
+            <ul>
+              <li>Chunky, round-capped stick figures with warm humor and expressive posture.</li>
+              <li>Light, airy departmental washes beneath the shared burgundy Research4Humans program bar.</li>
+              <li>Georgia serif display headlines paired with clean sans body copy and monospace eyebrows.</li>
+              <li>An "Explain it like I’m 5" toggle and Light/Dark support that never fight the main aesthetic.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="csc-note"><strong>Why stick figures work especially well for BCI:</strong> Non-invasive EEG challenges are physical and human before they are mathematical. A bold stick figure squeezing its eyes shut in a blink, clenching its jaw, or keeping its hands still while picturing a hand squeeze communicates the mechanism in half a second, with zero photographic distraction.</p>
+      </section>
+
+      <section class="csc-section" id="journey" aria-labelledby="journey-title">
+        <p class="csc-label">03 / Before to after</p>
+        <h2 id="journey-title">Reframing six technical tools into four felt moments.</h2>
+        <p>Every core research concept survived the redesign: signal versus body artifact, hybrid assistive switching with Safe Wait, oscillatory state shifts, and multimodal decoding with abstention. What changed was the sequence of discovery.</p>
+
+        <div class="bci-journey-list">
+          <div class="bci-journey-row">
+            <div>
+              <span class="csc-card-label">Before · Artifact Detective</span>
+              <strong>Diagnostic trace worksheet</strong>
+              <p>Four technical mystery cases inside a dark telemetry panel with clinical terminology upfront.</p>
+            </div>
+            <span class="bci-journey-arrow" aria-hidden="true">&#8594;</span>
+            <div>
+              <span class="csc-card-label">After · Demo 01</span>
+              <strong><a href="/bci-lab/brain-or-blink.html">Brain or blink?</a></strong>
+              <p>Six quick traces with an optional body-sensor hint. Every guess triggers a bold stick-figure reveal showing whether the person blinked, clenched their jaw, or shifted a real brain rhythm.</p>
+            </div>
+          </div>
+
+          <div class="bci-journey-row">
+            <div>
+              <span class="csc-card-label">Before · Assistive Switch Sandbox</span>
+              <strong>Mode switches and manual noise buttons</strong>
+              <p>Asked visitors to click an "Inject random artifact" button themselves to simulate an error.</p>
+            </div>
+            <span class="bci-journey-arrow" aria-hidden="true">&#8594;</span>
+            <div>
+              <span class="csc-card-label">After · Demo 02</span>
+              <strong><a href="/bci-lab/one-switch.html">Spell with one switch</a></strong>
+              <p>Two short rounds on a calm 4-word scanning board. In Round 1, a surprise simulated blink misfires on the wrong word. In Round 2, Hybrid Safe Wait catches it cleanly so visitors feel the speed-versus-safety tradeoff firsthand.</p>
+            </div>
+          </div>
+
+          <div class="bci-journey-row">
+            <div>
+              <span class="csc-card-label">Before · Wave Explorer</span>
+              <strong>1,000-line multi-lens waveform &amp; FFT simulator</strong>
+              <p>Frequency band tables, custom synthesis controls, and multiple inspector lenses on one page.</p>
+            </div>
+            <span class="bci-journey-arrow" aria-hidden="true">&#8594;</span>
+            <div>
+              <span class="csc-card-label">After · Demo 03</span>
+              <strong><a href="/bci-lab/match-the-rhythm.html">Match the brain state</a></strong>
+              <p>Five quick rounds matching everyday states (eyes closed, deep sleep, imagined hand squeeze, mental math, drowsiness) to their synthetic wave rhythm, revealed by the stick figure acting out each state.</p>
+            </div>
+          </div>
+
+          <div class="bci-journey-row">
+            <div>
+              <span class="csc-card-label">Before · Multimodal Decoder</span>
+              <strong>24-trial scatter plot, sliders &amp; confusion matrix</strong>
+              <p>Required adjusting noise, mismatch, and threshold sliders to interpret classifier accuracy.</p>
+            </div>
+            <span class="bci-journey-arrow" aria-hidden="true">&#8594;</span>
+            <div>
+              <span class="csc-card-label">After · Demo 04</span>
+              <strong><a href="/bci-lab/one-cue-or-two.html">One cue or two?</a></strong>
+              <p>Six trials putting the visitor in the decoder’s seat: three forced calls on a single noisy clue, then three trials unlocking a second body clue and a "Wait &amp; ask" abstention button.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="csc-note"><strong>What we intentionally trimmed from the main hub:</strong> We dropped the standalone Direction-Word Conflict mini-lab because <a href="/cognitive-experiments/stroop.html">Cognition Lab’s Stroop demo</a> already owns attention conflict, and folded the peer-reviewed bibliography into a calm collapsible "Further reading" drawer on the hub instead of a separate reference page.</p>
+      </section>
+
+      <section class="csc-section" id="easter-egg" aria-labelledby="easter-egg-title">
+        <p class="csc-label">04 / Progressive disclosure</p>
+        <h2 id="easter-egg-title">Keeping the engineering depth as a quiet Easter egg.</h2>
+        <p>Simplifying the front door did not mean deleting the original engineering simulator. Some visitors, especially engineers, neuroscience students, and technical collaborators, genuinely enjoy dragging noise sliders and watching a 24-trial decision boundary shift.</p>
+        <p>So we moved the full multi-slider playground intact to <a href="/bci-lab/workbench/">/bci-lab/workbench/</a>, cleaned its copy and landmarks to match Research4Humans standards, added a clear path back to the main BCI Lab, and linked it quietly in the footer: <em>"Looking for the raw signal workbench?"</em></p>
+
+        <div class="csc-measure-grid">
+          <article class="csc-card">
+            <span class="csc-card-label">Privacy &amp; trust</span>
+            <h3>Strict browser-only CSP</h3>
+            <p>Every page in both <code>/bci-lab/</code> and <code>/bci-lab/workbench/</code> enforces <code>connect-src 'none'</code> with zero network calls, zero trackers, and an updated disclosure on <a href="/ethics/">Demo privacy</a>.</p>
+          </article>
+          <article class="csc-card">
+            <span class="csc-card-label">Accessibility</span>
+            <h3>Keyboard, motion &amp; walkthroughs</h3>
+            <p>Every demo supports number/Space/Enter shortcuts, calm 1.25-second scanning with Pause controls, reduced-motion-safe opt-in animation, dual-ring focus indicators, and a non-scored text walkthrough.</p>
+          </article>
+          <article class="csc-card">
+            <span class="csc-card-label">Reading mode</span>
+            <h3>Standard &amp; ELI5 parity</h3>
+            <p>Visitors can flip "Explain it like I’m 5" or Dark/Light mode once and carry that preference smoothly across every demo in the lab.</p>
+          </article>
+          <article class="csc-card">
+            <span class="csc-card-label">Zero duplication drift</span>
+            <h3>One canonical source</h3>
+            <p>Both the stick-figure lab and the <code>workbench/</code> Easter egg live together in <code>ripscreates/bcilab-decoder-playground</code> and sync cleanly into <code>research4humans.com/bci-lab/</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="csc-section" id="takeaway" aria-labelledby="takeaway-title">
+        <p class="csc-label">05 / The takeaway</p>
+        <h2 id="takeaway-title">Lowering friction sharpened the science.</h2>
+        <p>Research4Humans studies how expression, framing, and interface cues shape human trust. Leaving an intimidating, visually disconnected dashboard at <code>/bci-lab/</code> quietly contradicted that principle.</p>
+        <p>By matching Cognition Lab’s human pace and the main site’s bold stick-figure character, visitors now reach the core lessons of brain-computer interfaces (why blinks overpower scalp signals, why Safe Wait prevents exhausting misfires, and why two clues beat one) in under a minute, while the deeper simulator remains right there for anyone curious enough to peek under the hood.</p>
+      </section>
+
+      <section class="csc-next" aria-labelledby="next-title">
+        <p class="csc-label">Compare both versions yourself</p>
+        <h2 id="next-title">Experience the before and after live.</h2>
+        <p>Try one of the four 1-minute stick-figure demos first, then follow the footer link into the raw workbench to feel the contrast directly. Or read the shorter reflective summary in Field notes.</p>
+        <div class="bci-actions-row">
+          <a class="csc-button csc-button-primary" href="/bci-lab/">Open the new BCI Lab</a>
+          <a class="csc-button csc-button-secondary" href="/bci-lab/workbench/">Open the original workbench</a>
+          <a class="csc-button csc-button-secondary" href="/notes/from-cockpit-to-curiosity/">Read the mini Field note</a>
+        </div>
+      </section>
+    </main>
+
+    <section class="r4-signup" aria-label="Mailing list signup">
+      <div class="r4-signup-inner">
+        <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+        <h2 class="r4-signup-title">Field notes, when there is something to say.</h2>
+        <p class="r4-signup-body">Occasional notes from Research4Humans on how voices, faces, and gestures shape understanding, plus new demos and program updates. No noise, and your address is never shared or sold.</p>
+        <div class="r4-signup-actions">
+          <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Join the list: Program updates and field notes</a>
+          <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+        </div>
+        <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+      </div>
+    </section>
+
+    <footer class="csc-footer">
+      <a class="csc-brand" href="/case-study/" aria-label="Case studies home">
+        <span class="csc-mark" aria-hidden="true">B</span>
+        <span>BCI Lab Redesign</span>
+      </a>
+      <span>A design case study · December 2026</span>
+      <a href="/case-study/">All case studies</a>
+    </footer>
+  </div>
+</body>
+</html>

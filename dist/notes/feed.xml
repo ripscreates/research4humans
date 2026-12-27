@@ -7,6 +7,14 @@
     <description>Research design notes and podcast updates on expression and human judgment.</description>
     <language>en-us</language>
     <item>
+      <title>From engineering cockpit to curiosity first</title>
+      <category>Design · BCI Lab</category>
+      <link>https://research4humans.com/notes/from-cockpit-to-curiosity/</link>
+      <guid isPermaLink="true">https://research4humans.com/notes/from-cockpit-to-curiosity/</guid>
+      <pubDate>Sun, 27 Dec 2026 21:25:00 GMT</pubDate>
+      <description>Why we rebuilt BCI Lab into four one-minute stick-figure demos modeled on Cognition Lab, and tucked the original engineering simulator into the footer as an Easter egg.</description>
+    </item>
+    <item>
       <title>Confident and wrong</title>
       <category>Podcast · 03</category>
       <link>https://research4humans.com/notes/#episode-03</link>
