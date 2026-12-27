@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_bcilab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="description" content="Can you tell if a sudden spike is a brain wave, an eye blink, or a jaw clench? A 1-minute interactive learning demo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Brain or blink? · BCI Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Brain or blink? · BCI Lab | Research4Humans">
+  <meta property="og:description" content="Can you tell if a sudden spike is a brain wave, an eye blink, or a jaw clench? A 1-minute interactive learning demo.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/brain-or-blink.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brain or blink? · BCI Lab | Research4Humans">
+  <meta name="twitter:description" content="Can you tell if a sudden spike is a brain wave, an eye blink, or a jaw clench? A 1-minute interactive learning demo.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bci-lab.css">
+  <script defer src="assets/bci-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="BCI Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>BCI Lab <span class="lab-brand-sub">Signal &amp; State Demos</span></span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="experiment-shell">
+    <a class="back-link" href="index.html#demos">&larr; All BCI Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow">01 / ARTIFACTS / BCI LAB</p>
+        <h1 id="demo-title">Brain or blink?</h1>
+        <p class="experiment-lede" data-simple="Can you spot which wiggle came from the brain, an eye blink, or a jaw clench?">Is that spike a real brain shift, an eye blink, or a jaw clench?</p>
+      </div>
+      <span class="experiment-duration">6 quick traces · about 1 minute</span>
+    </div>
+
+    <article class="demo-panel" aria-labelledby="demo-title">
+      <div class="task-screen">
+        <!-- Ready screen -->
+        <div class="task-ready" id="screen-ready">
+          <div class="ready-figure" id="ready-fig"></div>
+          <div>
+            <h2 data-simple="Spot what made the wiggle.">Spot the source of each trace.</h2>
+            <p data-simple="You will see 6 pretend scalp waves. Guess whether the person blinked, clenched their jaw, or shifted their brain rhythm. You can also peek at a second body sensor for a hint.">You will inspect 6 synthetic scalp traces. Decide whether each pattern comes from a brain shift, an eye blink, or a jaw clench. Flip on the body-sensor hint anytime.</p>
+            <div class="task-ready-actions">
+              <button class="btn-primary" id="btn-start" type="button">Start the 6 traces <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn-secondary" id="btn-walkthrough" type="button">Read non-scored walkthrough</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play screen -->
+        <div id="screen-play" hidden>
+          <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true">
+            <span id="prog-label">TRACE 1 OF 6</span>
+            <span id="score-label">0 right so far</span>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="prog-fill"></span></div>
+
+          <div class="stage-card">
+            <div class="stage-split">
+              <div>
+                <div id="trace-slot"></div>
+                <p class="stage-caption" id="clue-text"></p>
+              </div>
+              <div id="reveal-fig-slot"></div>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="tiny-btn" id="btn-hint" type="button" aria-pressed="false" data-simple="Peek at body sensor (hint)">Show body-sensor hint</button>
+            </div>
+          </div>
+
+          <div class="choice-grid" role="group" aria-label="Choose what caused this trace">
+            <button class="choice-btn" type="button" data-choice="brain"><span>Brain shift</span><kbd>1</kbd></button>
+            <button class="choice-btn" type="button" data-choice="blink"><span>Eye blink</span><kbd>2</kbd></button>
+            <button class="choice-btn" type="button" data-choice="jaw"><span>Jaw clench</span><kbd>3</kbd></button>
+          </div>
+          <p class="task-hint">Keyboard works too: press 1, 2, or 3 to guess, then Enter for the next trace.</p>
+
+          <div class="round-feedback" id="round-feedback" hidden aria-live="polite">
+            <div>
+              <strong id="fb-title"></strong>
+              <p id="fb-body"></p>
+            </div>
+            <button class="btn-primary" id="btn-next" type="button">Next trace &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Result screen -->
+        <div id="screen-result" hidden aria-live="polite">
+          <div class="result-box">
+            <div class="ready-figure" id="result-fig"></div>
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h2 class="result-score" id="result-headline"></h2>
+              <p class="result-summary" id="result-copy"></p>
+              <div class="stat-row">
+                <div class="stat-chip"><span>Score</span><strong id="stat-score"></strong></div>
+                <div class="stat-chip"><span>Sensor hints used</span><strong id="stat-hints"></strong></div>
+              </div>
+              <div class="task-ready-actions">
+                <button class="btn-primary" id="btn-replay" type="button">Try again</button>
+                <a class="btn-secondary" href="one-switch.html">Next demo: Spell with one switch &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Non-scored walkthrough -->
+        <section class="learning-alternative" id="screen-walkthrough" aria-labelledby="wt-title" hidden>
+          <h3 id="wt-title" tabindex="-1">Non-scored text walkthrough</h3>
+          <p>Read through the three main signal shapes at your own pace without any score or timer.</p>
+          <div class="learning-example" id="wt-card" role="status" aria-live="polite"></div>
+          <div class="task-ready-actions">
+            <button class="btn-primary" id="wt-next" type="button">Next example</button>
+            <button class="btn-secondary" id="wt-back" type="button">Back to start</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="demo-method" data-simple="What's happening? Your eyes and jaw make much bigger electrical waves than your brain does through the skull. Adding a tiny body sensor helps a BCI tell real brain shifts apart from blinks and chewing."><strong>What’s happening?</strong> Scalp EEG picks up tiny microvolt brain rhythms right alongside much larger electrical spikes from eye blinks (EOG) and jaw muscles (EMG). Real labs pair scalp sensors with body reference channels so everyday movement is not mistaken for a brain command.</p>
+    </article>
+
+    <p class="experiment-note">* This synthetic learning demo does not record your brain or enroll you in research. Everything stays in your browser.</p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="index.html#demos">&larr; All BCI Lab demos</a>
+      <a class="experiment-next" href="one-switch.html">Next: Spell with one switch &rarr;</a>
+    </div>
+  </main>
+
+
+<section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+  <div class="r4-signup-inner">
+    <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+    <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+    <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+    <div class="r4-signup-actions">
+      <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+      <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+    </div>
+    <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+  </div>
+</section>
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>BCI Lab</strong> · Synthetic learning demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <a class="easter-egg-link" href="workbench/artifact-detective.html">Open engineering version &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const CASES = [
+        {
+          kind: 'blink', seed: 1, answer: 'blink', fig: 'eyeBlink',
+          refLabel: 'Eye sensor (EOG): huge matching dips',
+          clue: 'Two big, sudden downward dips appear while the person is awake.',
+          simpleClue: 'Two giant sudden dips pop up while the person is wide awake.',
+          explain: 'Your eyeballs act like tiny batteries. Every blink sends a huge slow wave across the forehead sensor.',
+          simpleExplain: 'Blinking makes giant slow bumps that look way bigger than normal brain ripples.'
+        },
+        {
+          kind: 'alpha', seed: 2, answer: 'brain', fig: 'eyesClosed',
+          refLabel: 'Body sensor (EOG / EMG): totally quiet',
+          clue: 'A smooth, steady middle-speed rhythm glows evenly across the whole trace.',
+          simpleClue: 'Smooth, even waves roll gently across the whole line with no sudden spikes.',
+          explain: 'That calm, even 8 to 12 Hz alpha rhythm rises naturally when someone closes their eyes and rests.',
+          simpleExplain: 'Closing your eyes brings out smooth, calm alpha waves while the body stays completely still.'
+        },
+        {
+          kind: 'jaw', seed: 3, answer: 'jaw', fig: 'jawClench',
+          refLabel: 'Cheek sensor (EMG): loud jagged burst',
+          clue: 'A thick, fuzzy burst of rapid jagged lines erupts in the middle of the trace.',
+          simpleClue: 'A thick, fuzzy squiggle suddenly explodes right in the middle.',
+          explain: 'Clenching your jaw or chewing creates dense high-frequency muscle noise that swamps nearby scalp sensors.',
+          simpleExplain: 'Tightening your jaw sends loud, fuzzy muscle static right onto the headband.'
+        },
+        {
+          kind: 'imagery', seed: 4, answer: 'brain', fig: 'imaginedMove',
+          refLabel: 'Hand & jaw sensor (EMG): completely flat',
+          clue: 'The wave gets quieter in the middle section, then bounces back, without any sudden spike.',
+          simpleClue: 'The wiggle dips quieter in the middle and gently bounces back, with no big bursts.',
+          explain: 'Imagining a hand squeeze quiets the resting motor rhythm over movement areas even while the hand stays still.',
+          simpleExplain: 'Just picturing squeezing your hand makes the resting wave hush for a second, even without moving.'
+        },
+        {
+          kind: 'blink', seed: 7, answer: 'blink', fig: 'eyeBlink',
+          refLabel: 'Eye sensor (EOG): two crisp spikes',
+          clue: 'Two tall, clean rounded spikes interrupt an otherwise calm trace.',
+          simpleClue: 'Two big rounded bumps interrupt a calm line.',
+          explain: 'Another classic eye blink! Because blinks repeat cleanly on an eye sensor, labs can subtract them out.',
+          simpleExplain: 'Eye blinks again! With an eye sensor, a helper can spot and ignore them right away.'
+        },
+        {
+          kind: 'jaw', seed: 9, answer: 'jaw', fig: 'jawClench',
+          refLabel: 'Jaw sensor (EMG): dense muscle buzz',
+          clue: 'Fast, dense scribbles flood the center half-second and vanish just as quickly.',
+          simpleClue: 'Super fast scribbles fill the middle for half a second, then stop.',
+          explain: 'A brief jaw clench or swallow. Some hybrid assistive switches actually use intentional tiny muscle flexes as a reliable confirm button.',
+          simpleExplain: 'A quick jaw flex! Sometimes assistive tools even use a gentle muscle flex on purpose as a confirm click.'
+        }
+      ];
+
+      const WALKTHROUGH = [
+        '1. Eye blink (EOG): Look for one or two huge, sudden rounded dips. On a body sensor near the eye, the exact same big spike shows up.',
+        '2. Jaw clench (EMG): Look for a thick, fuzzy patch of super-fast jagged scribbles. Chewing or clenching sends loud muscle static into scalp sensors.',
+        '3. Real brain shift (EEG): Usually gentler and smoother, like calm alpha waves with eyes closed or a quiet dip when imagining moving a hand while body sensors stay flat.'
+      ];
+
+      const screens = {
+        ready: document.getElementById('screen-ready'),
+        play: document.getElementById('screen-play'),
+        result: document.getElementById('screen-result'),
+        walkthrough: document.getElementById('screen-walkthrough')
+      };
+
+      document.getElementById('ready-fig').innerHTML = window.BCIFigures.eyeBlink();
+
+      let idx = 0;
+      let score = 0;
+      let hintsUsed = 0;
+      let hintOn = false;
+      let answered = false;
+      let wtIdx = 0;
+
+      const traceSlot = document.getElementById('trace-slot');
+      const revealFigSlot = document.getElementById('reveal-fig-slot');
+      const clueText = document.getElementById('clue-text');
+      const btnHint = document.getElementById('btn-hint');
+      const fbBox = document.getElementById('round-feedback');
+      const fbTitle = document.getElementById('fb-title');
+      const fbBody = document.getElementById('fb-body');
+      const btnNext = document.getElementById('btn-next');
+      const choiceBtns = [...document.querySelectorAll('.choice-btn')];
+
+      function show(name) {
+        Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
+      }
+
+      function renderTrace() {
+        const c = CASES[idx];
+        const simple = window.BCILab.isSimple();
+        document.getElementById('prog-label').textContent = `TRACE ${idx + 1} OF ${CASES.length}`;
+        document.getElementById('score-label').textContent = `${score} right so far`;
+        document.getElementById('prog-fill').style.width = `${((idx + (answered ? 1 : 0)) / CASES.length) * 100}%`;
+
+        traceSlot.innerHTML = window.BCIWave.render(c.kind, {
+          seed: c.seed,
+          showRef: hintOn || answered,
+          refLabel: c.refLabel,
+          mainLabel: simple ? 'Pretend head sensor' : 'Scalp signal (synthetic)',
+          ariaLabel: simple ? c.simpleClue : c.clue
+        });
+        clueText.textContent = simple ? c.simpleClue : c.clue;
+
+        btnHint.setAttribute('aria-pressed', String(hintOn || answered));
+        btnHint.disabled = answered;
+        btnHint.textContent = (hintOn || answered)
+          ? (simple ? 'Body sensor shown' : 'Body-sensor hint shown')
+          : (simple ? 'Peek at body sensor (hint)' : 'Show body-sensor hint');
+
+        if (answered) {
+          revealFigSlot.innerHTML = window.BCIFigures[c.fig]();
+        } else {
+          revealFigSlot.innerHTML = `<svg viewBox="0 0 280 190" role="img" aria-label="Mystery figure waiting for your guess" xmlns="http://www.w3.org/2000/svg">
+            <line x1="26" y1="172" x2="254" y2="172" stroke="var(--fig-floor)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="140" cy="96" r="58" fill="var(--surface-soft)" stroke="var(--rule)" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="140" y="112" text-anchor="middle" fill="var(--muted)" font-size="48" font-weight="700" font-family="Georgia, serif">?</text>
+            <text x="140" y="144" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700" font-family="ui-monospace, monospace">MAKE A GUESS</text>
+          </svg>`;
+        }
+      }
+
+      function loadRound() {
+        hintOn = false;
+        answered = false;
+        fbBox.hidden = true;
+        choiceBtns.forEach((b) => {
+          b.disabled = false;
+          delete b.dataset.state;
+        });
+        renderTrace();
+      }
+
+      function pick(choice) {
+        if (answered) return;
+        answered = true;
+        const c = CASES[idx];
+        const right = choice === c.answer;
+        if (right) score += 1;
+
+        choiceBtns.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.choice === c.answer) b.dataset.state = 'correct';
+          else if (b.dataset.choice === choice && !right) b.dataset.state = 'wrong';
+        });
+
+        const simple = window.BCILab.isSimple();
+        const labelMap = { brain: 'a real brain shift', blink: 'an eye blink', jaw: 'a jaw clench' };
+        fbBox.dataset.tone = right ? 'good' : 'warn';
+        fbTitle.textContent = right
+          ? `Nice catch! That was ${labelMap[c.answer]}.`
+          : `Not quite: that was ${labelMap[c.answer]}.`;
+        fbBody.textContent = simple ? c.simpleExplain : c.explain;
+        btnNext.textContent = idx === CASES.length - 1 ? 'See your result \u2192' : 'Next trace \u2192';
+        fbBox.hidden = false;
+        renderTrace();
+        window.BCILab.announce(`${fbTitle.textContent} ${fbBody.textContent}`);
+      }
+
+      function finish() {
+        show('result');
+        document.getElementById('result-fig').innerHTML = window.BCIFigures.celebrate();
+        document.getElementById('result-headline').textContent = `You spotted ${score} of ${CASES.length}.`;
+        document.getElementById('result-copy').textContent = score >= 5
+          ? 'Sharp eyes! Even with just a glance, you spotted how dramatically eye blinks and jaw muscles stand out from smoother brain rhythms.'
+          : 'Tricky, right? Without a second body sensor, blinks and jaw flexes can easily disguise themselves on a scalp trace.';
+        document.getElementById('stat-score').textContent = `${score} / ${CASES.length}`;
+        document.getElementById('stat-hints').textContent = String(hintsUsed);
+      }
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        idx = 0; score = 0; hintsUsed = 0;
+        show('play');
+        loadRound();
+      });
+
+      btnHint.addEventListener('click', () => {
+        if (answered || hintOn) return;
+        hintOn = true;
+        hintsUsed += 1;
+        renderTrace();
+      });
+
+      choiceBtns.forEach((b) => b.addEventListener('click', () => pick(b.dataset.choice)));
+
+      btnNext.addEventListener('click', () => {
+        if (idx < CASES.length - 1) {
+          idx += 1;
+          loadRound();
+        } else {
+          finish();
+        }
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        idx = 0; score = 0; hintsUsed = 0;
+        show('play');
+        loadRound();
+      });
+
+      document.getElementById('btn-walkthrough').addEventListener('click', () => {
+        wtIdx = 0;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+        show('walkthrough');
+        document.getElementById('wt-title').focus();
+      });
+
+      document.getElementById('wt-next').addEventListener('click', () => {
+        wtIdx = (wtIdx + 1) % WALKTHROUGH.length;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+      });
+
+      document.getElementById('wt-back').addEventListener('click', () => show('ready'));
+
+      document.addEventListener('keydown', (e) => {
+        if (screens.play.hidden) return;
+        if (e.key === '1') pick('brain');
+        else if (e.key === '2') pick('blink');
+        else if (e.key === '3') pick('jaw');
+        else if (e.key === 'Enter' && answered) btnNext.click();
+      });
+
+      document.addEventListener('bcilab-modechange', () => {
+        if (!screens.play.hidden) renderTrace();
+      });
+    });
+  </script>
+</body>
+</html>

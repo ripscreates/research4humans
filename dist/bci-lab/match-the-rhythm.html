@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_bcilab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="description" content="Can you match five everyday mental states to their signature synthetic brainwave rhythm? A 1-minute stick-figure demo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Match the brain state · BCI Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Match the brain state · BCI Lab | Research4Humans">
+  <meta property="og:description" content="Can you match five everyday mental states to their signature synthetic brainwave rhythm? A 1-minute stick-figure demo.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/match-the-rhythm.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Match the brain state · BCI Lab | Research4Humans">
+  <meta name="twitter:description" content="Can you match five everyday mental states to their signature synthetic brainwave rhythm? A 1-minute stick-figure demo.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bci-lab.css">
+  <script defer src="assets/bci-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="BCI Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>BCI Lab <span class="lab-brand-sub">Signal &amp; State Demos</span></span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="experiment-shell">
+    <a class="back-link" href="index.html#demos">&larr; All BCI Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow">03 / BRAIN STATES / BCI LAB</p>
+        <h1 id="demo-title">Match the brain state</h1>
+        <p class="experiment-lede" data-simple="Can you match five everyday moments to their pretend wave rhythm?">Can you match five everyday states to their signature synthetic rhythm?</p>
+      </div>
+      <span class="experiment-duration">5 quick rounds · about 1 minute</span>
+    </div>
+
+    <article class="demo-panel" aria-labelledby="demo-title">
+      <div class="task-screen">
+        <div class="task-ready" id="screen-ready">
+          <div class="ready-figure" id="ready-fig"></div>
+          <div>
+            <h2 data-simple="Look at the rhythm, guess the moment.">Read the wave, pick the everyday state.</h2>
+            <p data-simple="Brain rhythms speed up, slow down, or hush depending on what you are doing. You will see 5 synthetic waves with a quick clue. Guess which moment matches!">Different everyday activities shift how fast or tall rhythmic waves appear. You will see 5 synthetic waves and pick the matching state, then see the stick figure act it out.</p>
+            <div class="task-ready-actions">
+              <button class="btn-primary" id="btn-start" type="button">Start the 5 rounds <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn-secondary" id="btn-walkthrough" type="button">Read non-scored walkthrough</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-play" hidden>
+          <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true">
+            <span id="prog-label">STATE 1 OF 5</span>
+            <span id="score-label">0 matched so far</span>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="prog-fill"></span></div>
+
+          <div class="stage-card">
+            <div class="stage-split">
+              <div>
+                <div id="wave-slot"></div>
+                <p class="stage-caption" id="clue-text"></p>
+              </div>
+              <div id="fig-slot"></div>
+            </div>
+          </div>
+
+          <div class="choice-grid" id="choice-grid" role="group" aria-label="Choose the matching everyday state"></div>
+          <p class="task-hint">Keyboard works too: press 1, 2, or 3 to choose, then Enter for the next wave.</p>
+
+          <div class="round-feedback" id="round-feedback" hidden aria-live="polite">
+            <div>
+              <strong id="fb-title"></strong>
+              <p id="fb-body"></p>
+            </div>
+            <button class="btn-primary" id="btn-next" type="button">Next state &rarr;</button>
+          </div>
+        </div>
+
+        <div id="screen-result" hidden aria-live="polite">
+          <div class="result-box">
+            <div class="ready-figure" id="result-fig"></div>
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h2 class="result-score" id="result-headline"></h2>
+              <p class="result-summary" id="result-copy"></p>
+              <div class="stat-row">
+                <div class="stat-chip"><span>Matched</span><strong id="stat-score"></strong></div>
+              </div>
+              <div class="task-ready-actions">
+                <button class="btn-primary" id="btn-replay" type="button">Play again</button>
+                <a class="btn-secondary" href="one-cue-or-two.html">Next demo: One cue or two? &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="learning-alternative" id="screen-walkthrough" aria-labelledby="wt-title" hidden>
+          <h3 id="wt-title" tabindex="-1">Non-scored text walkthrough</h3>
+          <p>Read through the five classic rhythm patterns without any quiz or score.</p>
+          <div class="learning-example" id="wt-card" role="status" aria-live="polite"></div>
+          <div class="task-ready-actions">
+            <button class="btn-primary" id="wt-next" type="button">Next rhythm</button>
+            <button class="btn-secondary" id="wt-back" type="button">Back to start</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="demo-method" data-simple="What's happening? No single brain wave means one fixed thought! Real brains mix every speed at once, and labs look at how those rhythms gently shift when you close your eyes, focus, rest, or imagine moving."><strong>What’s happening?</strong> Real brains never produce just one pure sine wave, and no rhythm reads specific thoughts. Instead, researchers look for relative shifts across bands (Delta, Theta, Alpha, Beta, and Mu) compared to a person’s own resting baseline.</p>
+    </article>
+
+    <p class="experiment-note">* All waveforms are simplified synthetic illustrations for learning, not live EEG recordings.</p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="one-switch.html">&larr; Previous: Spell with one switch</a>
+      <a class="experiment-next" href="one-cue-or-two.html">Next: One cue or two? &rarr;</a>
+    </div>
+  </main>
+
+
+<section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+  <div class="r4-signup-inner">
+    <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+    <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+    <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+    <div class="r4-signup-actions">
+      <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+      <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+    </div>
+    <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+  </div>
+</section>
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>BCI Lab</strong> · Synthetic learning demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <a class="easter-egg-link" href="workbench/waves.html">Open engineering wave explorer &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ROUNDS = [
+        {
+          kind: 'alpha', seed: 1, fig: 'eyesClosed', band: 'Alpha (8-12 Hz)',
+          clue: 'Smooth, steady middle-speed waves rise cleanly over the back of the head.',
+          simpleClue: 'Smooth, calm middle-speed waves roll along evenly.',
+          options: ['Resting with eyes closed', 'Solving hard mental math', 'Deep dreamless sleep'],
+          correct: 0,
+          explain: 'Closing your eyes lets visual areas idle in a smooth Alpha rhythm. Opening them to look around quickly quiets it.',
+          simpleExplain: 'Closing your eyes brings out smooth Alpha waves right away.'
+        },
+        {
+          kind: 'delta', seed: 2, fig: 'deepSleep', band: 'Delta (0.5-4 Hz)',
+          clue: 'Very big, slow rolling hills drift lazily across the whole trace.',
+          simpleClue: 'Huge, super slow rolling hills drift slowly across the screen.',
+          options: ['Solving hard mental math', 'Deep restorative sleep', 'Imagining a hand squeeze'],
+          correct: 1,
+          explain: 'Deep non-REM sleep is dominated by large, slow Delta waves, the slowest everyday rhythm.',
+          simpleExplain: 'Big, slow Delta waves show up during deep sleep.'
+        },
+        {
+          kind: 'imagery', seed: 3, fig: 'imaginedMove', band: 'Mu / Beta dip (13-30 Hz)',
+          clue: 'The resting rhythm over movement areas dips quieter in the middle, even though the hands stay still.',
+          simpleClue: 'The wave hushes in the middle while the person keeps their hands completely still.',
+          options: ['Deep restorative sleep', 'Resting with eyes closed', 'Imagining squeezing a hand'],
+          correct: 2,
+          explain: 'Motor imagery quiets the resting Mu/Beta rhythm over movement cortex, a classic cue for hands-free BCI switches.',
+          simpleExplain: 'Just imagining a hand squeeze quiets the resting movement wave!'
+        },
+        {
+          kind: 'beta', seed: 5, fig: 'focusedMath', band: 'Beta (13-30 Hz)',
+          clue: 'Brisk, smaller, tightly packed waves hum rapidly while tackling an active task.',
+          simpleClue: 'Quick, busy little waves zip across the line.',
+          options: ['Solving hard mental math', 'Deep restorative sleep', 'Feeling sleepy and drifting off'],
+          correct: 0,
+          explain: 'Active mental effort and focused problem-solving shift signals toward brisk, lower-amplitude Beta activity (often paired with frontal Theta).',
+          simpleExplain: 'Busy focus tasks like mental math bring faster, smaller Beta ripples.'
+        },
+        {
+          kind: 'theta', seed: 6, fig: 'drowsy', band: 'Theta (4-8 Hz)',
+          clue: 'Slower, drifting waves swell softly as alertness begins to fade.',
+          simpleClue: 'Slower, sleepy ripples swell up as someone starts nodding off.',
+          options: ['Imagining squeezing a hand', 'Feeling drowsy and drifting off', 'Resting with eyes closed'],
+          correct: 1,
+          explain: 'Drifting Theta waves rise during drowsiness (and also over the front of the brain during tough working-memory tasks).',
+          simpleExplain: 'Drifting Theta waves often show up when someone gets drowsy.'
+        }
+      ];
+
+      const WALKTHROUGH = ROUNDS.map((r, i) =>
+        `${i + 1}. ${r.options[r.correct]} (${r.band}): ${r.explain}`
+      );
+
+      const screens = {
+        ready: document.getElementById('screen-ready'),
+        play: document.getElementById('screen-play'),
+        result: document.getElementById('screen-result'),
+        walkthrough: document.getElementById('screen-walkthrough')
+      };
+
+      document.getElementById('ready-fig').innerHTML = window.BCIFigures.eyesClosed();
+
+      let idx = 0;
+      let score = 0;
+      let answered = false;
+      let wtIdx = 0;
+
+      const waveSlot = document.getElementById('wave-slot');
+      const figSlot = document.getElementById('fig-slot');
+      const clueText = document.getElementById('clue-text');
+      const choiceGrid = document.getElementById('choice-grid');
+      const fbBox = document.getElementById('round-feedback');
+      const fbTitle = document.getElementById('fb-title');
+      const fbBody = document.getElementById('fb-body');
+      const btnNext = document.getElementById('btn-next');
+
+      function show(name) {
+        Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
+      }
+
+      function renderRound() {
+        const r = ROUNDS[idx];
+        const simple = window.BCILab.isSimple();
+        document.getElementById('prog-label').textContent = `STATE ${idx + 1} OF ${ROUNDS.length}`;
+        document.getElementById('score-label').textContent = `${score} matched so far`;
+        document.getElementById('prog-fill').style.width = `${((idx + (answered ? 1 : 0)) / ROUNDS.length) * 100}%`;
+
+        waveSlot.innerHTML = window.BCIWave.render(r.kind, {
+          seed: r.seed,
+          mainLabel: answered ? `${r.band} (synthetic)` : (simple ? 'Mystery wave' : 'Synthetic scalp rhythm'),
+          ariaLabel: simple ? r.simpleClue : r.clue
+        });
+        clueText.textContent = simple ? r.simpleClue : r.clue;
+
+        if (answered) {
+          figSlot.innerHTML = window.BCIFigures[r.fig]();
+        } else {
+          figSlot.innerHTML = `<svg viewBox="0 0 280 190" role="img" aria-label="Mystery brain state" xmlns="http://www.w3.org/2000/svg">
+            <line x1="26" y1="172" x2="254" y2="172" stroke="var(--fig-floor)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="140" cy="96" r="58" fill="var(--surface-soft)" stroke="var(--rule)" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="140" y="112" text-anchor="middle" fill="var(--muted)" font-size="48" font-weight="700" font-family="Georgia, serif">?</text>
+            <text x="140" y="144" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700" font-family="ui-monospace, monospace">WHICH STATE?</text>
+          </svg>`;
+        }
+      }
+
+      function loadRound() {
+        answered = false;
+        fbBox.hidden = true;
+        const r = ROUNDS[idx];
+        choiceGrid.innerHTML = r.options.map((opt, i) =>
+          `<button class="choice-btn" type="button" data-idx="${i}"><span>${opt}</span><kbd>${i + 1}</kbd></button>`
+        ).join('');
+        choiceGrid.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => pick(Number(btn.dataset.idx)));
+        });
+        renderRound();
+      }
+
+      function pick(choiceIdx) {
+        if (answered) return;
+        answered = true;
+        const r = ROUNDS[idx];
+        const right = choiceIdx === r.correct;
+        if (right) score += 1;
+
+        choiceGrid.querySelectorAll('.choice-btn').forEach((btn) => {
+          const i = Number(btn.dataset.idx);
+          btn.disabled = true;
+          if (i === r.correct) btn.dataset.state = 'correct';
+          else if (i === choiceIdx && !right) btn.dataset.state = 'wrong';
+        });
+
+        const simple = window.BCILab.isSimple();
+        fbBox.dataset.tone = right ? 'good' : 'warn';
+        fbTitle.textContent = right
+          ? `Matched! ${r.options[r.correct]} (${r.band}).`
+          : `Close! That rhythm is ${r.options[r.correct]} (${r.band}).`;
+        fbBody.textContent = simple ? r.simpleExplain : r.explain;
+        btnNext.textContent = idx === ROUNDS.length - 1 ? 'See your result \u2192' : 'Next state \u2192';
+        fbBox.hidden = false;
+        renderRound();
+        window.BCILab.announce(`${fbTitle.textContent} ${fbBody.textContent}`);
+      }
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        idx = 0; score = 0;
+        show('play');
+        loadRound();
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (idx < ROUNDS.length - 1) {
+          idx += 1;
+          loadRound();
+        } else {
+          show('result');
+          document.getElementById('result-fig').innerHTML = window.BCIFigures.celebrate();
+          document.getElementById('result-headline').textContent = `You matched ${score} of ${ROUNDS.length} rhythms.`;
+          document.getElementById('result-copy').textContent =
+            'Even without touching a single slider or math formula, you just read the five big rhythm shifts that sleep labs and BCI researchers look for.';
+          document.getElementById('stat-score').textContent = `${score} / ${ROUNDS.length}`;
+        }
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        idx = 0; score = 0;
+        show('play');
+        loadRound();
+      });
+
+      document.getElementById('btn-walkthrough').addEventListener('click', () => {
+        wtIdx = 0;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+        show('walkthrough');
+        document.getElementById('wt-title').focus();
+      });
+
+      document.getElementById('wt-next').addEventListener('click', () => {
+        wtIdx = (wtIdx + 1) % WALKTHROUGH.length;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+      });
+
+      document.getElementById('wt-back').addEventListener('click', () => show('ready'));
+
+      document.addEventListener('keydown', (e) => {
+        if (screens.play.hidden) return;
+        if (e.key === '1') pick(0);
+        else if (e.key === '2') pick(1);
+        else if (e.key === '3') pick(2);
+        else if (e.key === 'Enter' && answered) btnNext.click();
+      });
+
+      document.addEventListener('bcilab-modechange', () => {
+        if (!screens.play.hidden) renderRound();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how multimodal fusion and a safe Wait / Uncertain abstention margin reshape errors across 24 synthetic trials.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>Multimodal Decoder · BCILab Playground | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Multimodal Decoder · BCILab Playground | Research4Humans">
+  <meta property="og:description" content="Explore how multimodal fusion and a safe Wait / Uncertain abstention margin reshape errors across 24 synthetic trials.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/workbench/decoder.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multimodal Decoder · BCILab Playground | Research4Humans">
+  <meta name="twitter:description" content="Explore how multimodal fusion and a safe Wait / Uncertain abstention margin reshape errors across 24 synthetic trials.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bcilab.css">
+  <script defer src="assets/bcilab-core.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#page-title">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap topbar" role="region" aria-label="BCI Workbench controls">
+    <div class="topbar-left">
+      <a class="brand" href="index.html" aria-label="BCILab Signal and State Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">BCILab</span> <span class="brand-sub">Signal &amp; State Playground</span></span>
+      </a>
+      <a class="back-hub-link" href="index.html">← All Labs</a>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button>
+      <button class="theme-button" id="theme-toggle" type="button">Use light theme</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow" data-simple="05 · Pretend sorter with extra clue &amp; wait zone">05 · Multimodal Fusion &amp; Policy</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title" tabindex="-1" data-simple="Multimodal Number Sorter">Signal-to-Feature &amp; Multimodal Decoder</h1>
+          <p class="hero-copy" data-simple="Toggle the second body clue and the 'Wait' cushion to see errors shrink across 24 pretend examples.">Test how adding a secondary biofeedback channel and a safe “Wait / Uncertain” guard band changes errors across 24 synthetic trials.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> 24 DETERMINISTIC TOY TRIALS</div>
+      </div>
+    </section>
+
+    <div class="decoder-scenario-row" id="decoder-scenarios" role="group" aria-label="Decoder scenarios">
+      <button class="scenario-btn" type="button" data-dscenario="motor" aria-pressed="true" data-simple="Helper switch · Rest vs. Imagine hand">Assistive Switch · Rest vs. Motor Imagery</button>
+      <button class="scenario-btn" type="button" data-dscenario="load" aria-pressed="false" data-simple="Mental effort · Easy vs. Hard">Passive BCI · Low vs. High Cognitive Load</button>
+      <button class="scenario-btn" type="button" data-dscenario="abstract" aria-pressed="false" data-simple="Plain A vs. B toy">Abstract Toy · Pattern A vs. B</button>
+    </div>
+
+    <div class="decoder-layout">
+      <section class="card decoder-controls" aria-labelledby="decoder-controls-title">
+        <div class="card-kicker" data-simple="Pretend test controls">Controls</div>
+        <h2 id="decoder-controls-title" data-simple="Adjust noise, clues &amp; safety line">Conditions &amp; policy</h2>
+        <p class="decoder-copy" id="decoder-scenario-desc">--</p>
+
+        <div class="fusion-toggle-box">
+          <input id="decoder-multimodal" type="checkbox">
+          <div>
+            <label for="decoder-multimodal" id="fusion-label">Add secondary biofeedback modality</label>
+            <p class="fusion-toggle-desc" id="fusion-desc">--</p>
+          </div>
+        </div>
+
+        <div class="decoder-control">
+          <div class="decoder-control-head"><label for="decoder-noise" data-simple="Pretend mess">Measurement noise</label><output id="decoder-noise-out" for="decoder-noise">50%</output></div>
+          <input id="decoder-noise" type="range" min="0" max="100" step="5" value="50">
+          <div class="decoder-hint"><span>clean</span><span>high noise</span></div>
+        </div>
+
+        <div class="decoder-control">
+          <div class="decoder-control-head"><label for="decoder-mismatch" data-simple="Group overlap / drift">Baseline drift / mismatch</label><output id="decoder-mismatch-out" for="decoder-mismatch">25%</output></div>
+          <input id="decoder-mismatch" type="range" min="0" max="100" step="5" value="25">
+          <div class="decoder-hint"><span>calibrated</span><span>drifted</span></div>
+        </div>
+
+        <div class="decoder-control">
+          <div class="decoder-control-head"><label for="decoder-threshold" data-simple="Dividing line">Decision threshold</label><output id="decoder-threshold-out" for="decoder-threshold">50%</output></div>
+          <input id="decoder-threshold" type="range" min="25" max="75" step="1" value="50">
+          <div class="decoder-actions" style="margin-top:6px"><button class="primary" id="apply-threshold" type="button" data-simple="Use this line">Apply threshold</button></div>
+        </div>
+
+        <div class="decoder-control">
+          <div class="decoder-control-head"><label for="decoder-wait" data-simple="Safe 'Wait' cushion">Safe “Wait” margin</label><output id="decoder-wait-out" for="decoder-wait">±6%</output></div>
+          <input id="decoder-wait" type="range" min="0" max="15" step="1" value="6">
+          <div class="decoder-hint"><span>0% (always act)</span><span>±15% (cautious)</span></div>
+        </div>
+
+        <div class="decoder-actions">
+          <button id="next-trial" type="button" data-simple="Next example">Next trial</button>
+          <button id="reset-decoder" type="button" data-simple="Reset">Reset</button>
+        </div>
+
+        <details class="disclosure subtle" style="margin-top:10px">
+          <summary>
+            <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-simple="How this pretend sorter works">How this toy model &amp; wait policy work</span>
+          </summary>
+          <div class="disclosure-body">
+            <p data-simple="All 24 examples use a fixed math rule so comparisons are fair. The second clue averages in another pretend body signal with its own random bumps. Trials inside the middle cushion pause to Wait instead of risking a wrong action.">24 deterministic synthetic trials are generated from a reproducible formula. Enabling multimodal fusion combines a primary feature (55%) with an independent synthetic biofeedback feature (45%) to reduce variance. Any score within the threshold ± wait margin abstains (“Wait / Uncertain”) rather than risking a false activation.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card decoder-results" aria-labelledby="decoder-results-title">
+        <div class="decoder-results-head">
+          <div>
+            <div class="card-kicker" data-simple="Visual rule output">Inspectable pipeline</div>
+            <h2 id="decoder-results-title" data-simple="Clues → fusion → wait check → result">Signal fusion &amp; trial outcomes</h2>
+          </div>
+          <div class="decoder-badges">
+            <span class="decoder-pill" id="modality-pill" data-highlight="false">Single modality</span>
+            <span class="decoder-pill" id="applied-threshold-pill">Threshold 50% · Wait ±6%</span>
+          </div>
+        </div>
+
+        <div class="flow-diagram-wrap">
+          <svg class="flow-svg" id="flow-svg" viewBox="0 0 640 94" role="img" aria-labelledby="flow-svg-title">
+            <title id="flow-svg-title">Visual diagram of signal fusion and safe wait decision policy</title>
+          </svg>
+        </div>
+
+        <div class="metric-grid" aria-label="Overall trial results">
+          <div class="metric"><span class="metric-label" data-simple="Right">Correct</span><strong id="correct-count">--</strong></div>
+          <div class="metric"><span class="metric-label" data-simple="Wrong">Errors</span><strong id="error-count">--</strong></div>
+          <div class="metric"><span class="metric-label" data-simple="Paused">Wait / Abstain</span><strong id="wait-count">--</strong></div>
+          <div class="metric"><span class="metric-label" data-simple="Acted accuracy (toy)">Acted accuracy</span><strong id="accuracy-value">--</strong></div>
+        </div>
+
+        <div class="feature-chart-wrap">
+          <svg class="feature-chart" id="feature-chart" viewBox="0 0 560 194" role="img" aria-labelledby="feature-chart-title feature-chart-desc">
+            <title id="feature-chart-title">Synthetic feature values across 24 labeled trials</title>
+            <desc id="feature-chart-desc">Scatter plot of simulated trial scores with decision threshold and optional abstention margin.</desc>
+          </svg>
+          <p class="chart-summary" id="feature-chart-summary">--</p>
+        </div>
+
+        <div class="decoder-bottom-grid">
+          <div class="trial-card" aria-labelledby="selected-trial-title">
+            <h4 id="selected-trial-title"><span data-simple="Example">Trial</span> <span id="selected-trial-number">1 of 24</span></h4>
+            <p><strong data-simple="State:">Known:</strong> <span id="selected-actual">--</span> · <strong>Score:</strong> <span id="selected-feature">--</span></p>
+            <p><strong data-simple="Action:">Output:</strong> <span id="selected-prediction">--</span> · <strong data-simple="Margin:">Proxy:</strong> <span id="selected-confidence">--</span></p>
+            <span class="trial-outcome" id="selected-outcome" data-status="correct">--</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="confusion-table" id="confusion-table">
+              <caption data-simple="Counts out of 24 pretend examples">Confusion matrix (24 synthetic trials)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Known ↓ / Action →</th>
+                  <th scope="col" id="col-class-a">Rest</th>
+                  <th scope="col" id="col-class-b">Imagery</th>
+                  <th scope="col" data-simple="Wait">Wait</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" id="row-class-a">Rest</th><td id="matrix-aa">--</td><td id="matrix-ab">--</td><td id="matrix-aw">--</td></tr>
+                <tr><th scope="row" id="row-class-b">Imagery</th><td id="matrix-ba">--</td><td id="matrix-bb">--</td><td id="matrix-bw">--</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <details class="disclosure" style="margin-top:11px">
+          <summary>
+            <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-simple="Inspect all 24 pretend examples in a table">Inspect all 24 synthetic trials (table)</span>
+          </summary>
+          <div class="disclosure-body">
+            <div class="table-wrap">
+              <table class="ledger-table" id="trial-ledger">
+                <caption class="sr-only">All 24 synthetic trials with scores, outputs, and outcomes</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Known state</th>
+                    <th scope="col">Feature</th>
+                    <th scope="col">Policy output</th>
+                    <th scope="col">Margin proxy</th>
+                    <th scope="col">Outcome</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <nav class="page-stepper" aria-label="Lab navigation">
+      <a class="stepper-link" href="artifact-detective.html">← Artifact Detective</a>
+      <a class="stepper-link" href="index.html">All Labs</a>
+      <a class="stepper-link primary" href="science.html" data-simple="Next: Lab Focus &amp; Papers →">Next: Lab Focus &amp; Science →</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-row">
+      <strong>BCILab · Signal &amp; State Playground</strong>
+      <span>Synthetic educational simulation · zero dependencies · no analytics · no data stored</span>
+    </div>
+    <div style="margin-top:6px"><a href="../index.html">← Back to BCI Lab</a> · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      const { isSimple, announce } = window.BCILab;
+
+      const DECODER_SCENARIOS = {
+        motor: {
+          classA: 'Motor Rest', classB: 'Motor Imagery', simpleA: 'Rest', simpleB: 'Imagined hand',
+          desc: 'Sensorimotor beta-dip (ERD) trials. Toggle secondary eye-gaze / micro-EMG confirmation.',
+          simpleDesc: '24 pretend examples of resting vs. imagining a hand squeeze.',
+          fusionLabel: '+ Secondary modality (EOG / micro-EMG)',
+          fusionSimpleLabel: '+ Second clue (eye gaze / tiny muscle)',
+          fusionDesc: 'Hybrid assistive switch combining brain + body confirmation.',
+          fusionSimpleDesc: 'Mixes brain + body clues so mistakes drop.',
+          ch1: 'EEG Beta ERD', ch2: 'EOG / micro-EMG',
+          axisLow: '0 · Rest-like', axisHigh: '1 · Imagery-like'
+        },
+        load: {
+          classA: 'Low Load', classB: 'High Load', simpleA: 'Easy', simpleB: 'Hard',
+          desc: 'Frontal theta workload trials. Toggle HRV / electrodermal arousal fusion.',
+          simpleDesc: '24 pretend examples of easy vs. hard mental effort.',
+          fusionLabel: '+ Secondary modality (HRV / EDA)',
+          fusionSimpleLabel: '+ Second clue (heart / skin arousal)',
+          fusionDesc: 'Passive BCI combining frontal theta + autonomic biofeedback.',
+          fusionSimpleDesc: 'Mixes thinking-wiggle + heart/skin clues.',
+          ch1: 'EEG Theta', ch2: 'HRV / EDA',
+          axisLow: '0 · Low load', axisHigh: '1 · High load'
+        },
+        abstract: {
+          classA: 'Pattern A', classB: 'Pattern B', simpleA: 'A', simpleB: 'B',
+          desc: 'Transparent toy classifier with arbitrary labels A and B.',
+          simpleDesc: 'Plain pretend A vs. B sorting toy.',
+          fusionLabel: '+ Second synthetic channel',
+          fusionSimpleLabel: '+ Second pretend clue',
+          fusionDesc: 'Independent synthetic feature illustrating variance reduction.',
+          fusionSimpleDesc: 'Averages two clues so random bumps shrink.',
+          ch1: 'Feature Ch 1', ch2: 'Feature Ch 2',
+          axisLow: '0 · lower', axisHigh: '1 · higher'
+        }
+      };
+
+      const TRIAL_COUNT = 24;
+      const dControls = {
+        noise: document.getElementById('decoder-noise'),
+        mismatch: document.getElementById('decoder-mismatch'),
+        threshold: document.getElementById('decoder-threshold'),
+        wait: document.getElementById('decoder-wait'),
+        multimodal: document.getElementById('decoder-multimodal')
+      };
+      const dOutputs = {
+        noise: document.getElementById('decoder-noise-out'),
+        mismatch: document.getElementById('decoder-mismatch-out'),
+        threshold: document.getElementById('decoder-threshold-out'),
+        wait: document.getElementById('decoder-wait-out')
+      };
+
+      let decoderScenarioKey = 'motor';
+      let appliedThreshold = 0.50;
+      let selectedTrialIdx = 0;
+      let trials = [];
+
+      // Read optional deep-link query params (?scenario=load&mm=1&noise=35)
+      const q = new URLSearchParams(location.search);
+      const qSc = q.get('scenario');
+      if (qSc && DECODER_SCENARIOS[qSc]) decoderScenarioKey = qSc;
+      if (q.get('mm') === '1') dControls.multimodal.checked = true;
+      const qNoise = Number(q.get('noise'));
+      if (Number.isFinite(qNoise) && qNoise >= 0 && qNoise <= 100) dControls.noise.value = Math.round(qNoise / 5) * 5;
+
+      function fixedNoise(i, salt = 0) {
+        const x = Math.sin((i + 1 + salt * 31) * 127.1 + ((i + salt) % 2 ? 311.7 : 74.7)) * 43758.5453123;
+        return (x - Math.floor(x)) * 2 - 1;
+      }
+      function classLabel(code) {
+        const sc = DECODER_SCENARIOS[decoderScenarioKey];
+        const simple = isSimple();
+        if (code === 'A') return simple ? sc.simpleA : sc.classA;
+        if (code === 'B') return simple ? sc.simpleB : sc.classB;
+        return simple ? 'Wait' : 'Wait / Uncertain';
+      }
+      function makeTrials() {
+        const noise = Number(dControls.noise.value) / 100;
+        const mismatch = Number(dControls.mismatch.value) / 100;
+        const margin = Number(dControls.wait.value) / 100;
+        const multimodal = dControls.multimodal.checked;
+        return Array.from({ length: TRIAL_COUNT }, (_, i) => {
+          const actual = i % 2 === 0 ? 'A' : 'B';
+          const center1 = actual === 'A' ? 0.30 + 0.19 * mismatch : 0.70 - 0.19 * mismatch;
+          const f1 = Math.max(0.01, Math.min(0.99, center1 + fixedNoise(i, 1) * (0.03 + 0.38 * noise)));
+          const center2 = actual === 'A' ? 0.28 + 0.11 * mismatch : 0.72 - 0.11 * mismatch;
+          const f2 = Math.max(0.01, Math.min(0.99, center2 + fixedNoise(i, 7) * (0.03 + 0.28 * noise)));
+          const feature = multimodal ? Math.max(0.01, Math.min(0.99, 0.55 * f1 + 0.45 * f2)) : f1;
+          const dist = Math.abs(feature - appliedThreshold);
+          const prediction = (margin > 0 && dist < margin) ? 'W' : (feature < appliedThreshold ? 'A' : 'B');
+          const status = prediction === 'W' ? 'wait' : (prediction === actual ? 'correct' : 'error');
+          return { index: i, actual, f1, f2, feature, prediction, status, confidence: Math.min(99, 50 + Math.round(dist * 100)) };
+        });
+      }
+      function decoderMetrics() {
+        const matrix = { AA: 0, AB: 0, AW: 0, BA: 0, BB: 0, BW: 0 };
+        for (const t of trials) matrix[t.actual + t.prediction]++;
+        const correct = trials.filter(t => t.status === 'correct').length;
+        const errors = trials.filter(t => t.status === 'error').length;
+        const waited = trials.filter(t => t.status === 'wait').length;
+        const acted = correct + errors;
+        return { matrix, correct, errors, waited, accuracy: acted > 0 ? Math.round((correct / acted) * 100) : null };
+      }
+
+      function renderFlowDiagram() {
+        const svg = document.getElementById('flow-svg');
+        const sc = DECODER_SCENARIOS[decoderScenarioKey];
+        const multi = dControls.multimodal.checked;
+        const waitOn = Number(dControls.wait.value) > 0;
+        const cOn = 'var(--teal)', cOff = 'var(--line)', cWarn = 'var(--warn)';
+        let s = `<title id="flow-svg-title">${multi ? 'Multimodal two-channel fusion flow' : 'Single-channel decoder flow'}</title>`;
+        s += `<rect x="8" y="10" width="136" height="30" rx="8" fill="var(--panel)" stroke="${cOn}" stroke-width="1.8"/>`;
+        s += `<text x="76" y="29" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${sc.ch1}</text>`;
+        s += `<rect x="8" y="54" width="136" height="30" rx="8" fill="var(--panel)" stroke="${multi ? cOn : cOff}" stroke-width="${multi ? 1.8 : 1.2}" stroke-dasharray="${multi ? '' : '4 3'}" opacity="${multi ? 1 : 0.55}"/>`;
+        s += `<text x="76" y="73" text-anchor="middle" fill="${multi ? 'var(--text)' : 'var(--muted)'}" font-size="11" font-weight="700">${sc.ch2}${multi ? '' : ' (off)'}</text>`;
+        s += `<path d="M144 25 C178 25 182 47 212 47" fill="none" stroke="${cOn}" stroke-width="2"/>`;
+        s += `<path d="M144 69 C178 69 182 47 212 47" fill="none" stroke="${multi ? cOn : cOff}" stroke-width="${multi ? 2 : 1.2}" stroke-dasharray="${multi ? '' : '4 3'}" opacity="${multi ? 1 : 0.5}"/>`;
+        s += `<rect x="212" y="28" width="118" height="38" rx="9" fill="var(--panel)" stroke="${multi ? cOn : 'var(--blue)'}" stroke-width="1.8"/>`;
+        s += `<text x="271" y="45" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="750">${multi ? 'Multimodal Fuse' : 'Single Feature'}</text>`;
+        s += `<text x="271" y="59" text-anchor="middle" fill="var(--muted)" font-size="9.5">${multi ? '55% + 45% score' : '100% ch1 score'}</text>`;
+        s += `<line x1="330" y1="47" x2="360" y2="47" stroke="var(--text)" stroke-width="1.8"/>`;
+        s += `<rect x="360" y="24" width="128" height="46" rx="9" fill="${waitOn ? 'var(--wait-fill)' : 'var(--panel)'}" stroke="${waitOn ? cWarn : 'var(--line)'}" stroke-width="1.8"/>`;
+        s += `<text x="424" y="44" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="750">Line ${Math.round(appliedThreshold * 100)}%</text>`;
+        s += `<text x="424" y="59" text-anchor="middle" fill="${waitOn ? cWarn : 'var(--muted)'}" font-size="9.5" font-weight="700">${waitOn ? `Safe Wait ±${dControls.wait.value}%` : 'No Wait guard'}</text>`;
+        const outPair = decoderScenarioKey === 'motor' ? 'Rest / Imagery' : (decoderScenarioKey === 'load' ? 'Low / High' : 'A / B');
+        s += `<line x1="488" y1="47" x2="516" y2="47" stroke="var(--text)" stroke-width="1.8"/>`;
+        s += `<rect x="516" y="24" width="116" height="46" rx="9" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/>`;
+        s += `<text x="574" y="44" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="750">${outPair}</text>`;
+        s += `<text x="574" y="59" text-anchor="middle" fill="${waitOn ? cWarn : 'var(--muted)'}" font-size="9.5">${waitOn ? 'or Wait / Confirm' : 'direct action'}</text>`;
+        svg.innerHTML = s;
+      }
+
+      function renderDecoderChart() {
+        const svg = document.getElementById('feature-chart');
+        const sc = DECODER_SCENARIOS[decoderScenarioKey];
+        const simple = isSimple();
+        const left = 50, right = 538, top = 22, bottom = 148, width = right - left;
+        const thresholdX = left + appliedThreshold * width;
+        const margin = Number(dControls.wait.value) / 100;
+        const lowX = Math.max(left, left + (appliedThreshold - margin) * width);
+        const highX = Math.min(right, left + (appliedThreshold + margin) * width);
+        const summary = simple
+          ? `Circles = ${classLabel('A')}, triangles = ${classLabel('B')}, X = wrong, diamond = paused to wait.`
+          : `Circles: ${classLabel('A')}, triangles: ${classLabel('B')}, X: error, diamond outline: safe Wait.`;
+        svg.setAttribute('aria-label', summary);
+
+        let pieces = `<title id="feature-chart-title">24 synthetic trial scores</title><desc id="feature-chart-desc">${summary}</desc>`;
+        pieces += `<rect x="${left}" y="${top}" width="${width}" height="${bottom - top}" rx="5" fill="transparent" stroke="var(--line)"/>`;
+        if (margin > 0) pieces += `<rect x="${lowX}" y="${top + 1}" width="${Math.max(2, highX - lowX)}" height="${bottom - top - 2}" fill="var(--wait-fill)" stroke="var(--wait-stroke)" stroke-dasharray="3 3"/>`;
+        for (let k = 0; k <= 4; k++) {
+          const x = left + k * width / 4;
+          pieces += `<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="var(--chart-grid)" stroke-dasharray="2 4"/><text x="${x}" y="166" text-anchor="middle">${(k / 4).toFixed(2)}</text>`;
+        }
+        pieces += `<line x1="${thresholdX}" y1="${top - 5}" x2="${thresholdX}" y2="${bottom + 1}" stroke="var(--text)" stroke-width="2" stroke-dasharray="6 4"/>`;
+        pieces += `<text x="${Math.min(right - 4, Math.max(left + 4, thresholdX))}" y="13" text-anchor="${thresholdX > left + width * 0.80 ? 'end' : 'middle'}">${Math.round(appliedThreshold * 100)}%${margin > 0 ? ` (±${Math.round(margin * 100)}%)` : ''}</text>`;
+        pieces += `<text x="${left}" y="186" text-anchor="start">${sc.axisLow}</text><text x="${right}" y="186" text-anchor="end">${sc.axisHigh}</text>`;
+
+        trials.forEach((t, i) => {
+          const x = left + t.feature * width;
+          const y = t.actual === 'A' ? 60 + (i % 4) * 11 : 108 + (i % 4) * 9;
+          const stroke = t.actual === 'A' ? 'var(--band-delta)' : 'var(--band-theta)';
+          if (t.status === 'wait') pieces += `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" transform="rotate(45 ${x} ${y})" fill="none" stroke="var(--warn)" stroke-width="1.8"/>`;
+          if (t.actual === 'A') pieces += `<circle cx="${x}" cy="${y}" r="4.8" fill="var(--panel)" stroke="${stroke}" stroke-width="2"/>`;
+          else pieces += `<path d="M ${x} ${y - 5} L ${x + 5} ${y + 4} L ${x - 5} ${y + 4} Z" fill="${stroke}" stroke="var(--panel)" stroke-width="1"/>`;
+          if (t.status === 'error') pieces += `<path d="M ${x - 3.2} ${y - 3.2} L ${x + 3.2} ${y + 3.2} M ${x + 3.2} ${y - 3.2} L ${x - 3.2} ${y + 3.2}" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round"/>`;
+          if (i === selectedTrialIdx) pieces += `<circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="var(--focus)" stroke-width="2"/>`;
+        });
+        pieces += `<text x="${left - 8}" y="82" text-anchor="end">A ○</text><text x="${left - 8}" y="128" text-anchor="end">B △</text>`;
+        svg.innerHTML = pieces;
+        document.getElementById('feature-chart-summary').textContent = summary;
+      }
+
+      function renderDecoder() {
+        const sc = DECODER_SCENARIOS[decoderScenarioKey];
+        const simple = isSimple();
+        document.querySelectorAll('.scenario-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.dscenario === decoderScenarioKey)));
+        document.getElementById('decoder-scenario-desc').textContent = simple ? sc.simpleDesc : sc.desc;
+        document.getElementById('fusion-label').textContent = simple ? sc.fusionSimpleLabel : sc.fusionLabel;
+        document.getElementById('fusion-desc').textContent = simple ? sc.fusionSimpleDesc : sc.fusionDesc;
+
+        dOutputs.noise.value = `${dControls.noise.value}%`;
+        dOutputs.mismatch.value = `${dControls.mismatch.value}%`;
+        dOutputs.threshold.value = `${dControls.threshold.value}%`;
+        dOutputs.wait.value = Number(dControls.wait.value) === 0 ? '0% (off)' : `±${dControls.wait.value}%`;
+
+        trials = makeTrials();
+        selectedTrialIdx = ((selectedTrialIdx % TRIAL_COUNT) + TRIAL_COUNT) % TRIAL_COUNT;
+        const sel = trials[selectedTrialIdx];
+        const m = decoderMetrics();
+        const multi = dControls.multimodal.checked;
+
+        const modalityPill = document.getElementById('modality-pill');
+        modalityPill.textContent = multi ? (simple ? '2 clues fused' : 'Multimodal fused') : (simple ? '1 clue only' : 'Single modality');
+        modalityPill.dataset.highlight = String(multi);
+        document.getElementById('applied-threshold-pill').textContent = `Threshold ${Math.round(appliedThreshold * 100)}% · Wait ±${dControls.wait.value}%`;
+
+        document.getElementById('correct-count').textContent = `${m.correct} / ${TRIAL_COUNT}`;
+        document.getElementById('error-count').textContent = `${m.errors} / ${TRIAL_COUNT}`;
+        document.getElementById('wait-count').textContent = `${m.waited} / ${TRIAL_COUNT}`;
+        document.getElementById('accuracy-value').textContent = m.accuracy === null ? '--' : `${m.accuracy}%`;
+
+        document.getElementById('col-class-a').textContent = classLabel('A');
+        document.getElementById('col-class-b').textContent = classLabel('B');
+        document.getElementById('row-class-a').textContent = classLabel('A');
+        document.getElementById('row-class-b').textContent = classLabel('B');
+
+        for (const [id, val, cls] of [
+          ['matrix-aa', m.matrix.AA, 'matrix-good'], ['matrix-ab', m.matrix.AB, 'matrix-error'], ['matrix-aw', m.matrix.AW, 'matrix-wait'],
+          ['matrix-ba', m.matrix.BA, 'matrix-error'], ['matrix-bb', m.matrix.BB, 'matrix-good'], ['matrix-bw', m.matrix.BW, 'matrix-wait']
+        ]) {
+          const el = document.getElementById(id);
+          el.textContent = String(val);
+          el.className = val > 0 ? cls : '';
+        }
+
+        document.getElementById('selected-trial-number').textContent = `${sel.index + 1} of ${TRIAL_COUNT}`;
+        document.getElementById('selected-actual').textContent = classLabel(sel.actual);
+        document.getElementById('selected-feature').textContent = multi ? `${sel.feature.toFixed(3)} (${sel.f1.toFixed(2)} + ${sel.f2.toFixed(2)})` : sel.feature.toFixed(3);
+        document.getElementById('selected-prediction').textContent = classLabel(sel.prediction);
+        document.getElementById('selected-confidence').textContent = `${sel.confidence}%`;
+
+        const outEl = document.getElementById('selected-outcome');
+        outEl.dataset.status = sel.status;
+        outEl.textContent = sel.status === 'wait'
+          ? (simple ? 'Paused (Wait)' : 'Abstained · Wait')
+          : (sel.status === 'correct' ? (simple ? 'Right guess' : 'Correct') : (simple ? 'Wrong guess' : 'Error'));
+
+        renderFlowDiagram();
+        renderDecoderChart();
+
+        const tbody = document.querySelector('#trial-ledger tbody');
+        tbody.innerHTML = trials.map(t => `<tr class="${t.index === selectedTrialIdx ? 'current-trial' : ''}">
+          <th scope="row">${t.index + 1}</th>
+          <td>${classLabel(t.actual)}</td>
+          <td>${t.feature.toFixed(3)}</td>
+          <td>${classLabel(t.prediction)}</td>
+          <td>${t.confidence}%</td>
+          <td>${t.status === 'wait' ? 'Wait' : (t.status === 'correct' ? 'Correct' : 'Error')}</td>
+        </tr>`).join('');
+      }
+
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => { decoderScenarioKey = btn.dataset.dscenario; renderDecoder(); announce(`Decoder scenario: ${btn.textContent}.`); });
+      });
+      dControls.noise.addEventListener('input', () => { renderDecoder(); announce(`Noise ${dControls.noise.value}%.`, 600); });
+      dControls.mismatch.addEventListener('input', () => { renderDecoder(); announce(`Drift ${dControls.mismatch.value}%.`, 600); });
+      dControls.wait.addEventListener('input', () => { renderDecoder(); announce(`Wait margin ±${dControls.wait.value}%.`, 600); });
+      dControls.multimodal.addEventListener('change', () => { renderDecoder(); announce(dControls.multimodal.checked ? 'Multimodal fusion enabled.' : 'Single modality only.', 120); });
+      dControls.threshold.addEventListener('input', () => { dOutputs.threshold.value = `${dControls.threshold.value}%`; });
+      document.getElementById('apply-threshold').addEventListener('click', () => { appliedThreshold = Number(dControls.threshold.value) / 100; renderDecoder(); announce(`Threshold applied at ${dControls.threshold.value}%.`); });
+      document.getElementById('next-trial').addEventListener('click', () => { selectedTrialIdx = (selectedTrialIdx + 1) % TRIAL_COUNT; renderDecoder(); });
+      document.getElementById('reset-decoder').addEventListener('click', () => {
+        dControls.noise.value = 50; dControls.mismatch.value = 25; dControls.threshold.value = 50; dControls.wait.value = 6;
+        dControls.multimodal.checked = false; appliedThreshold = 0.50; selectedTrialIdx = 0;
+        renderDecoder(); announce('Decoder reset.');
+      });
+
+      document.addEventListener('bcilab-themechange', renderDecoder);
+      document.addEventListener('bcilab-explanationschange', renderDecoder);
+      renderDecoder();
+    });
+  </script>
+</body>
+</html>

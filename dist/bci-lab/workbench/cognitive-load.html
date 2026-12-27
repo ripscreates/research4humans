@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try an 8-trial Direction-Word Conflict micro-task measuring local reaction time paired with conceptual multimodal passive BCI biofeedback meters.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>Cognitive Load Micro-Task · BCILab Playground | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Cognitive Load Micro-Task · BCILab Playground | Research4Humans">
+  <meta property="og:description" content="Try an 8-trial Direction-Word Conflict micro-task measuring local reaction time paired with conceptual multimodal passive BCI biofeedback meters.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/workbench/cognitive-load.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cognitive Load Micro-Task · BCILab Playground | Research4Humans">
+  <meta name="twitter:description" content="Try an 8-trial Direction-Word Conflict micro-task measuring local reaction time paired with conceptual multimodal passive BCI biofeedback meters.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bcilab.css">
+  <script defer src="assets/bcilab-core.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#page-title">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap topbar" role="region" aria-label="BCI Workbench controls">
+    <div class="topbar-left">
+      <a class="brand" href="index.html" aria-label="BCILab Signal and State Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">BCILab</span> <span class="brand-sub">Signal &amp; State Playground</span></span>
+      </a>
+      <a class="back-hub-link" href="index.html">← All Labs</a>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button>
+      <button class="theme-button" id="theme-toggle" type="button">Use light theme</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow" data-simple="02 · 15-second focus challenge">02 · Mini-Lab A · Passive BCI</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title" tabindex="-1" data-simple="Focus Conflict Test">Cognitive Load Micro-Task</h1>
+          <p class="hero-copy" data-simple="Feel real mental slowdown when the arrow and word disagree, then see how passive body clues notice unspoken effort.">Experience conflict hesitation locally in your browser and see how passive multimodal systems infer unspoken workload.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> REAL LOCAL RT · CONCEPTUAL BIO METERS</div>
+      </div>
+    </section>
+
+    <section class="card minilab-panel" aria-label="Direction-Word Conflict Micro-Task">
+      <div class="minilab-grid">
+        <div class="minilab-stage">
+          <div class="minilab-head-row">
+            <div>
+              <div class="card-kicker" data-simple="Real speed measured in your browser">Interactive 8-trial micro-task</div>
+              <h2 class="card-title" data-simple="Tap the ARROW, ignore the word!">Direction-Word Conflict Task</h2>
+            </div>
+            <span class="stage-pill" id="load-progress-pill">Ready · 0 / 8</span>
+          </div>
+
+          <div class="conflict-prompt-box" id="load-prompt-box">
+            <div class="conflict-rule" id="load-rule-text" data-simple="Rule: Click Left or Right to match the ARROW (ignore the word!)">Rule: Match the ARROW direction · ignore the word</div>
+            <div class="conflict-stimulus" id="load-stimulus">
+              <span class="conflict-arrow" aria-hidden="true">←</span>
+              <span class="conflict-word">LEFT</span>
+            </div>
+            <p class="decoder-copy" id="load-status-msg" data-simple="First 4 match (easy); last 4 disagree (hard!). You can also press Left/Right arrow keys.">Trials 1-4 match (low load); trials 5-8 conflict (high load). Click Start or use ← / → arrow keys.</p>
+          </div>
+
+          <div class="conflict-actions">
+            <button class="big-choice-btn" id="load-btn-left" type="button" disabled>← Left</button>
+            <button class="big-choice-btn" id="load-btn-right" type="button" disabled>Right →</button>
+          </div>
+
+          <div class="mini-btn-row">
+            <button class="mini-btn primary" id="load-start" type="button" data-simple="Start 8-trial test">Start 8-trial challenge</button>
+            <button class="mini-btn" id="load-simulate" type="button" data-simple="Watch pretend run">Simulate a run</button>
+            <a class="link-btn" href="decoder.html?scenario=load&amp;mm=1" data-simple="Try load in Decoder →">Open load in Decoder →</a>
+          </div>
+        </div>
+
+        <div class="minilab-stage">
+          <div class="minilab-head-row">
+            <div>
+              <div class="card-kicker" data-simple="Your real speed + pretend body clues">Measured RT + conceptual biofeedback</div>
+              <h2 class="card-title" data-simple="How passive tools notice unspoken effort">Implicit Load Readout</h2>
+            </div>
+            <span class="stage-pill" data-tone="warn" data-simple="Bio meters = pretend">Bio meters: conceptual</span>
+          </div>
+
+          <div class="rt-summary-grid">
+            <div class="rt-box"><span data-simple="Easy avg">Matched RT</span><strong id="load-rt-easy">--</strong></div>
+            <div class="rt-box"><span data-simple="Hard avg">Conflict RT</span><strong id="load-rt-hard">--</strong></div>
+            <div class="rt-box"><span data-simple="Slowdown">Hesitation Δ</span><strong id="load-rt-delta">--</strong></div>
+          </div>
+
+          <div class="bio-meter-list" aria-label="Conceptual multimodal biofeedback response">
+            <div class="bio-meter">
+              <div class="bio-meter-head"><strong data-simple="Frontal Theta (thinking effort)">Frontal Theta (EEG · Fz)</strong><span id="bio-theta-val">Baseline (22%)</span></div>
+              <div class="bio-bar-track"><div class="bio-bar-fill" id="bio-theta-bar" style="width:22%;background:var(--band-theta)"></div></div>
+            </div>
+            <div class="bio-meter">
+              <div class="bio-meter-head"><strong data-simple="Heart-Rate Flexibility (HRV)">Heart-Rate Variability (HRV)</strong><span id="bio-hrv-val">Calm (72%)</span></div>
+              <div class="bio-bar-track"><div class="bio-bar-fill" id="bio-hrv-bar" style="width:72%;background:var(--band-delta)"></div></div>
+            </div>
+            <div class="bio-meter">
+              <div class="bio-meter-head"><strong data-simple="Skin Arousal (EDA)">Electrodermal Arousal (EDA)</strong><span id="bio-eda-val">Low (20%)</span></div>
+              <div class="bio-bar-track"><div class="bio-bar-fill" id="bio-eda-bar" style="width:20%;background:var(--band-beta)"></div></div>
+            </div>
+          </div>
+
+          <p class="decoder-copy" id="load-takeaway" data-simple="Your reaction time above is really measured in this tab. The 3 meters are pretend textbook pictures showing how passive helpers spot hesitation without you speaking.">Your reaction time is measured locally; the 3 biofeedback bars illustrate the textbook multimodal shift (Theta ↑, HRV ↓, EDA ↑) studied in passive BCI literature.</p>
+        </div>
+      </div>
+
+      <details class="disclosure" style="margin-top:14px">
+        <summary>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-simple="Why passive helpers care about mental slowdown">Why passive BCIs study cognitive conflict &amp; hesitation</span>
+        </summary>
+        <div class="disclosure-body">
+          <p data-simple="Even when nobody says 'I feel overwhelmed', conflict slows reactions and shifts brain and body signals. Combining frontal theta with heart and skin clues helps adaptive interfaces simplify automatically.">In passive BCI research (Zander &amp; Kothe, 2011; Cavanagh &amp; Frank, 2014), conflict and working-memory overload modulate frontal-midline theta alongside autonomic changes (HRV suppression, skin conductance rise). Multimodal fusion aims to sense implicit overload without requiring the user to pause and vocalize it.</p>
+        </div>
+      </details>
+    </section>
+
+    <nav class="page-stepper" aria-label="Lab navigation">
+      <a class="stepper-link" href="waves.html">← Brainwave Explorer</a>
+      <a class="stepper-link" href="index.html">All Labs</a>
+      <a class="stepper-link primary" href="assistive-switch.html" data-simple="Next: Hands-Free Switch →">Next: Assistive Switch →</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-row">
+      <strong>BCILab · Signal &amp; State Playground</strong>
+      <span>Synthetic educational simulation · zero dependencies · no analytics · no data stored</span>
+    </div>
+    <div style="margin-top:6px"><a href="../index.html">← Back to BCI Lab</a> · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      const { isSimple, announce } = window.BCILab;
+
+      const LOAD_TRIALS = [
+        { arrow: 'L', word: 'LEFT',  conflict: false },
+        { arrow: 'R', word: 'RIGHT', conflict: false },
+        { arrow: 'L', word: 'LEFT',  conflict: false },
+        { arrow: 'R', word: 'RIGHT', conflict: false },
+        { arrow: 'L', word: 'RIGHT', conflict: true  },
+        { arrow: 'R', word: 'LEFT',  conflict: true  },
+        { arrow: 'R', word: 'LEFT',  conflict: true  },
+        { arrow: 'L', word: 'RIGHT', conflict: true  }
+      ];
+
+      const loadLeftBtn = document.getElementById('load-btn-left');
+      const loadRightBtn = document.getElementById('load-btn-right');
+      const loadStimEl = document.getElementById('load-stimulus');
+      const loadStatusEl = document.getElementById('load-status-msg');
+      const loadProgPill = document.getElementById('load-progress-pill');
+
+      let loadRunning = false;
+      let loadIdx = 0;
+      let loadTrialStart = 0;
+      let loadResults = [];
+
+      function setBioMeters(theta, hrv, eda) {
+        document.getElementById('bio-theta-bar').style.width = `${theta}%`;
+        document.getElementById('bio-hrv-bar').style.width = `${hrv}%`;
+        document.getElementById('bio-eda-bar').style.width = `${eda}%`;
+        document.getElementById('bio-theta-val').textContent = `${theta > 55 ? 'Elevated' : 'Baseline'} (${theta}%)`;
+        document.getElementById('bio-hrv-val').textContent = `${hrv < 52 ? 'Suppressed' : 'Calm'} (${hrv}%)`;
+        document.getElementById('bio-eda-val').textContent = `${eda > 50 ? 'Aroused' : 'Low'} (${eda}%)`;
+      }
+
+      function renderLoadStats() {
+        const easy = loadResults.filter(r => !r.conflict);
+        const hard = loadResults.filter(r => r.conflict);
+        const avg = arr => arr.length ? Math.round(arr.reduce((s, r) => s + r.rt, 0) / arr.length) : null;
+        const eAvg = avg(easy), hAvg = avg(hard);
+        document.getElementById('load-rt-easy').textContent = eAvg !== null ? `${eAvg} ms` : '--';
+        document.getElementById('load-rt-hard').textContent = hAvg !== null ? `${hAvg} ms` : '--';
+        if (eAvg !== null && hAvg !== null) {
+          const diff = hAvg - eAvg;
+          document.getElementById('load-rt-delta').textContent = `${diff >= 0 ? '+' : ''}${diff} ms`;
+        } else {
+          document.getElementById('load-rt-delta').textContent = '--';
+        }
+      }
+
+      function showLoadTrial() {
+        const t = LOAD_TRIALS[loadIdx];
+        loadProgPill.textContent = `Trial ${loadIdx + 1} / ${LOAD_TRIALS.length} · ${t.conflict ? 'Conflict' : 'Matched'}`;
+        loadProgPill.dataset.tone = t.conflict ? 'warn' : 'good';
+        loadStimEl.innerHTML = `<span class="conflict-arrow" aria-label="${t.arrow === 'L' ? 'Left arrow' : 'Right arrow'}">${t.arrow === 'L' ? '←' : '→'}</span><span class="conflict-word">${t.word}</span>`;
+        loadStatusEl.textContent = t.conflict
+          ? (isSimple() ? 'Tricky! Match the ARROW, ignore the word!' : 'Conflict trial: match the ARROW, ignore the word!')
+          : (isSimple() ? 'Easy match: click or press ← / →.' : 'Matched trial: respond with ← or →.');
+        if (t.conflict) setBioMeters(76, 44, 68);
+        else setBioMeters(28, 70, 24);
+        loadTrialStart = performance.now();
+      }
+
+      function finishLoadRun(simulated = false) {
+        loadRunning = false;
+        loadLeftBtn.disabled = true;
+        loadRightBtn.disabled = true;
+        renderLoadStats();
+        const correctCount = loadResults.filter(r => r.correct).length;
+        const easyAvg = Math.round(loadResults.filter(r => !r.conflict).reduce((s, r) => s + r.rt, 0) / 4);
+        const hardAvg = Math.round(loadResults.filter(r => r.conflict).reduce((s, r) => s + r.rt, 0) / 4);
+        const delta = hardAvg - easyAvg;
+        loadProgPill.textContent = `${simulated ? 'Simulated' : 'Done'} · ${correctCount}/8 right`;
+        loadProgPill.dataset.tone = 'good';
+        loadStimEl.innerHTML = `<span style="font-size:18px;font-weight:800;color:var(--teal)">${delta >= 0 ? `+${delta} ms` : `${delta} ms`} ${isSimple() ? 'conflict slowdown' : 'conflict hesitation'}</span>`;
+        loadStatusEl.textContent = isSimple()
+          ? `${simulated ? 'Example run' : 'Nice work!'} Hard trials took ${hardAvg} ms vs. ${easyAvg} ms on easy ones. Passive BCI tools look for body shifts during that exact hesitation.`
+          : `${simulated ? 'Simulated example' : 'Completed'}: ${hardAvg} ms conflict vs. ${easyAvg} ms matched (${correctCount}/8 accurate). Passive multimodal BCIs aim to detect this unspoken effort shift.`;
+        const thetaPeak = Math.min(92, Math.max(58, 66 + Math.round(Math.max(0, delta) / 14)));
+        const hrvDip = Math.max(28, Math.min(55, 48 - Math.round(Math.max(0, delta) / 22)));
+        const edaPeak = Math.min(88, Math.max(52, 60 + Math.round(Math.max(0, delta) / 16)));
+        setBioMeters(thetaPeak, hrvDip, edaPeak);
+        announce(`Conflict task complete. Average matched ${easyAvg} ms, conflict ${hardAvg} ms.`);
+      }
+
+      function recordLoadChoice(dir) {
+        if (!loadRunning) return;
+        const t = LOAD_TRIALS[loadIdx];
+        const rt = Math.max(140, Math.min(4000, Math.round(performance.now() - loadTrialStart)));
+        loadResults.push({ conflict: t.conflict, rt, correct: dir === t.arrow });
+        renderLoadStats();
+        loadIdx++;
+        if (loadIdx >= LOAD_TRIALS.length) finishLoadRun(false);
+        else showLoadTrial();
+      }
+
+      document.getElementById('load-start').addEventListener('click', () => {
+        loadRunning = true; loadIdx = 0; loadResults = [];
+        loadLeftBtn.disabled = false; loadRightBtn.disabled = false;
+        renderLoadStats(); showLoadTrial(); loadLeftBtn.focus();
+      });
+
+      document.getElementById('load-simulate').addEventListener('click', () => {
+        loadResults = [
+          { conflict: false, rt: 390, correct: true }, { conflict: false, rt: 425, correct: true },
+          { conflict: false, rt: 405, correct: true }, { conflict: false, rt: 420, correct: true },
+          { conflict: true,  rt: 640, correct: true }, { conflict: true,  rt: 685, correct: true },
+          { conflict: true,  rt: 595, correct: true }, { conflict: true,  rt: 620, correct: true }
+        ];
+        finishLoadRun(true);
+      });
+
+      loadLeftBtn.addEventListener('click', () => recordLoadChoice('L'));
+      loadRightBtn.addEventListener('click', () => recordLoadChoice('R'));
+      document.addEventListener('keydown', e => {
+        if (!loadRunning) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); recordLoadChoice('L'); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); recordLoadChoice('R'); }
+      });
+    });
+  </script>
+</body>
+</html>

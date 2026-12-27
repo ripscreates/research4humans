@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BCILab Signal &amp; State Playground: pick a focused interactive mini-lab to explore synthetic brainwave states, non-verbal assistive switches, cognitive load, and multimodal decoding.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>BCILab · Signal &amp; State Playground | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="BCILab · Signal &amp; State Playground | Research4Humans">
+  <meta property="og:description" content="BCILab Signal &amp; State Playground: pick a focused interactive mini-lab to explore synthetic brainwave states, non-verbal assistive switches, cognitive load, and multimodal decoding.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/workbench/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BCILab · Signal &amp; State Playground | Research4Humans">
+  <meta name="twitter:description" content="BCILab Signal &amp; State Playground: pick a focused interactive mini-lab to explore synthetic brainwave states, non-verbal assistive switches, cognitive load, and multimodal decoding.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bcilab.css">
+  <script defer src="assets/bcilab-core.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#page-title">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap topbar" role="region" aria-label="BCI Workbench controls">
+    <div class="topbar-left">
+      <a class="brand" href="index.html" aria-current="page" aria-label="BCILab Signal and State Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">BCILab</span> <span class="brand-sub">Signal &amp; State Playground</span></span>
+      </a>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="back-hub-link" href="../index.html">← Back to BCI Lab</a>
+      <button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button>
+      <button class="theme-button" id="theme-toggle" type="button">Use light theme</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow" data-simple="Interactive brain &amp; body signal playground">Research Lab Portal · Interactive Micro-Labs</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title" tabindex="-1" data-simple="Communicating Beyond Spoken Words">Communicating Beyond Vocalized Language</h1>
+          <p class="hero-copy" data-simple="Pick one card below to explore a single pretend brain or body-signal activity at your own pace, with no clutter, no real brain sensors required.">Pick one focus area below to explore how multimodal brain and biofeedback state shifts support assistive tech, cognitive functioning, and non-verbal communication.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> SYNTHETIC SIGNAL · NOT EEG</div>
+      </div>
+    </section>
+
+    <div class="notice-bar" role="note">
+      <div class="notice-top">
+        <div>
+          <strong data-simple="Pretend teaching models, not real brain recordings.">Teaching models, not real brain recordings.</strong>
+          <span data-simple="Everything runs locally in your browser; nothing reads thoughts or stores data.">All signals run locally in your browser; nothing records real EEG, reads thoughts, or transmits data.</span>
+        </div>
+      </div>
+      <details class="disclosure subtle">
+        <summary>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-simple="What this playground can &amp; cannot show">What this playground can &amp; cannot show</span>
+        </summary>
+        <div class="disclosure-body">
+          <div class="can-cannot-grid">
+            <div class="can-cannot-box">
+              <strong data-simple="What you can explore">What it illustrates</strong>
+              <ul>
+                <li data-simple="How activities like closing eyes or imagining movement shift pretend wiggles.">How real-world paradigms shift relative oscillatory band power.</li>
+                <li data-simple="Why combining 2 body clues + a Wait rule stops accidental clicks.">Why multimodal fusion and safe “Wait / Confirm” policies reduce errors.</li>
+              </ul>
+            </div>
+            <div class="can-cannot-box">
+              <strong data-simple="What it does NOT do">What it does not do</strong>
+              <ul>
+                <li data-simple="Does not measure your real brain, read thoughts, or give medical advice.">Not real EEG, not mind reading, and not a clinical or diagnostic tool.</li>
+                <li data-simple="No cloud tracking or saved personal scores.">Zero analytics, zero network calls, and zero personal data uploaded.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <section aria-label="Choose a focused lab">
+      <div class="hub-grid">
+        <a class="hub-card" href="waves.html" style="--card-accent:var(--band-alpha)">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 12c2.2-6 4.8-6 7 0s4.8 6 7 0 4.5-6 6 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hub-kicker" data-simple="01 · Brain Wiggles">01 · Wave States</span>
+            </div>
+            <h2 data-simple="Brainwave Explorer">Brainwave &amp; State Explorer</h2>
+            <p data-simple="Pick an activity like closing eyes or imagining a hand squeeze, and watch how the pretend wave shifts.">Explore 5 activity paradigms with playful illustrations, a live waveform, and one-lens-at-a-time inspection.</p>
+          </div>
+          <div class="hub-card-foot">
+            <span class="hub-tag" data-simple="5 playful activities">5 paradigms · Live trace</span>
+            <span class="hub-go" aria-hidden="true">Open →</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="cognitive-load.html" style="--card-accent:var(--band-theta)">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="hub-kicker" data-simple="02 · 15-Sec Focus Test">02 · Mini-Lab A</span>
+            </div>
+            <h2 data-simple="Focus Conflict Test">Cognitive Load Micro-Task</h2>
+            <p data-simple="Try an 8-round arrow vs. word challenge to feel real hesitation and see conceptual body-signal clues.">Measure your own conflict reaction time locally alongside conceptual Frontal Theta, HRV, and EDA shifts.</p>
+          </div>
+          <div class="hub-card-foot">
+            <span class="hub-tag" data-simple="Real speed + pretend clues">Real RT · Passive BCI</span>
+            <span class="hub-go" aria-hidden="true">Open →</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="assistive-switch.html" style="--card-accent:var(--teal)">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="6" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="3" fill="currentColor"/></svg>
+              </span>
+              <span class="hub-kicker" data-simple="03 · Hands-Free Helper">03 · Mini-Lab B</span>
+            </div>
+            <h2 data-simple="Hands-Free Switch Sandbox">Assistive Switch Sandbox</h2>
+            <p data-simple="Test a non-verbal word board with 1 noisy clue vs. 2 clues + a Safe Wait check to stop wrong clicks.">Compare noisy EEG-only triggering against a Hybrid (EEG + EOG/EMG + Safe Wait) assistive communicator.</p>
+          </div>
+          <div class="hub-card-foot">
+            <span class="hub-tag" data-simple="Non-verbal AAC">Non-verbal AAC · Hybrid</span>
+            <span class="hub-go" aria-hidden="true">Open →</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="artifact-detective.html" style="--card-accent:var(--band-gamma)">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hub-kicker" data-simple="04 · 4 Mystery Clues">04 · Mini-Lab C</span>
+            </div>
+            <h2 data-simple="Artifact Detective">Artifact Detective</h2>
+            <p data-simple="Guess if a mystery wiggle is a brain shift, eye blink, or jaw clench, then flip on the 2nd sensor X-ray.">Solve 4 mystery traces using a toggleable EOG/EMG reference channel to see how labs separate artifacts.</p>
+          </div>
+          <div class="hub-card-foot">
+            <span class="hub-tag" data-simple="4 cases · X-ray clue">4 cases · Signal vs. Noise</span>
+            <span class="hub-go" aria-hidden="true">Open →</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="decoder.html" style="--card-accent:var(--band-beta)">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="7" r="3" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="17" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M9 8l6 3M9 16l6-3" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="hub-kicker" data-simple="05 · Pretend Sorter">05 · Decoder Policy</span>
+            </div>
+            <h2 data-simple="Multimodal Number Sorter">Multimodal Decoder</h2>
+            <p data-simple="Adjust pretend noise, add a second body clue, and test a safe Wait cushion across 24 examples.">Inspect how two-channel fusion and an abstention guard band reshape errors across 24 synthetic trials.</p>
+          </div>
+          <div class="hub-card-foot">
+            <span class="hub-tag" data-simple="24 examples · Wait zone">3 scenarios · Safe Wait</span>
+            <span class="hub-go" aria-hidden="true">Open →</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="science.html" style="--card-accent:var(--blue)">
+          <div>
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="hub-kicker" data-simple="06 · Papers &amp; Lab Goals">06 · Lab &amp; Science</span>
+            </div>
+            <h2 data-simple="Lab Focus &amp; Real Science">Lab Focus &amp; Science</h2>
+            <p data-simple="See the 4 big ideas our budding lab studies, real peer-reviewed papers, and what we want to explore next.">Explore the lab’s 4 research pillars, 9 peer-reviewed citations, broader model context, and open questions.</p>
+          </div>
+          <div class="hub-card-foot">
+            <span class="hub-tag" data-simple="9 real science papers">4 pillars · 9 citations</span>
+            <span class="hub-go" aria-hidden="true">Open →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+<section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+  <div class="r4-signup-inner">
+    <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+    <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+    <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+    <div class="r4-signup-actions">
+      <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+      <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+    </div>
+    <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+  </div>
+</section>
+  <footer class="wrap footer">
+    <div class="footer-row">
+      <strong>BCILab · Signal &amp; State Playground</strong>
+      <span>Synthetic educational simulation · zero dependencies · no analytics · no data stored</span>
+    </div>
+    <div style="margin-top:6px"><a href="../index.html">← Back to BCI Lab</a> · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

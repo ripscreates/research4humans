@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_bcilab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="description" content="Play the role of a decoder across 6 synthetic trials and feel how adding a second body cue and a Wait option stops confident mistakes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>One cue or two? · BCI Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="One cue or two? · BCI Lab | Research4Humans">
+  <meta property="og:description" content="Play the role of a decoder across 6 synthetic trials and feel how adding a second body cue and a Wait option stops confident mistakes.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/one-cue-or-two.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One cue or two? · BCI Lab | Research4Humans">
+  <meta name="twitter:description" content="Play the role of a decoder across 6 synthetic trials and feel how adding a second body cue and a Wait option stops confident mistakes.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bci-lab.css">
+  <script defer src="assets/bci-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="BCI Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>BCI Lab <span class="lab-brand-sub">Signal &amp; State Demos</span></span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="experiment-shell">
+    <a class="back-link" href="index.html#demos">&larr; All BCI Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow">04 / DECODING / BCI LAB</p>
+        <h1 id="demo-title">One cue or two?</h1>
+        <p class="experiment-lede" data-simple="Play the decoder! Feel how easily one noisy clue gets tricked, and how a second clue plus a Wait button helps.">When one noisy clue gets tricked, how much does a second clue help?</p>
+      </div>
+      <span class="experiment-duration">6 quick trials · about 1 minute</span>
+    </div>
+
+    <article class="demo-panel" aria-labelledby="demo-title">
+      <div class="task-screen">
+        <div class="task-ready" id="screen-ready">
+          <div class="ready-figure" id="ready-fig"></div>
+          <div>
+            <h2 data-simple="You are the decoder.">Step into the decoder’s shoes.</h2>
+            <p data-simple="For the first 3 rounds, you only get 1 noisy head clue and must guess Rest or Send. For the last 3 rounds, you unlock a 2nd body clue and a Wait &amp; ask button.">In trials 1 to 3, you only see one noisy scalp clue and have to guess Rest or Trigger. In trials 4 to 6, you unlock a second body cue plus a safe "Wait &amp; ask" option.</p>
+            <div class="task-ready-actions">
+              <button class="btn-primary" id="btn-start" type="button">Start the 6 trials <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn-secondary" id="btn-walkthrough" type="button">Read non-scored walkthrough</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-play" hidden>
+          <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true">
+            <span id="prog-label">TRIAL 1 OF 6 · 1 CLUE ONLY</span>
+            <span id="score-label">0 right · 0 wrong</span>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="prog-fill"></span></div>
+
+          <div class="stage-card">
+            <div class="stage-split">
+              <div>
+                <div id="meter-slot"></div>
+                <p class="stage-caption" id="clue-text"></p>
+              </div>
+              <div id="fig-slot"></div>
+            </div>
+          </div>
+
+          <div class="choice-grid" role="group" aria-label="Choose the decoder action">
+            <button class="choice-btn" type="button" data-choice="rest"><span>Stay at Rest</span><kbd>1</kbd></button>
+            <button class="choice-btn" type="button" data-choice="action"><span>Trigger Action</span><kbd>2</kbd></button>
+            <button class="choice-btn" type="button" data-choice="wait" id="btn-wait" hidden><span>Wait &amp; ask</span><kbd>3</kbd></button>
+          </div>
+          <p class="task-hint" id="key-hint">Keyboard works too: press 1 or 2 to decide, then Enter for the next trial.</p>
+
+          <div class="round-feedback" id="round-feedback" hidden aria-live="polite">
+            <div>
+              <strong id="fb-title"></strong>
+              <p id="fb-body"></p>
+            </div>
+            <button class="btn-primary" id="btn-next" type="button">Next trial &rarr;</button>
+          </div>
+        </div>
+
+        <div id="screen-result" hidden aria-live="polite">
+          <div class="result-box">
+            <div class="ready-figure" id="result-fig"></div>
+            <div>
+              <p class="eyebrow">YOUR DECODER SCORE</p>
+              <h2 class="result-score" id="result-headline"></h2>
+              <p class="result-summary" id="result-copy"></p>
+              <div class="stat-row">
+                <div class="stat-chip"><span>1-clue mistakes</span><strong id="stat-m1"></strong></div>
+                <div class="stat-chip"><span>2-clue mistakes</span><strong id="stat-m2"></strong></div>
+                <div class="stat-chip"><span>Safe Waits</span><strong id="stat-wait"></strong></div>
+              </div>
+              <div class="task-ready-actions">
+                <button class="btn-primary" id="btn-replay" type="button">Play again</button>
+                <a class="btn-secondary" href="index.html#demos">Back to all BCI Lab demos &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="learning-alternative" id="screen-walkthrough" aria-labelledby="wt-title" hidden>
+          <h3 id="wt-title" tabindex="-1">Non-scored text walkthrough</h3>
+          <p>Read the core idea behind multimodal decoding and abstention in three short steps.</p>
+          <div class="learning-example" id="wt-card" role="status" aria-live="polite"></div>
+          <div class="task-ready-actions">
+            <button class="btn-primary" id="wt-next" type="button">Next step</button>
+            <button class="btn-secondary" id="wt-back" type="button">Back to start</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="demo-method" data-simple="What's happening? Real brain signals overlap a lot when someone blinks or gets tired. Giving a decoder a second body clue AND permission to say 'I am not sure, let us wait' stops confident wrong guesses."><strong>What’s happening?</strong> Single-channel signals often overlap right near the decision boundary, forcing a binary classifier to guess blindly. Combining a second physiological clue (multimodal fusion) and letting the system abstain when uncertain ("Wait &amp; ask") cuts costly false triggers dramatically.</p>
+    </article>
+
+    <p class="experiment-note">* These 6 synthetic trials are simplified teaching examples running locally in your browser.</p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="match-the-rhythm.html">&larr; Previous: Match the brain state</a>
+      <a class="experiment-next" href="index.html#demos">All BCI Lab demos &rarr;</a>
+    </div>
+  </main>
+
+
+<section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+  <div class="r4-signup-inner">
+    <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+    <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+    <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+    <div class="r4-signup-actions">
+      <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+      <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+    </div>
+    <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+  </div>
+</section>
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>BCI Lab</strong> · Synthetic learning demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <a class="easter-egg-link" href="workbench/decoder.html">Open engineering decoder &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const TRIALS = [
+        {
+          phase: 1, cue1: 22, cue2: null, truth: 'rest', best: ['rest'], fig: 'eyesClosed',
+          clue: 'Cue 1 (scalp score): 22 / 100. Low and calm.',
+          simpleClue: 'Head clue is low (22 out of 100) and calm.',
+          explain: 'Easy call! Far below the halfway mark, the person was calmly resting.',
+          simpleExplain: 'Nice! That low, calm score meant they were just resting.'
+        },
+        {
+          phase: 1, cue1: 81, cue2: null, truth: 'action', best: ['action'], fig: 'imaginedMove',
+          clue: 'Cue 1 (scalp score): 81 / 100. Strong dip over movement areas.',
+          simpleClue: 'Head clue jumped high (81 out of 100).',
+          explain: 'Clear signal! High above halfway, they were imagining a hand squeeze.',
+          simpleExplain: 'Spot on! That strong jump came from imagining a hand squeeze.'
+        },
+        {
+          phase: 1, cue1: 56, cue2: null, truth: 'rest', best: ['rest'], fig: 'eyeBlink',
+          clue: 'Cue 1 (scalp score): 56 / 100. Hovering awkwardly right above halfway!',
+          simpleClue: 'Head clue is 56 out of 100, hovering right near the middle!',
+          explain: 'That was a sneaky eye blink pushing a resting person over 50! With only 1 clue and no Wait button, decoders get fooled here all the time.',
+          simpleExplain: 'Tricky! A stray eye blink nudged a resting person past 50. With only 1 clue, it is basically a coin flip.'
+        },
+        {
+          phase: 2, cue1: 56, cue2: 'Eye sensor: sudden blink spike (hand relaxed)', truth: 'rest', best: ['rest', 'wait'], fig: 'eyeBlink',
+          clue: 'Cue 1 is 56 / 100 again, but now you can see Cue 2!',
+          simpleClue: 'Same 56 out of 100 head clue, except now you also have Cue 2!',
+          explain: 'Because Cue 2 caught the blink, you avoided a false trigger (either staying at Rest or choosing Wait & ask works safely here!).',
+          simpleExplain: 'Way easier! Cue 2 gave away the blink so you did not misfire.'
+        },
+        {
+          phase: 2, cue1: 68, cue2: 'Confirm sensor: steady intentional hold', truth: 'action', best: ['action'], fig: 'twoCues',
+          clue: 'Cue 1 is 68 / 100 and Cue 2 shows a clean intentional confirm.',
+          simpleClue: 'Both the head clue (68) and the 2nd body clue agree!',
+          explain: 'Both channels lined up cleanly, so triggering the action is confident and reliable.',
+          simpleExplain: 'Both clues agreed! That makes triggering safe and reliable.'
+        },
+        {
+          phase: 2, cue1: 51, cue2: 'Body sensor: fuzzy, unclear reading', truth: 'ambiguous', best: ['wait'], fig: 'drowsy',
+          clue: 'Cue 1 is 51 / 100 and Cue 2 is fuzzy and inconclusive.',
+          simpleClue: 'Head clue is right on the fence (51) and Cue 2 is fuzzy too.',
+          explain: 'When both clues sit right on the fence, choosing "Wait & ask" is the smartest move a trustworthy BCI can make.',
+          simpleExplain: 'When both clues are fuzzy, saying "Wait & ask" beats guessing blindly!'
+        }
+      ];
+
+      const WALKTHROUGH = [
+        '1. One clue alone: Clear Rest (22/100) and clear Action (81/100) are easy, but a noisy 56/100 caused by an eye blink forces a blind guess.',
+        '2. Adding a second clue: When Cue 2 reveals a blink spike (or confirms an intentional hold), the messy middle becomes readable.',
+        '3. Permission to Wait: When both clues are genuinely fuzzy (51/100), abstaining with "Wait & ask" keeps a BCI safe and trustworthy.'
+      ];
+
+      const screens = {
+        ready: document.getElementById('screen-ready'),
+        play: document.getElementById('screen-play'),
+        result: document.getElementById('screen-result'),
+        walkthrough: document.getElementById('screen-walkthrough')
+      };
+
+      document.getElementById('ready-fig').innerHTML = window.BCIFigures.twoCues();
+
+      let idx = 0;
+      let answered = false;
+      let rightCount = 0;
+      let m1 = 0;
+      let m2 = 0;
+      let waits = 0;
+      let wtIdx = 0;
+
+      const meterSlot = document.getElementById('meter-slot');
+      const figSlot = document.getElementById('fig-slot');
+      const clueText = document.getElementById('clue-text');
+      const btnWait = document.getElementById('btn-wait');
+      const keyHint = document.getElementById('key-hint');
+      const fbBox = document.getElementById('round-feedback');
+      const fbTitle = document.getElementById('fb-title');
+      const fbBody = document.getElementById('fb-body');
+      const btnNext = document.getElementById('btn-next');
+      const choiceBtns = [...document.querySelectorAll('.choice-btn')];
+
+      function show(name) {
+        Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
+      }
+
+      function renderMeter(t) {
+        const xPos = 24 + (t.cue1 / 100) * 432;
+        const zone = t.phase === 2
+          ? `<rect x="200" y="34" width="80" height="36" rx="6" fill="var(--gold-soft)" stroke="var(--gold-border)" stroke-width="1.5"/>
+             <text x="240" y="27" text-anchor="middle" fill="var(--gold)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">WAIT ZONE</text>`
+          : `<line x1="240" y1="30" x2="240" y2="74" stroke="var(--berry)" stroke-width="2" stroke-dasharray="4 4"/>
+             <text x="240" y="24" text-anchor="middle" fill="var(--berry-ink)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">50% CUTOFF</text>`;
+
+        const cue2Row = t.cue2
+          ? `<rect x="16" y="102" width="448" height="40" rx="10" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.5"/>
+             <text x="30" y="126" fill="var(--ink)" font-size="13" font-weight="700" font-family="ui-sans-serif, sans-serif">Cue 2: ${t.cue2}</text>`
+          : `<rect x="16" y="102" width="448" height="40" rx="10" fill="var(--surface-soft)" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="5 5"/>
+             <text x="30" y="126" fill="var(--muted)" font-size="12.5" font-weight="600" font-family="ui-sans-serif, sans-serif">Cue 2 locked until Trial 4 (1-clue mode)</text>`;
+
+        return `<svg class="wave-svg" viewBox="0 0 480 156" role="img" aria-label="Cue 1 score is ${t.cue1} out of 100${t.cue2 ? '. Cue 2: ' + t.cue2 : ''}" xmlns="http://www.w3.org/2000/svg">
+          <text x="24" y="24" fill="var(--muted)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">REST (0)</text>
+          <text x="456" y="24" text-anchor="end" fill="var(--muted)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">ACTION (100)</text>
+          <rect x="24" y="44" width="432" height="16" rx="8" fill="var(--surface-soft)" stroke="var(--rule)" stroke-width="1.2"/>
+          ${zone}
+          <circle cx="${xPos.toFixed(1)}" cy="52" r="11" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/>
+          <text x="${xPos.toFixed(1)}" y="90" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800" font-family="ui-monospace, monospace">${t.cue1}</text>
+          ${cue2Row}
+        </svg>`;
+      }
+
+      function renderTrial() {
+        const t = TRIALS[idx];
+        const simple = window.BCILab.isSimple();
+        document.getElementById('prog-label').textContent =
+          `TRIAL ${idx + 1} OF ${TRIALS.length} · ${t.phase === 1 ? '1 CLUE ONLY' : '2 CLUES + SAFE WAIT'}`;
+        document.getElementById('score-label').textContent = `${rightCount} safe calls · ${m1 + m2} mistakes`;
+        document.getElementById('prog-fill').style.width = `${((idx + (answered ? 1 : 0)) / TRIALS.length) * 100}%`;
+
+        btnWait.hidden = t.phase === 1;
+        keyHint.textContent = t.phase === 1
+          ? 'Keyboard works too: press 1 (Rest) or 2 (Trigger), then Enter.'
+          : 'Keyboard works too: press 1 (Rest), 2 (Trigger), or 3 (Wait & ask), then Enter.';
+
+        meterSlot.innerHTML = renderMeter(t);
+        clueText.textContent = simple ? t.simpleClue : t.clue;
+
+        if (answered) {
+          figSlot.innerHTML = window.BCIFigures[t.fig]();
+        } else {
+          figSlot.innerHTML = `<svg viewBox="0 0 280 190" role="img" aria-label="Waiting for decoder decision" xmlns="http://www.w3.org/2000/svg">
+            <line x1="26" y1="172" x2="254" y2="172" stroke="var(--fig-floor)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="140" cy="96" r="58" fill="var(--surface-soft)" stroke="var(--rule)" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="140" y="106" text-anchor="middle" fill="var(--muted)" font-size="16" font-weight="700" font-family="ui-monospace, monospace">${t.phase === 1 ? '1 CLUE' : '2 CLUES'}</text>
+            <text x="140" y="130" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="ui-sans-serif, sans-serif">Your call!</text>
+          </svg>`;
+        }
+      }
+
+      function loadTrial() {
+        answered = false;
+        fbBox.hidden = true;
+        choiceBtns.forEach((b) => {
+          b.disabled = false;
+          delete b.dataset.state;
+        });
+        renderTrial();
+      }
+
+      function pick(choice) {
+        if (answered) return;
+        const t = TRIALS[idx];
+        if (choice === 'wait' && t.phase === 1) return;
+        answered = true;
+
+        const good = t.best.includes(choice);
+        if (choice === 'wait') waits += 1;
+        if (good) {
+          rightCount += 1;
+        } else if (t.phase === 1) {
+          m1 += 1;
+        } else {
+          m2 += 1;
+        }
+
+        choiceBtns.forEach((b) => {
+          b.disabled = true;
+          if (t.best.includes(b.dataset.choice)) b.dataset.state = 'correct';
+          else if (b.dataset.choice === choice && !good) b.dataset.state = 'wrong';
+        });
+
+        const simple = window.BCILab.isSimple();
+        fbBox.dataset.tone = good ? 'good' : 'warn';
+        fbTitle.textContent = good
+          ? (choice === 'wait' ? 'Smart pause! Waiting avoided a bad guess.' : 'Good call!')
+          : 'The noisy signal tricked that call.';
+        fbBody.textContent = simple ? t.simpleExplain : t.explain;
+        btnNext.textContent = idx === TRIALS.length - 1 ? 'See comparison \u2192' : 'Next trial \u2192';
+        fbBox.hidden = false;
+        renderTrial();
+        window.BCILab.announce(`${fbTitle.textContent} ${fbBody.textContent}`);
+      }
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        idx = 0; rightCount = 0; m1 = 0; m2 = 0; waits = 0;
+        show('play');
+        loadTrial();
+      });
+
+      choiceBtns.forEach((b) => b.addEventListener('click', () => pick(b.dataset.choice)));
+
+      btnNext.addEventListener('click', () => {
+        if (idx < TRIALS.length - 1) {
+          idx += 1;
+          loadTrial();
+        } else {
+          show('result');
+          document.getElementById('result-fig').innerHTML = window.BCIFigures.twoCues();
+          document.getElementById('result-headline').textContent = `${rightCount} of ${TRIALS.length} safe decisions.`;
+          document.getElementById('result-copy').textContent =
+            'Adding a second clue turns ambiguous noise into clear context, and letting a decoder say "Wait & ask" prevents confident mistakes right at the boundary.';
+          document.getElementById('stat-m1').textContent = String(m1);
+          document.getElementById('stat-m2').textContent = String(m2);
+          document.getElementById('stat-wait').textContent = String(waits);
+        }
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        idx = 0; rightCount = 0; m1 = 0; m2 = 0; waits = 0;
+        show('play');
+        loadTrial();
+      });
+
+      document.getElementById('btn-walkthrough').addEventListener('click', () => {
+        wtIdx = 0;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+        show('walkthrough');
+        document.getElementById('wt-title').focus();
+      });
+
+      document.getElementById('wt-next').addEventListener('click', () => {
+        wtIdx = (wtIdx + 1) % WALKTHROUGH.length;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+      });
+
+      document.getElementById('wt-back').addEventListener('click', () => show('ready'));
+
+      document.addEventListener('keydown', (e) => {
+        if (screens.play.hidden) return;
+        if (e.key === '1') pick('rest');
+        else if (e.key === '2') pick('action');
+        else if (e.key === '3') pick('wait');
+        else if (e.key === 'Enter' && answered) btnNext.click();
+      });
+
+      document.addEventListener('bcilab-modechange', () => {
+        if (!screens.play.hidden) renderTrial();
+      });
+    });
+  </script>
+</body>
+</html>
