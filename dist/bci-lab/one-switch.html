@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_bcilab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="description" content="What does it feel like to pick a word with a single timed switch? Compare a hair-trigger sensor against a Safe Wait confirmation rule.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Spell with one switch · BCI Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Spell with one switch · BCI Lab | Research4Humans">
+  <meta property="og:description" content="What does it feel like to pick a word with a single timed switch? Compare a hair-trigger sensor against a Safe Wait confirmation rule.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/one-switch.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spell with one switch · BCI Lab | Research4Humans">
+  <meta name="twitter:description" content="What does it feel like to pick a word with a single timed switch? Compare a hair-trigger sensor against a Safe Wait confirmation rule.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bci-lab.css">
+  <script defer src="assets/bci-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="BCI Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>BCI Lab <span class="lab-brand-sub">Signal &amp; State Demos</span></span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="experiment-shell">
+    <a class="back-link" href="index.html#demos">&larr; All BCI Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow">02 / ASSISTIVE TECH / BCI LAB</p>
+        <h1 id="demo-title">Spell with one switch</h1>
+        <p class="experiment-lede" data-simple="Try picking words with a single button and feel why a Wait rule stops accidental clicks.">What does it feel like to choose a word without speaking or moving?</p>
+      </div>
+      <span class="experiment-duration">2 short rounds · about 1 minute</span>
+    </div>
+
+    <article class="demo-panel" aria-labelledby="demo-title">
+      <div class="task-screen">
+        <!-- Ready -->
+        <div class="task-ready" id="screen-ready">
+          <div class="ready-figure" id="ready-fig"></div>
+          <div>
+            <h2 data-simple="Wait for your word, then tap the switch.">Pick a goal word using one gentle highlight.</h2>
+            <p data-simple="A highlight moves calmly across four words. In Round 1, one noisy sensor fires right away (even on a stray blink!). In Round 2, a Safe Wait rule asks for a quick second confirm before sending.">In Round 1, a single noisy sensor fires immediately when triggered, including on a surprise simulated blink. In Round 2, a Hybrid Safe Wait rule checks a second cue before sending your word.</p>
+            <div class="task-ready-actions">
+              <button class="btn-primary" id="btn-start" type="button">Start Round 1 <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn-secondary" id="btn-walkthrough" type="button">Read non-scored walkthrough</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play -->
+        <div id="screen-play" hidden>
+          <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true">
+            <span id="prog-label">ROUND 1 OF 2 · SINGLE NOISY SWITCH</span>
+            <span id="goal-label">Goal: pick WATER</span>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="prog-fill"></span></div>
+
+          <div class="stage-card">
+            <div class="stage-split">
+              <div>
+                <p id="mode-banner" style="margin:0 0 8px;font-weight:700;font-size:15px;"></p>
+                <div class="switch-board" id="switch-board" role="group" aria-label="Word scanning board">
+                  <div class="switch-tile" data-idx="0">YES</div>
+                  <div class="switch-tile" data-idx="1">WATER</div>
+                  <div class="switch-tile" data-idx="2">REST</div>
+                  <div class="switch-tile" data-idx="3">HELP</div>
+                </div>
+                <div class="switch-controls">
+                  <button class="btn-primary" id="btn-trigger" type="button">Trigger switch <kbd style="margin-left:6px;background:rgba(255,255,255,0.2);border:none;color:inherit;padding:2px 6px;border-radius:6px;font-size:11px;">Space</kbd></button>
+                  <button class="btn-secondary" id="btn-confirm" type="button" hidden>Confirm with 2nd cue &#10003;</button>
+                  <button class="tiny-btn" id="btn-pause" type="button">Pause scan</button>
+                </div>
+              </div>
+              <div id="live-fig-slot"></div>
+            </div>
+          </div>
+
+          <div class="round-feedback" id="switch-log" aria-live="polite">
+            <div>
+              <strong id="log-title">Watch the highlight move calmly across the board.</strong>
+              <p id="log-body">Press Space or tap Trigger switch when your goal word lights up.</p>
+            </div>
+            <button class="btn-primary" id="btn-advance" type="button" hidden>Next round &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div id="screen-result" hidden aria-live="polite">
+          <div class="result-box">
+            <div class="ready-figure" id="result-fig"></div>
+            <div>
+              <p class="eyebrow">COMPARISON</p>
+              <h2 class="result-score" id="result-headline">Slightly slower, way safer.</h2>
+              <p class="result-summary" id="result-copy"></p>
+              <div class="stat-row">
+                <div class="stat-chip"><span>Round 1 misfires</span><strong id="stat-r1"></strong></div>
+                <div class="stat-chip"><span>Round 2 blocked</span><strong id="stat-r2"></strong></div>
+              </div>
+              <div class="task-ready-actions">
+                <button class="btn-primary" id="btn-replay" type="button">Play again</button>
+                <a class="btn-secondary" href="match-the-rhythm.html">Next demo: Match the brain state &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Walkthrough -->
+        <section class="learning-alternative" id="screen-walkthrough" aria-labelledby="wt-title" hidden>
+          <h3 id="wt-title" tabindex="-1">Non-scored text walkthrough</h3>
+          <p>Explore how hands-free switch scanning works without any moving highlight or timing pressure.</p>
+          <div class="learning-example" id="wt-card" role="status" aria-live="polite"></div>
+          <div class="task-ready-actions">
+            <button class="btn-primary" id="wt-next" type="button">Next step</button>
+            <button class="btn-secondary" id="wt-back" type="button">Back to start</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="demo-method" data-simple="What's happening? For someone who cannot speak or move easily, sending the wrong word by accident is exhausting. A Hybrid Safe Wait rule pauses for a tiny second check so stray eye blinks never speak for you."><strong>What’s happening?</strong> In assistive communication, a single false trigger can send the wrong word ("YES" instead of "HELP"). Hybrid BCI systems pair a brain cue with a second check (like a deliberate gaze hold or tiny muscle flex) and a Safe Wait policy, trading a fraction of a second of speed for far fewer errors.</p>
+    </article>
+
+    <p class="experiment-note">* This synthetic learning demo runs locally in your browser. Highlighting advances calmly (about once every 1.25 seconds) with no rapid flashing.</p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="brain-or-blink.html">&larr; Previous: Brain or blink?</a>
+      <a class="experiment-next" href="match-the-rhythm.html">Next: Match the brain state &rarr;</a>
+    </div>
+  </main>
+
+
+<section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+  <div class="r4-signup-inner">
+    <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+    <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+    <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+    <div class="r4-signup-actions">
+      <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+      <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+    </div>
+    <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+  </div>
+</section>
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>BCI Lab</strong> · Synthetic learning demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <a class="easter-egg-link" href="workbench/assistive-switch.html">Open engineering version &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const WORDS = ['YES', 'WATER', 'REST', 'HELP'];
+      const WALKTHROUGH = [
+        '1. Scanning board: Instead of typing, a calm highlight steps across four choices (YES, WATER, REST, HELP) about once per second.',
+        '2. Hair-trigger problem (1 clue): If a single scalp sensor fires on any big spike, a random eye blink while YES is lit can accidentally send YES.',
+        '3. Hybrid Safe Wait (2 clues): When the scalp sensor spikes, the board pauses and checks a second cue (like an intentional blink hold or gentle cheek flex). Random noise gets blocked cleanly.'
+      ];
+
+      const screens = {
+        ready: document.getElementById('screen-ready'),
+        play: document.getElementById('screen-play'),
+        result: document.getElementById('screen-result'),
+        walkthrough: document.getElementById('screen-walkthrough')
+      };
+
+      document.getElementById('ready-fig').innerHTML = window.BCIFigures.oneSwitch();
+
+      const tiles = [...document.querySelectorAll('.switch-tile')];
+      const btnTrigger = document.getElementById('btn-trigger');
+      const btnConfirm = document.getElementById('btn-confirm');
+      const btnPause = document.getElementById('btn-pause');
+      const btnAdvance = document.getElementById('btn-advance');
+      const logBox = document.getElementById('switch-log');
+      const logTitle = document.getElementById('log-title');
+      const logBody = document.getElementById('log-body');
+      const liveFig = document.getElementById('live-fig-slot');
+
+      let round = 1;
+      let targetIdx = 1; // WATER in R1, REST in R2
+      let scanIdx = 0;
+      let stepsInRound = 0;
+      let blinkInjected = false;
+      let paused = false;
+      let armedIdx = null;
+      let roundDone = false;
+      let r1Misfires = 0;
+      let r2Blocked = 0;
+      let timer = null;
+      let wtIdx = 0;
+
+      function show(name) {
+        Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
+      }
+
+      function stopTimer() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      function renderBoard() {
+        tiles.forEach((tile, i) => {
+          tile.dataset.scanned = String(!roundDone && armedIdx === null && i === scanIdx);
+          tile.dataset.target = String(i === targetIdx);
+          tile.dataset.armed = String(armedIdx === i);
+          if (tile.dataset.misfire === 'true' && armedIdx === null) {
+            setTimeout(() => { delete tile.dataset.misfire; }, 900);
+          }
+        });
+      }
+
+      function setLog(tone, title, body) {
+        logBox.dataset.tone = tone;
+        logTitle.textContent = title;
+        logBody.textContent = body;
+        window.BCILab.announce(`${title} ${body}`);
+      }
+
+      function stepScan() {
+        if (paused || roundDone || armedIdx !== null) return;
+        scanIdx = (scanIdx + 1) % WORDS.length;
+        stepsInRound += 1;
+
+        // Inject one friendly simulated stray eye-blink on a non-target tile
+        if (!blinkInjected && stepsInRound >= 2 && scanIdx !== targetIdx) {
+          blinkInjected = true;
+          const wrongWord = WORDS[scanIdx];
+          if (round === 1) {
+            r1Misfires += 1;
+            tiles[scanIdx].dataset.misfire = 'true';
+            liveFig.innerHTML = window.BCIFigures.eyeBlink();
+            setLog(
+              'warn',
+              `Oops! Stray eye blink misfired "${wrongWord}".`,
+              'In single-sensor mode, a random blink looked like a brain spike and sent the wrong word immediately. Keep waiting for your goal word!'
+            );
+          } else {
+            r2Blocked += 1;
+            liveFig.innerHTML = window.BCIFigures.twoCues();
+            setLog(
+              'good',
+              `Safe Wait blocked a stray blink on "${wrongWord}"!`,
+              'The scalp channel spiked, but the second body sensor stayed flat, so nothing misfired. Now pick your goal word!'
+            );
+          }
+        }
+        renderBoard();
+      }
+
+      function startRound(num) {
+        stopTimer();
+        round = num;
+        targetIdx = num === 1 ? 1 : 2;
+        scanIdx = 0;
+        stepsInRound = 0;
+        blinkInjected = false;
+        paused = false;
+        armedIdx = null;
+        roundDone = false;
+
+        btnAdvance.hidden = true;
+        btnConfirm.hidden = true;
+        btnTrigger.disabled = false;
+        btnPause.textContent = 'Pause scan';
+
+        const isR1 = num === 1;
+        document.getElementById('prog-label').textContent = isR1
+          ? 'ROUND 1 OF 2 · SINGLE NOISY SWITCH'
+          : 'ROUND 2 OF 2 · HYBRID SAFE WAIT';
+        document.getElementById('goal-label').textContent = `Goal: pick ${WORDS[targetIdx]}`;
+        document.getElementById('prog-fill').style.width = isR1 ? '35%' : '80%';
+        document.getElementById('mode-banner').textContent = isR1
+          ? `Round 1 (Hair-trigger): tap Switch when ${WORDS[targetIdx]} lights up.`
+          : `Round 2 (Hybrid Safe Wait): tap Switch on ${WORDS[targetIdx]}, then tap Confirm.`;
+
+        liveFig.innerHTML = isR1 ? window.BCIFigures.oneSwitch() : window.BCIFigures.twoCues();
+        setLog('', `Goal word: ${WORDS[targetIdx]}.`, 'Watch the calm highlight step across the four tiles, then trigger on your goal.');
+        renderBoard();
+        timer = setInterval(stepScan, 1250);
+      }
+
+      function onTrigger() {
+        if (roundDone || armedIdx !== null) return;
+        const picked = WORDS[scanIdx];
+        if (round === 1) {
+          if (scanIdx === targetIdx) {
+            roundDone = true;
+            stopTimer();
+            btnTrigger.disabled = true;
+            liveFig.innerHTML = window.BCIFigures.celebrate();
+            setLog('good', `Sent "${picked}"!`, 'You hit the goal word, though notice how fragile the hair-trigger switch was when a blink arrived.');
+            btnAdvance.textContent = 'Try Round 2 (Safe Wait) \u2192';
+            btnAdvance.hidden = false;
+          } else {
+            r1Misfires += 1;
+            tiles[scanIdx].dataset.misfire = 'true';
+            setLog('warn', `Sent "${picked}" instead of "${WORDS[targetIdx]}".`, 'Without a Wait check, an early tap fires right away. Try again when the goal lights up!');
+          }
+        } else {
+          if (scanIdx === targetIdx) {
+            armedIdx = scanIdx;
+            btnTrigger.disabled = true;
+            btnConfirm.hidden = false;
+            btnConfirm.focus();
+            renderBoard();
+            setLog('good', `Safe Wait armed for "${picked}".`, 'Tap "Confirm with 2nd cue" (or press Enter) to send it cleanly.');
+          } else {
+            r2Blocked += 1;
+            setLog('warn', `Paused on "${picked}", not your goal.`, 'Safe Wait held back the send so nothing went out by mistake. Keep watching for ' + WORDS[targetIdx] + '.');
+          }
+        }
+      }
+
+      function onConfirm() {
+        if (armedIdx === null) return;
+        const picked = WORDS[armedIdx];
+        armedIdx = null;
+        roundDone = true;
+        stopTimer();
+        btnConfirm.hidden = true;
+        document.getElementById('prog-fill').style.width = '100%';
+        liveFig.innerHTML = window.BCIFigures.celebrate();
+        setLog('good', `Cleanly confirmed "${picked}"!`, 'Both cues agreed, and zero wrong words slipped through.');
+        btnAdvance.textContent = 'See comparison \u2192';
+        btnAdvance.hidden = false;
+      }
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        r1Misfires = 0; r2Blocked = 0;
+        show('play');
+        startRound(1);
+      });
+
+      btnTrigger.addEventListener('click', onTrigger);
+      btnConfirm.addEventListener('click', onConfirm);
+
+      btnPause.addEventListener('click', () => {
+        paused = !paused;
+        btnPause.textContent = paused ? 'Resume scan' : 'Pause scan';
+      });
+
+      btnAdvance.addEventListener('click', () => {
+        if (round === 1) {
+          startRound(2);
+        } else {
+          stopTimer();
+          show('result');
+          document.getElementById('result-fig').innerHTML = window.BCIFigures.twoCues();
+          document.getElementById('stat-r1').textContent = String(r1Misfires);
+          document.getElementById('stat-r2').textContent = String(r2Blocked);
+          document.getElementById('result-copy').textContent =
+            'In Round 1, a stray eye blink or early bump sent the wrong word immediately. In Round 2, adding a quick Safe Wait check caught the noise before it could speak for you.';
+        }
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        r1Misfires = 0; r2Blocked = 0;
+        show('play');
+        startRound(1);
+      });
+
+      document.getElementById('btn-walkthrough').addEventListener('click', () => {
+        stopTimer();
+        wtIdx = 0;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+        show('walkthrough');
+        document.getElementById('wt-title').focus();
+      });
+
+      document.getElementById('wt-next').addEventListener('click', () => {
+        wtIdx = (wtIdx + 1) % WALKTHROUGH.length;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+      });
+
+      document.getElementById('wt-back').addEventListener('click', () => show('ready'));
+
+      document.addEventListener('keydown', (e) => {
+        if (screens.play.hidden) return;
+        if (e.code === 'Space' && !roundDone && armedIdx === null) {
+          e.preventDefault();
+          onTrigger();
+        } else if (e.key === 'Enter' && armedIdx !== null) {
+          e.preventDefault();
+          onConfirm();
+        } else if (e.key === 'Enter' && roundDone && !btnAdvance.hidden) {
+          btnAdvance.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore BCILab's 4 research pillars, peer-reviewed neuroscience and hybrid BCI citations, broader model context, and open research questions.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>Lab Focus &amp; Science · BCILab Playground | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Lab Focus &amp; Science · BCILab Playground | Research4Humans">
+  <meta property="og:description" content="Explore BCILab's 4 research pillars, peer-reviewed neuroscience and hybrid BCI citations, broader model context, and open research questions.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/workbench/science.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab Focus &amp; Science · BCILab Playground | Research4Humans">
+  <meta name="twitter:description" content="Explore BCILab's 4 research pillars, peer-reviewed neuroscience and hybrid BCI citations, broader model context, and open research questions.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bcilab.css">
+  <script defer src="assets/bcilab-core.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#page-title">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap topbar" role="region" aria-label="BCI Workbench controls">
+    <div class="topbar-left">
+      <a class="brand" href="index.html" aria-label="BCILab Signal and State Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">BCILab</span> <span class="brand-sub">Signal &amp; State Playground</span></span>
+      </a>
+      <a class="back-hub-link" href="index.html">← All Labs</a>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button>
+      <button class="theme-button" id="theme-toggle" type="button">Use light theme</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow" data-simple="06 · What our lab studies &amp; real papers">06 · Lab Focus &amp; Peer-Reviewed Science</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title" tabindex="-1" data-simple="Communicating Beyond Spoken Words">Communicating Beyond Vocalized Language</h1>
+          <p class="hero-copy" data-simple="How a four-step multimodal pipeline, four core research pillars, and real peer-reviewed studies guide this budding lab.">Four research pillars, the multimodal decoding loop, and the peer-reviewed studies grounding these interactive demos.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> OPEN SCIENCE &amp; CITATIONS</div>
+      </div>
+    </section>
+
+    <!-- 4-step visual pipeline -->
+    <section aria-label="Multimodal decoding loop">
+      <div class="pipeline-strip">
+        <article class="pipe-tile">
+          <div class="pipe-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="pipe-step">01 · Sense</div>
+            <h3>Brain + Body</h3>
+            <p data-simple="EEG waves + eye, muscle &amp; heart clues.">EEG rhythms + EOG, EMG, HRV/EDA.</p>
+          </div>
+        </article>
+        <article class="pipe-tile">
+          <div class="pipe-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 18V8m5 10V5m5 13v-7m5 7V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="pipe-step">02 · Extract</div>
+            <h3>Change vs. Rest</h3>
+            <p data-simple="Compare activity against calm baseline.">Track Δ band power &amp; filter artifacts.</p>
+          </div>
+        </article>
+        <article class="pipe-tile">
+          <div class="pipe-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="7" r="3" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="17" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M9 8l6 3M9 16l6-3" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div>
+            <div class="pipe-step">03 · Fuse</div>
+            <h3>Multimodal Model</h3>
+            <p data-simple="Combine two clues to cut down wrong guesses.">Fuse signals and track uncertainty.</p>
+          </div>
+        </article>
+        <article class="pipe-tile">
+          <div class="pipe-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="2"/><path d="M9.5 12l2 2 3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="pipe-step">04 · Respond</div>
+            <h3>Safe Wait Policy</h3>
+            <p data-simple="Pause and ask when unsure, never guess blindly.">Abstain rather than misfiring an action.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 Research Pillars -->
+    <section aria-label="Research pillars">
+      <div class="pillar-grid">
+        <article class="pillar">
+          <div class="pillar-head">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="7" r="3" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="17" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M9 8l6 3M9 16l6-3" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Multimodal Decoding</h3>
+          </div>
+          <p data-simple="Pairing brain wiggles with eye, muscle, and heart signals so one noisy sensor won't fail.">Fusing EEG with EOG, EMG, and HRV/EDA to overcome single-sensor noise.</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-head">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+            </div>
+            <h3>Non-Verbal Signals</h3>
+          </div>
+          <p data-simple="Studying how body &amp; brain changes express intent or hesitation without speech.">Measuring state shifts that convey intent, effort, and hesitation beyond speech.</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-head">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="2"/><path d="M9.5 12l2 2 3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Assistive Policies</h3>
+          </div>
+          <p data-simple="Helpers that wait and check instead of accidentally speaking or clicking for you.">Human-in-the-loop switches with safe “Wait / Confirm” abstention zones.</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-head">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 18h16M6 14v-3M12 14V7M18 14v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Cognitive Functioning</h3>
+          </div>
+          <p data-simple="Tracking focus, memory load, and fatigue so tools adapt gently.">Studying working-memory load, attention, and fatigue for adaptive HCI.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collapsible Science Drawers -->
+    <section class="drawer-stack" aria-label="References and open questions">
+      <details class="disclosure" open>
+        <summary>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-simple="Real peer-reviewed science papers (6 landmark studies + 3 reviews)">Peer-reviewed scientific references (6 landmark papers + 3 open-access reviews)</span>
+        </summary>
+        <div class="disclosure-body">
+          <div class="citation-grid">
+            <div class="cite-card">
+              <div>
+                <div class="cite-kicker">Motor Imagery · ERD / ERS</div>
+                <strong>Pfurtscheller &amp; Lopes da Silva (1999)</strong>
+                <p data-simple="How imagining movement dips then rebounds sensorimotor rhythms.">Event-related desynchronization &amp; synchronization in <em>Clinical Neurophysiology</em>.</p>
+              </div>
+              <a class="cite-link" href="https://pubmed.ncbi.nlm.nih.gov/10576479/" target="_blank" rel="noopener noreferrer">PubMed · PMID 10576479 ↗</a>
+            </div>
+
+            <div class="cite-card">
+              <div>
+                <div class="cite-kicker">Multimodal · Hybrid BCIs</div>
+                <strong>Pfurtscheller et al. (2010)</strong>
+                <p data-simple="Why combining EEG with eye or muscle signals improves reliability."><em>The Hybrid BCI</em> (<em>Frontiers in Neuroscience</em>): multi-signal assistive control.</p>
+              </div>
+              <a class="cite-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2891647/" target="_blank" rel="noopener noreferrer">Open Access · PMC2891647 ↗</a>
+            </div>
+
+            <div class="cite-card">
+              <div>
+                <div class="cite-kicker">Implicit HCI · Passive BCI</div>
+                <strong>Zander &amp; Kothe (2011)</strong>
+                <p data-simple="Detecting unspoken cognitive load or hesitation passively."><em>Towards Passive Brain-Computer Interfaces</em> (<em>J. Neural Eng.</em>).</p>
+              </div>
+              <a class="cite-link" href="https://pubmed.ncbi.nlm.nih.gov/21436512/" target="_blank" rel="noopener noreferrer">PubMed · PMID 21436512 ↗</a>
+            </div>
+
+            <div class="cite-card">
+              <div>
+                <div class="cite-kicker">Cognitive Control · Frontal Theta</div>
+                <strong>Cavanagh &amp; Frank (2014)</strong>
+                <p data-simple="Links mid-frontal theta wiggles to working memory and conflict."><em>Frontal Theta as a Mechanism for Cognitive Control</em> (<em>Trends Cogn. Sci.</em>).</p>
+              </div>
+              <a class="cite-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4112145/" target="_blank" rel="noopener noreferrer">Open Access · PMC4112145 ↗</a>
+            </div>
+
+            <div class="cite-card">
+              <div>
+                <div class="cite-kicker">Artifacts · Gamma vs. EMG</div>
+                <strong>Muthukumaraswamy (2013)</strong>
+                <p data-simple="Why jaw/scalp muscle tension floods fast frequencies and fools detectors."><em>High-Frequency Brain Activity and Muscle Artifacts in MEG/EEG</em>.</p>
+              </div>
+              <a class="cite-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3625857/" target="_blank" rel="noopener noreferrer">Open Access · PMC3625857 ↗</a>
+            </div>
+
+            <div class="cite-card">
+              <div>
+                <div class="cite-kicker">Assistive Communication</div>
+                <strong>Wolpaw et al. (2002)</strong>
+                <p data-simple="Classic overview of non-verbal BCI communication and control."><em>Brain-Computer Interfaces for Communication and Control</em> (<em>Clin. Neurophysiol.</em>).</p>
+              </div>
+              <a class="cite-link" href="https://pubmed.ncbi.nlm.nih.gov/12048038/" target="_blank" rel="noopener noreferrer">PubMed · PMID 12048038 ↗</a>
+            </div>
+          </div>
+          <p style="margin-top:10px">
+            Additional open-access reviews:
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12089117/" target="_blank" rel="noopener noreferrer">Berger Effect wearable validation (PMC12089117) ↗</a> ·
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9680038/" target="_blank" rel="noopener noreferrer">Delta slow-wave regulation (PMC9680038) ↗</a> ·
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9749579/" target="_blank" rel="noopener noreferrer">EEG bands &amp; artifacts (PMC9749579) ↗</a>.
+          </p>
+        </div>
+      </details>
+
+      <details class="disclosure">
+        <summary>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-simple="Broader research projects (Meta FAIR examples, not running on this page)">Broader research context (Meta FAIR models, for comparison only)</span>
+        </summary>
+        <div class="disclosure-body">
+          <div class="research-grid">
+            <div class="research-item">
+              <div class="research-icon" aria-hidden="true">UB</div>
+              <div>
+                <strong>Meta FAIR · Universal Brain</strong>
+                <p data-simple="Studies recorded brain-scanner datasets; does not power this page or read unprompted thoughts.">Research model across recorded EEG, MEG, iEEG, fMRI, and fNIRS datasets, not a sensor or live thought readout.</p>
+                <a href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              </div>
+            </div>
+            <div class="research-item">
+              <div class="research-icon" aria-hidden="true">BD</div>
+              <div>
+                <strong>Meta FAIR · Brain Perception Decoder</strong>
+                <p data-simple="Reconstructed rough impressions from slow fMRI scans while people watched movies, not a literal replay.">Reconstructed rough video/audio/language from ~30s fMRI windows during movie watching, imperfect inference, not used here.</p>
+                <a href="https://github.com/facebookresearch/brain-perception-decoder" target="_blank" rel="noopener noreferrer">Repository</a> ·
+                <a href="https://raw.githubusercontent.com/facebookresearch/brain-perception-decoder/main/paper/brain_perception_decoder.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF) ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="disclosure">
+        <summary>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-simple="Open questions our budding lab wants to explore next">Open Research Questions &amp; Future Studies</span>
+        </summary>
+        <div class="disclosure-body">
+          <p data-simple="We are exploring how lightweight brain + body signals can support communication without speech, how to measure cognitive load fairly across people, and how assistive tools should ask for confirmation when uncertain.">Active questions we aim to study empirically: (1) Which minimal multimodal combinations (e.g., low-channel EEG + EOG/EMG/PPG) best balance comfort and false-positive rejection in assistive AAC? (2) How do individual baselines drift across fatigue and time? (3) What abstention (“Wait / Confirm”) UX best preserves user agency during non-verbal interaction?</p>
+        </div>
+      </details>
+    </section>
+
+    <nav class="page-stepper" aria-label="Lab navigation">
+      <a class="stepper-link" href="decoder.html">← Multimodal Decoder</a>
+      <a class="stepper-link primary" href="index.html">Back to Lab Hub →</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-row">
+      <strong>BCILab · Signal &amp; State Playground</strong>
+      <span>Synthetic educational simulation · zero dependencies · no analytics · no data stored</span>
+    </div>
+    <div style="margin-top:6px"><a href="../index.html">← Back to BCI Lab</a> · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

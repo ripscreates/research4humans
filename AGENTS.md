@@ -6,7 +6,7 @@ conflicts with a newer instruction from Ripley, Ripley's instruction wins —
 and update this file in the same change set.
 
 Owner: Ripley Jene Young (rips). Contact: ripley@research4humans.com.
-Last reviewed: 2026-12-23 (SendFox mailing list signup bands added across all pages, Field notes, Contact, and demos).
+Last reviewed: 2026-12-27 (BCI Lab rebuilt in Cognition Lab stick-figure style at /bci-lab/, with engineering simulator preserved at /bci-lab/workbench/).
 
 - Program header: Research opens /agenda/, Demos opens /agenda/#demos,
   Field notes opens /notes/, Contact opens /work-with-us/. Keep the shared
@@ -18,7 +18,7 @@ Last reviewed: 2026-12-23 (SendFox mailing list signup bands added across all pa
 - SpeechBench overview and WER calculator live at `/speechbench/` (public aggregate pilot summaries and synthetic word calculator only; no Common Voice dataset audio or individual clip transcripts). The interactive Ganong VOT (open-source CC0/MIT Batch 03 Klatt synthesis), Beyond-WER Communicative-Impact explorer, and Voice-AI Generator Survival Scorecard live at `/speechbench/lab/`.
 - New lab departments published 2026-12-21: `/sound-lab/` (Audio & Speech hub), `/speechbench/lab/` (open-source Ganong VOT & Beyond-WER lab), `/signal-show/` (Cue Lens exploratory inquiry on prosodic trust, cultural dialogue, and bold stick-figure visual match), and `/motion-trace-lab/` (local-first reMarkable handwriting kinematics). All share `/shared/r4h-theme.css` and `/shared/r4h-mode.js` (persistent Researcher / Explain Like I'm 5 toggle) beneath the burgundy `r4-header` program bar.
 - Mailing list (2026-12-23): Research4Humans uses a separate SendFox account (`ripley@research4humans.com`, never mixed with Abundance from A to Z) with Double Opt-In ON and two separate interest tags on list `research4humans`: `r4h-updates` (`https://sendfox.com/form/1w56zr/1jnere`) and `r4h-study-interest` (`https://sendfox.com/form/1w56zr/m2ozel`). All site pages render native deep-burgundy `.r4-signup` blocks (styled in `/r4-nav.css`, inlined in Same Words, synced from `ripscreates/cog-experiments` for Cognition Lab) linking side by side to the two hosted SendFox forms with zero third-party embed scripts, zero popups, and zero trackers.
-- The BCI Playground lives on-domain at `/bci-lab/` (published from `dist/bci-lab/index.html`, sourced from private repo `ripscreates/bcilab-decoder-playground`). Its signals are synthetic and browser-only (`connect-src 'none'`). A working demo does not imply a running study.
+- BCI Lab lives on-domain at `/bci-lab/` (published from `dist/bci-lab/`, sourced from `ripscreates/bcilab-decoder-playground`). The main hub offers four 1-minute Cognition-Lab-style stick-figure demos (`brain-or-blink.html`, `one-switch.html`, `match-the-rhythm.html`, `one-cue-or-two.html`), with the original multi-slider engineering simulator tucked at `/bci-lab/workbench/` as a footer Easter egg. Its signals are synthetic and browser-only (`connect-src 'none'`). A working demo does not imply a running study.
 
 ## What this site is
 
@@ -53,7 +53,7 @@ publicity pushes without Ripley's explicit go.
 | --- | --- | --- |
 | Main site (home, case studies, Same Words) | This repo, `dist/` | Published with Cloudflare Pages from `dist/`. There is no build step and no `wrangler.toml` in this repo; `dist/` IS the deployable output. |
 | Cognition Lab (`/cognitive-experiments/`) | Private repo `ripscreates/cog-experiments`, `site/` | NEVER hand-edit `dist/cognitive-experiments/`. Make all changes in the canonical lab. Check that the sync step ran after a source merge. The workflow can report success while skipping publication if its credential is unavailable. For a deployment PR, export only the committed `site/` tree and verify the generated copy matches it exactly. |
-| BCI Playground (`/bci-lab/`) | Private repo `ripscreates/bcilab-decoder-playground`, `index.html` | Hosted on-domain in `dist/bci-lab/index.html` with the burgundy `r4-header` program bar, official favicons, and strict `connect-src 'none'` CSP. Make core simulator changes in `ripscreates/bcilab-decoder-playground` and sync into `dist/bci-lab/index.html` (avoiding cross-account `*.workers.dev` links). |
+| BCI Lab (`/bci-lab/`) | `ripscreates/bcilab-decoder-playground` | Hosted on-domain in `dist/bci-lab/` (main 4-demo stick-figure hub + `workbench/` engineering Easter egg) with the burgundy `r4-header` program bar, SendFox `.r4-signup` band, official favicons, and strict `connect-src 'none'` CSP. Make core lab changes in `ripscreates/bcilab-decoder-playground` and sync into `dist/bci-lab/` (avoiding cross-account `*.workers.dev` links). |
 | Cue Lens participant / reviewer portals, experiment code, stimuli, research records | Separate private repos | Not in this repo, by design. Do not copy portal code, RAVDESS stimuli, participant data, or research records into this public repo. |
 | Ripley's portfolio | `ripscreates.github.io/research` | Linked from About. Person-level credibility currently lives there; the plan is to bring the essentials on-domain (see roadmap). |
 

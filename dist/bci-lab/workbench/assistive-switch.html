@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hands-on Non-Verbal Assistive Switch sandbox comparing Noisy EEG-Only triggers against a Hybrid EEG + EOG/EMG Safe Wait communicator.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>Assistive Switch Sandbox · BCILab Playground | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Assistive Switch Sandbox · BCILab Playground | Research4Humans">
+  <meta property="og:description" content="Hands-on Non-Verbal Assistive Switch sandbox comparing Noisy EEG-Only triggers against a Hybrid EEG + EOG/EMG Safe Wait communicator.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/workbench/assistive-switch.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Assistive Switch Sandbox · BCILab Playground | Research4Humans">
+  <meta name="twitter:description" content="Hands-on Non-Verbal Assistive Switch sandbox comparing Noisy EEG-Only triggers against a Hybrid EEG + EOG/EMG Safe Wait communicator.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bcilab.css">
+  <script defer src="assets/bcilab-core.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#page-title">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap topbar" role="region" aria-label="BCI Workbench controls">
+    <div class="topbar-left">
+      <a class="brand" href="index.html" aria-label="BCILab Signal and State Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">BCILab</span> <span class="brand-sub">Signal &amp; State Playground</span></span>
+      </a>
+      <a class="back-hub-link" href="index.html">← All Labs</a>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button>
+      <button class="theme-button" id="theme-toggle" type="button">Use light theme</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow" data-simple="03 · Hands-free helper board">03 · Mini-Lab B · Non-Verbal AAC</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title" tabindex="-1" data-simple="Hands-Free Switch Sandbox">Assistive Switch Sandbox</h1>
+          <p class="hero-copy" data-simple="See why one noisy sensor accidentally clicks the wrong word, and how adding a second body clue plus Safe Wait protects your voice.">Compare single-channel EEG triggering against Hybrid (EEG + EOG/EMG + Safe Wait) confirmation on a non-verbal communicator.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> SYNTHETIC SWITCH SIMULATION</div>
+      </div>
+    </section>
+
+    <section class="card minilab-panel" aria-label="Assistive Switch Communicator">
+      <div class="minilab-grid">
+        <div class="minilab-stage">
+          <div class="minilab-head-row">
+            <div>
+              <div class="card-kicker" data-simple="Non-verbal helper board">Communicating without speech</div>
+              <h2 class="card-title" data-simple="Pick a message using a pretend switch">Assistive Scanning Communicator</h2>
+            </div>
+            <span class="stage-pill" id="switch-mode-pill" data-tone="bad">EEG-only (prone to misfire)</span>
+          </div>
+
+          <div class="mini-btn-row" role="group" aria-label="Switch modality mode">
+            <button class="mini-btn" id="switch-mode-eeg" type="button" aria-pressed="true" data-simple="1 clue: Noisy EEG only">Noisy EEG-Only</button>
+            <button class="mini-btn" id="switch-mode-hybrid" type="button" aria-pressed="false" data-simple="2 clues: Hybrid + Safe Wait">Hybrid (EEG + EOG/EMG + Wait)</button>
+          </div>
+
+          <div class="aac-grid" id="aac-grid" aria-label="Non-verbal communication options">
+            <button class="aac-tile" type="button" data-tile="0" data-focused="true">
+              <span class="aac-glyph" aria-hidden="true">✓</span>
+              <span><span class="aac-label">Yes</span><span class="aac-hint" data-simple="Agree / confirm">Confirm choice</span></span>
+            </button>
+            <button class="aac-tile" type="button" data-tile="1" data-focused="false">
+              <span class="aac-glyph" aria-hidden="true">✕</span>
+              <span><span class="aac-label">No</span><span class="aac-hint" data-simple="Decline / stop">Decline / cancel</span></span>
+            </button>
+            <button class="aac-tile" type="button" data-tile="2" data-focused="false">
+              <span class="aac-glyph" aria-hidden="true">!</span>
+              <span><span class="aac-label">Need Help</span><span class="aac-hint" data-simple="Ask caregiver">Call attention</span></span>
+            </button>
+            <button class="aac-tile" type="button" data-tile="3" data-focused="false">
+              <span class="aac-glyph" aria-hidden="true">⏸</span>
+              <span><span class="aac-label">Give Me a Moment</span><span class="aac-hint" data-simple="Pause / wait">Need extra time</span></span>
+            </button>
+          </div>
+
+          <div class="mini-btn-row">
+            <button class="mini-btn" id="switch-step" type="button" data-simple="Move highlight →">Step highlight →</button>
+            <button class="mini-btn" id="switch-autoscan" type="button" data-scanning="false">Start auto-scan</button>
+            <button class="mini-btn primary" id="switch-trigger" type="button" data-simple="Send pretend hand imagery">Trigger Motor Imagery</button>
+            <button class="mini-btn" id="switch-noise-bump" type="button" data-simple="Inject blink / noise bump!">Inject Blink / Noise Bump</button>
+          </div>
+        </div>
+
+        <div class="minilab-stage">
+          <div class="minilab-head-row">
+            <div>
+              <div class="card-kicker" data-simple="Watch what happens to mistakes">Live hybrid safety monitor</div>
+              <h2 class="card-title" data-simple="Why two clues protect your voice">Signal Gate &amp; Output Log</h2>
+            </div>
+            <span class="stage-pill" id="switch-stats-pill">Confirmed: 0 · Misfires: 0</span>
+          </div>
+
+          <div class="flow-diagram-wrap" style="margin:0">
+            <svg class="switch-svg" id="switch-svg" viewBox="0 0 440 104" role="img" aria-labelledby="switch-svg-title">
+              <title id="switch-svg-title">Dual-channel assistive switch gate indicator</title>
+            </svg>
+          </div>
+
+          <div class="aac-log" id="aac-log" aria-live="polite">
+            <strong data-simple="Try clicking 'Inject Blink / Noise Bump' in EEG-only mode, then switch to Hybrid!">Try it:</strong>
+            <span data-simple="See how a random bump triggers the wrong message in EEG-only mode, while Hybrid + Safe Wait blocks the misfire.">Click “Inject Blink / Noise Bump” in EEG-only mode to see an accidental misfire, then switch to Hybrid mode to watch dual-channel confirmation block it.</span>
+          </div>
+
+          <div class="mini-btn-row">
+            <button class="mini-btn primary" id="switch-confirm-second" type="button" hidden data-simple="Confirm with eye-gaze / micro-EMG ✓">Confirm via Eye-Gaze / Micro-EMG ✓</button>
+            <button class="mini-btn" id="switch-reset" type="button" data-simple="Clear log">Reset sandbox</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="disclosure" style="margin-top:14px">
+        <summary>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-simple="Why Hybrid BCIs protect non-verbal communication">Why Hybrid + Safe Wait matters in assistive AAC</span>
+        </summary>
+        <div class="disclosure-body">
+          <p data-simple="If a speaking device misfires 'Yes' when you blinked, it takes away your control. Hybrid BCIs wait for a second tiny body clue so mistakes drop dramatically.">In non-verbal assistive communication (Wolpaw et al., 2002; Pfurtscheller et al., 2010), false positives are far costlier than brief pauses. Pairing motor imagery with an independent confirmation channel (eye gaze, micro-EMG, or a Wait gate) preserves user agency.</p>
+        </div>
+      </details>
+    </section>
+
+    <nav class="page-stepper" aria-label="Lab navigation">
+      <a class="stepper-link" href="cognitive-load.html">← Cognitive Load Lab</a>
+      <a class="stepper-link" href="index.html">All Labs</a>
+      <a class="stepper-link primary" href="artifact-detective.html" data-simple="Next: Artifact Detective →">Next: Artifact Detective →</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-row">
+      <strong>BCILab · Signal &amp; State Playground</strong>
+      <span>Synthetic educational simulation · zero dependencies · no analytics · no data stored</span>
+    </div>
+    <div style="margin-top:6px"><a href="../index.html">← Back to BCI Lab</a> · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      const aacTiles = [...document.querySelectorAll('.aac-tile')];
+      const aacNames = ['Yes', 'No', 'Need Help', 'Give Me a Moment'];
+      const switchModeEeg = document.getElementById('switch-mode-eeg');
+      const switchModeHybrid = document.getElementById('switch-mode-hybrid');
+      const switchModePill = document.getElementById('switch-mode-pill');
+      const switchStatsPill = document.getElementById('switch-stats-pill');
+      const switchConfirmBtn = document.getElementById('switch-confirm-second');
+      const switchAutoscanBtn = document.getElementById('switch-autoscan');
+      const aacLog = document.getElementById('aac-log');
+
+      let switchHybrid = false;
+      let switchFocusIdx = 0;
+      let switchArmedIdx = null;
+      let switchConfirmed = 0;
+      let switchMisfires = 0;
+      let switchBlocked = 0;
+      let switchLastEvent = 'idle';
+      let switchScanTimer = null;
+
+      function updateAacFocus(idx) {
+        switchFocusIdx = ((idx % aacTiles.length) + aacTiles.length) % aacTiles.length;
+        aacTiles.forEach((tile, i) => {
+          tile.dataset.focused = String(i === switchFocusIdx);
+          tile.dataset.flash = '';
+        });
+        if (switchArmedIdx !== null && switchArmedIdx !== switchFocusIdx) {
+          switchArmedIdx = null;
+          switchConfirmBtn.hidden = true;
+          switchLastEvent = 'idle';
+        }
+        renderSwitchSvg();
+      }
+
+      function renderSwitchSvg() {
+        const svg = document.getElementById('switch-svg');
+        const cOn = 'var(--teal)', cOff = 'var(--line)', cWarn = 'var(--warn)', cErr = 'var(--error)', cOk = 'var(--success)';
+        const eegActive = switchLastEvent !== 'idle';
+        const secondActive = switchHybrid && switchLastEvent === 'confirmed';
+        const shieldColor = switchLastEvent === 'misfire' ? cErr : (switchLastEvent === 'blocked' || switchLastEvent === 'armed' ? cWarn : (switchLastEvent === 'confirmed' ? cOk : cOff));
+        const statusText = switchLastEvent === 'misfire' ? 'FALSE TRIGGER!'
+          : switchLastEvent === 'blocked' ? 'NOISE BLOCKED'
+          : switchLastEvent === 'armed' ? 'WAIT · CONFIRM'
+          : switchLastEvent === 'confirmed' ? `SENT: ${aacNames[switchFocusIdx].slice(0, 10)}`
+          : (switchHybrid ? 'SAFE WAIT READY' : 'SINGLE CHANNEL');
+
+        let s = `<title id="switch-svg-title">${statusText}</title>`;
+        s += `<rect x="8" y="12" width="122" height="32" rx="8" fill="var(--panel)" stroke="${eegActive ? (switchLastEvent === 'misfire' ? cErr : cOn) : cOff}" stroke-width="1.8"/>`;
+        s += `<text x="69" y="32" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">EEG Imagery</text>`;
+        s += `<rect x="8" y="60" width="122" height="32" rx="8" fill="var(--panel)" stroke="${switchHybrid ? (secondActive ? cOk : cOn) : cOff}" stroke-width="${switchHybrid ? 1.8 : 1.2}" stroke-dasharray="${switchHybrid ? '' : '4 3'}" opacity="${switchHybrid ? 1 : 0.45}"/>`;
+        s += `<text x="69" y="80" text-anchor="middle" fill="${switchHybrid ? 'var(--text)' : 'var(--muted)'}" font-size="10.5" font-weight="700">${switchHybrid ? 'EOG / Micro-EMG' : '2nd Channel (off)'}</text>`;
+        s += `<path d="M130 28 C164 28 168 52 198 52" fill="none" stroke="${switchLastEvent === 'misfire' ? cErr : cOn}" stroke-width="2"/>`;
+        s += `<path d="M130 76 C164 76 168 52 198 52" fill="none" stroke="${switchHybrid ? cOn : cOff}" stroke-width="${switchHybrid ? 2 : 1.2}" stroke-dasharray="${switchHybrid ? '' : '4 3'}" opacity="${switchHybrid ? 1 : 0.45}"/>`;
+        s += `<rect x="198" y="24" width="112" height="56" rx="10" fill="var(--panel)" stroke="${shieldColor}" stroke-width="2"/>`;
+        s += `<text x="254" y="48" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="750">${switchHybrid ? 'Hybrid Gate' : 'Direct Trigger'}</text>`;
+        s += `<text x="254" y="64" text-anchor="middle" fill="${shieldColor}" font-size="9.5" font-weight="800">${switchHybrid ? 'Safe Wait ON' : 'No guard'}</text>`;
+        s += `<line x1="310" y1="52" x2="334" y2="52" stroke="${shieldColor}" stroke-width="2"/>`;
+        s += `<rect x="334" y="26" width="98" height="52" rx="10" fill="var(--panel)" stroke="${shieldColor}" stroke-width="1.8"/>`;
+        s += `<text x="383" y="49" text-anchor="middle" fill="${shieldColor}" font-size="9.5" font-weight="800">${statusText}</text>`;
+        s += `<text x="383" y="65" text-anchor="middle" fill="var(--muted)" font-size="9">${aacNames[switchFocusIdx].slice(0, 14)}</text>`;
+        svg.innerHTML = s;
+      }
+
+      function updateSwitchStats() {
+        switchStatsPill.textContent = switchHybrid
+          ? `Confirmed: ${switchConfirmed} · Blocked: ${switchBlocked}`
+          : `Confirmed: ${switchConfirmed} · Misfires: ${switchMisfires}`;
+      }
+
+      function setSwitchMode(hybrid) {
+        switchHybrid = hybrid;
+        switchArmedIdx = null;
+        switchConfirmBtn.hidden = true;
+        switchLastEvent = 'idle';
+        switchModeEeg.setAttribute('aria-pressed', String(!hybrid));
+        switchModeHybrid.setAttribute('aria-pressed', String(hybrid));
+        switchModePill.textContent = hybrid ? 'Hybrid + Safe Wait (protected)' : 'EEG-only (prone to misfire)';
+        switchModePill.dataset.tone = hybrid ? 'good' : 'bad';
+        updateSwitchStats();
+        renderSwitchSvg();
+      }
+
+      switchModeEeg.addEventListener('click', () => setSwitchMode(false));
+      switchModeHybrid.addEventListener('click', () => setSwitchMode(true));
+      aacTiles.forEach((tile, i) => tile.addEventListener('click', () => updateAacFocus(i)));
+      document.getElementById('switch-step').addEventListener('click', () => updateAacFocus(switchFocusIdx + 1));
+
+      function stopAutoScan() {
+        if (switchScanTimer) { clearInterval(switchScanTimer); switchScanTimer = null; }
+        switchAutoscanBtn.dataset.scanning = 'false';
+        switchAutoscanBtn.textContent = 'Start auto-scan';
+      }
+      switchAutoscanBtn.addEventListener('click', () => {
+        if (switchScanTimer) stopAutoScan();
+        else {
+          switchAutoscanBtn.dataset.scanning = 'true';
+          switchAutoscanBtn.textContent = 'Stop auto-scan';
+          switchScanTimer = setInterval(() => updateAacFocus(switchFocusIdx + 1), 1400);
+        }
+      });
+
+      document.getElementById('switch-trigger').addEventListener('click', () => {
+        const phrase = aacNames[switchFocusIdx];
+        if (!switchHybrid) {
+          switchConfirmed++; switchLastEvent = 'confirmed';
+          aacTiles[switchFocusIdx].dataset.flash = 'confirmed';
+          aacLog.innerHTML = `<strong>Sent immediately (EEG-only): “${phrase}”</strong>: Fast, but any single-channel spike triggers the exact same way.`;
+          updateSwitchStats(); renderSwitchSvg();
+        } else {
+          switchArmedIdx = switchFocusIdx; switchLastEvent = 'armed';
+          switchConfirmBtn.hidden = false;
+          aacLog.innerHTML = `<strong>Safe Wait armed for “${phrase}”</strong>: Click “Confirm via Eye-Gaze / Micro-EMG ✓” to send cleanly without false triggers.`;
+          renderSwitchSvg();
+        }
+      });
+
+      switchConfirmBtn.addEventListener('click', () => {
+        if (switchArmedIdx === null) return;
+        const phrase = aacNames[switchArmedIdx];
+        switchConfirmed++; switchArmedIdx = null; switchConfirmBtn.hidden = true; switchLastEvent = 'confirmed';
+        aacTiles[switchFocusIdx].dataset.flash = 'confirmed';
+        aacLog.innerHTML = `<strong>✓ Hybrid Confirmed: “${phrase}”</strong>: Both EEG imagery and secondary biofeedback agreed.`;
+        updateSwitchStats(); renderSwitchSvg();
+      });
+
+      document.getElementById('switch-noise-bump').addEventListener('click', () => {
+        const phrase = aacNames[switchFocusIdx];
+        if (!switchHybrid) {
+          switchMisfires++; switchLastEvent = 'misfire';
+          aacTiles[switchFocusIdx].dataset.flash = 'misfire';
+          aacLog.innerHTML = `<strong>✕ Accidental Misfire: “${phrase}”</strong>: A stray blink/muscle bump fooled the single-channel EEG switch and spoke for the user!`;
+        } else {
+          switchBlocked++; switchLastEvent = 'blocked';
+          aacLog.innerHTML = `<strong>🛡 Safely Blocked by Hybrid Wait!</strong>: EEG spiked on “${phrase}”, but the secondary EOG/EMG channel stayed quiet, preventing a misfire.`;
+        }
+        updateSwitchStats(); renderSwitchSvg();
+      });
+
+      document.getElementById('switch-reset').addEventListener('click', () => {
+        stopAutoScan();
+        switchConfirmed = 0; switchMisfires = 0; switchBlocked = 0;
+        switchArmedIdx = null; switchConfirmBtn.hidden = true; switchLastEvent = 'idle';
+        updateAacFocus(0); updateSwitchStats();
+        aacLog.innerHTML = `<strong>Reset:</strong> Try “Inject Blink / Noise Bump” in both EEG-only and Hybrid modes to compare misfires.`;
+      });
+
+      document.addEventListener('bcilab-themechange', renderSwitchSvg);
+      renderSwitchSvg();
+    });
+  </script>
+</body>
+</html>

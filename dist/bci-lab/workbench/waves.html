@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 5 synthetic brainwave activity paradigms with playful illustrations, live waveform traces, and one-lens-at-a-time spectrum, timeline, scalp map, and custom mixer views.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0b1220">
+  <title>Brainwave Explorer · BCILab Playground | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Brainwave Explorer · BCILab Playground | Research4Humans">
+  <meta property="og:description" content="Explore 5 synthetic brainwave activity paradigms with playful illustrations, live waveform traces, and one-lens-at-a-time spectrum, timeline, scalp map, and custom mixer views.">
+  <meta property="og:url" content="https://research4humans.com/bci-lab/workbench/waves.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brainwave Explorer · BCILab Playground | Research4Humans">
+  <meta name="twitter:description" content="Explore 5 synthetic brainwave activity paradigms with playful illustrations, live waveform traces, and one-lens-at-a-time spectrum, timeline, scalp map, and custom mixer views.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/bcilab.css">
+  <script defer src="assets/bcilab-core.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#page-title">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap topbar" role="region" aria-label="BCI Workbench controls">
+    <div class="topbar-left">
+      <a class="brand" href="index.html" aria-label="BCILab Signal and State Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10h3l2.1-6 3.1 12 3.2-10 2.1 7 1.6-3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">BCILab</span> <span class="brand-sub">Signal &amp; State Playground</span></span>
+      </a>
+      <a class="back-hub-link" href="index.html">← All Labs</a>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="explain-button" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="explain-status">Explain it like I’m 5</button>
+      <button class="theme-button" id="theme-toggle" type="button">Use light theme</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow" data-simple="01 · Activities that shift pretend wiggles">01 · Brainwave Change States</div>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title" tabindex="-1" data-simple="Brainwave Explorer">Brainwave &amp; State Explorer</h1>
+          <p class="hero-copy" data-simple="Pick one activity below, switch between rest and action, and inspect one visual lens at a time.">Pick one activity, trigger a state change, and inspect how relative band power shifts, one clear lens at a time.</p>
+        </div>
+        <div class="synthetic-badge"><span class="dot" aria-hidden="true"></span> SYNTHETIC SIGNAL · NOT EEG</div>
+      </div>
+    </section>
+
+    <!-- Step 1: Pick 1 of 5 Activities -->
+    <section aria-label="Choose a brainwave activity">
+      <div class="paradigm-tabs" role="group" aria-label="Brainwave activity paradigms">
+        <button class="paradigm-btn" type="button" data-paradigm="alpha" aria-pressed="true" style="--band-accent:var(--band-alpha);--band-pattern:repeating-linear-gradient(to right,var(--band-alpha) 0 3px,transparent 3px 5px,var(--band-alpha) 5px 6px,transparent 6px 9px)">
+          <span class="paradigm-tag"><span class="paradigm-swatch" aria-hidden="true"></span> Alpha · 10 Hz</span>
+          <span class="paradigm-name" data-simple="Eyes Closed → Open">Eyes Closed → Open</span>
+          <span class="paradigm-sub" data-simple="Visual rest vs. looking">Berger effect · Occipital</span>
+        </button>
+
+        <button class="paradigm-btn" type="button" data-paradigm="beta" aria-pressed="false" style="--band-accent:var(--band-beta);--band-pattern:repeating-linear-gradient(to right,var(--band-beta) 0 8px,transparent 8px 11px)">
+          <span class="paradigm-tag"><span class="paradigm-swatch" aria-hidden="true"></span> Beta · 20 Hz</span>
+          <span class="paradigm-name" data-simple="Imagine Hand Squeeze">Motor Imagery</span>
+          <span class="paradigm-sub" data-simple="Hands-free helper switch">ERD dip → rebound</span>
+        </button>
+
+        <button class="paradigm-btn" type="button" data-paradigm="theta" aria-pressed="false" style="--band-accent:var(--band-theta);--band-pattern:repeating-linear-gradient(to right,var(--band-theta) 0 6px,transparent 6px 9px)">
+          <span class="paradigm-tag"><span class="paradigm-swatch" aria-hidden="true"></span> Theta · 6 Hz</span>
+          <span class="paradigm-name" data-simple="Hard Memory Puzzle">Working Memory Load</span>
+          <span class="paradigm-sub" data-simple="Mental effort &amp; focus">Frontal midline · Fz</span>
+        </button>
+
+        <button class="paradigm-btn" type="button" data-paradigm="delta" aria-pressed="false" style="--band-accent:var(--band-delta);--band-pattern:repeating-linear-gradient(to right,var(--band-delta) 0 2px,transparent 2px 5px)">
+          <span class="paradigm-tag"><span class="paradigm-swatch" aria-hidden="true"></span> Delta · 2.5 Hz</span>
+          <span class="paradigm-name" data-simple="Deep Sleep vs. Blinks">Deep Sleep vs. Blinks</span>
+          <span class="paradigm-sub" data-simple="Slow waves vs. eye bump">N3 sleep vs. EOG trap</span>
+        </button>
+
+        <button class="paradigm-btn" type="button" data-paradigm="gamma" aria-pressed="false" style="--band-accent:var(--band-gamma);--band-pattern:repeating-linear-gradient(to right,var(--band-gamma) 0 1px,transparent 1px 4px)">
+          <span class="paradigm-tag"><span class="paradigm-swatch" aria-hidden="true"></span> Gamma · 36 Hz</span>
+          <span class="paradigm-name" data-simple="Focus vs. Jaw Clench">Sensory Focus vs. Jaw</span>
+          <span class="paradigm-sub" data-simple="Fast brain vs. jaw muscle">Subtle gamma vs. EMG</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2 & 3: Focused 2-Column Workspace -->
+    <section class="wave-focus-grid" aria-label="Focused waveform workspace">
+      <!-- Left: Activity Spotlight + State Triggers -->
+      <article class="card spotlight-card">
+        <div>
+          <div class="activity-visual-card">
+            <svg class="activity-svg" id="activity-svg" viewBox="0 0 160 96" role="img" aria-labelledby="activity-svg-title">
+              <title id="activity-svg-title">Activity state illustration</title>
+            </svg>
+            <div class="activity-visual-caption" id="activity-visual-caption">Eyes Open · Alpha Blocked</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="brief-meta">
+              <span class="brief-pill" id="brief-band-pill">Alpha (~8-13 Hz)</span>
+              <span class="brief-pill" id="brief-state-pill">Active state</span>
+            </div>
+            <h2 class="brief-title" id="brief-title">Eyes Closed → Eyes Open</h2>
+            <p class="brief-desc" id="brief-desc">Closing eyes raises occipital alpha; opening eyes sharply suppresses it.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="state-label" data-simple="Switch what the person is doing">Trigger state change</div>
+          <div class="state-buttons" id="state-buttons" role="group" aria-label="Activity states"></div>
+
+          <details class="disclosure subtle" style="margin-top:10px">
+            <summary>
+              <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-simple="Why scientists measure this &amp; real paper">Why labs measure this &amp; source</span>
+            </summary>
+            <div class="disclosure-body">
+              <p id="brief-why">--</p>
+              <p id="brief-cite">--</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Right: Live Waveform + One-Lens-at-a-Time Inspector -->
+      <article class="card visuals-card">
+        <div>
+          <div class="visuals-head">
+            <div>
+              <div class="card-kicker" data-simple="Live pretend wiggle">Time-domain trace (2.0 s)</div>
+              <h2 class="card-title" data-simple="Watch the wiggle react">Live Synthetic Signal</h2>
+            </div>
+            <div class="visuals-controls">
+              <button class="stream-btn" id="stream-toggle" type="button" data-playing="false">Play live trace</button>
+              <div class="live-reading">
+                <span data-simple="Strongest speed">Dominant peak</span>
+                <strong id="peak-reading">10 Hz · sim</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" style="margin-top:8px">
+            <canvas id="waveform" role="img" aria-label="Synthetic combined waveform over 2 seconds."></canvas>
+          </div>
+          <p class="chart-caption" id="wave-caption">--</p>
+        </div>
+
+        <!-- Step 3: Pick 1 visual lens at a time -->
+        <div class="lens-shell">
+          <div class="lens-tabs" role="tablist" aria-label="Signal inspection lens">
+            <button class="lens-tab" id="tab-spec" type="button" role="tab" aria-selected="true" aria-controls="lens-spec" data-lens="spec" data-simple="Speeds &amp; Shift">Spectrum &amp; Δ</button>
+            <button class="lens-tab" id="tab-spectro" type="button" role="tab" aria-selected="false" aria-controls="lens-spectro" data-lens="spectro" data-simple="Change Ribbon">State Timeline</button>
+            <button class="lens-tab" id="tab-scalp" type="button" role="tab" aria-selected="false" aria-controls="lens-scalp" data-lens="scalp" data-simple="Head Map">2D Scalp Map</button>
+            <button class="lens-tab" id="tab-mixer" type="button" role="tab" aria-selected="false" aria-controls="lens-mixer" data-lens="mixer" data-simple="Custom Mix">Custom Sliders</button>
+          </div>
+
+          <!-- Lens 1: Spectrum & Delta -->
+          <div class="lens-panel" id="lens-spec" role="tabpanel" aria-labelledby="tab-spec">
+            <div class="lens-two-col">
+              <div>
+                <div class="canvas-wrap"><canvas id="spectrum" role="img" aria-label="Frequency spectrum with resting baseline overlay."></canvas></div>
+                <div class="band-legend" aria-hidden="true">
+                  <span class="legend-item"><span class="legend-dot"></span>Delta</span>
+                  <span class="legend-item"><span class="legend-dot"></span>Theta</span>
+                  <span class="legend-item"><span class="legend-dot"></span>Alpha</span>
+                  <span class="legend-item"><span class="legend-dot"></span>Beta</span>
+                  <span class="legend-item"><span class="legend-dot"></span>Gamma</span>
+                  <span class="legend-item baseline-key"><span class="legend-dot"></span>Baseline</span>
+                </div>
+                <p class="chart-caption" id="spectrum-caption">--</p>
+              </div>
+              <div class="mini-panel">
+                <h3 data-simple="How much each speed shifted">Shift vs. Baseline (Δ)</h3>
+                <div class="delta-list" id="delta-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lens 2: State Timeline (Spectrogram) -->
+          <div class="lens-panel" id="lens-spectro" role="tabpanel" aria-labelledby="tab-spectro" hidden>
+            <div class="canvas-wrap spectro-wrap">
+              <canvas id="spectrogram" role="img" aria-label="Live spectrogram ribbon showing frequency energy over time from 0 to 60 Hz."></canvas>
+            </div>
+            <p class="chart-caption" data-simple="Watch color bands brighten or fade as you click Baseline, Active, or Artifact states, or press Play live trace.">Left shows earlier resting baseline; right scrolls forward as you switch states or run the live trace.</p>
+          </div>
+
+          <!-- Lens 3: 2D Scalp Map -->
+          <div class="lens-panel" id="lens-scalp" role="tabpanel" aria-labelledby="tab-scalp" hidden>
+            <div class="mini-panel">
+              <div class="scalp-box">
+                <svg class="scalp-svg" id="scalp-svg" viewBox="0 0 120 130" role="img" aria-labelledby="scalp-svg-title scalp-svg-desc">
+                  <title id="scalp-svg-title">Schematic scalp map</title>
+                  <desc id="scalp-svg-desc">Top-down schematic head diagram showing typical 10-20 electrode sites.</desc>
+                </svg>
+                <div>
+                  <div class="card-kicker" data-simple="Where sensors sit (10-20 map)">Typical scalp region</div>
+                  <p class="scalp-region-name" id="scalp-region-name">Occipital (back of head)</p>
+                  <p class="scalp-region-note" id="scalp-region-note">Visual cortex sits at the back of the skull.</p>
+                  <span class="scalp-sites" id="scalp-sites">O1 · O2 · Oz</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lens 4: Custom Sliders -->
+          <div class="lens-panel" id="lens-mixer" role="tabpanel" aria-labelledby="tab-mixer" hidden>
+            <div class="slider-grid">
+              <div class="control" data-band="delta">
+                <div class="control-head"><label class="control-label" for="delta"><span class="band-dot" style="background:var(--band-delta)"></span>Delta <span class="freq">2.5 Hz</span></label><output id="delta-out" for="delta">14%</output></div>
+                <input id="delta" type="range" min="0" max="100" value="14">
+              </div>
+              <div class="control" data-band="theta">
+                <div class="control-head"><label class="control-label" for="theta"><span class="band-dot" style="background:var(--band-theta)"></span>Theta <span class="freq">6 Hz</span></label><output id="theta-out" for="theta">16%</output></div>
+                <input id="theta" type="range" min="0" max="100" value="16">
+              </div>
+              <div class="control" data-band="alpha">
+                <div class="control-head"><label class="control-label" for="alpha"><span class="band-dot" style="background:var(--band-alpha)"></span>Alpha <span class="freq">10 Hz</span></label><output id="alpha-out" for="alpha">84%</output></div>
+                <input id="alpha" type="range" min="0" max="100" value="84">
+              </div>
+              <div class="control" data-band="beta">
+                <div class="control-head"><label class="control-label" for="beta"><span class="band-dot" style="background:var(--band-beta)"></span>Beta <span class="freq">20 Hz</span></label><output id="beta-out" for="beta">18%</output></div>
+                <input id="beta" type="range" min="0" max="100" value="18">
+              </div>
+              <div class="control" data-band="gamma">
+                <div class="control-head"><label class="control-label" for="gamma"><span class="band-dot" style="background:var(--band-gamma)"></span>Gamma <span class="freq">36 Hz</span></label><output id="gamma-out" for="gamma">8%</output></div>
+                <input id="gamma" type="range" min="0" max="100" value="8">
+              </div>
+              <div class="control" data-band="noise">
+                <div class="control-head"><label class="control-label" for="noise" data-simple="Random static">Background noise</label><output id="noise-out" for="noise">12%</output></div>
+                <input id="noise" type="range" min="0" max="100" value="12">
+              </div>
+              <div class="control" data-band="artifact">
+                <div class="control-head"><label class="control-label" for="artifact" data-simple="Blink / jaw bump">Blink / muscle artifact</label><output id="artifact-out" for="artifact">8%</output></div>
+                <input id="artifact" type="range" min="0" max="100" value="8">
+              </div>
+            </div>
+            <div class="mini-btn-row" style="margin-top:10px">
+              <button class="mini-btn" id="reset" type="button" data-simple="Reset to resting baseline">Reset to baseline</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Strip -->
+        <div class="mini-btn-row" style="padding-top:10px;border-top:1px solid var(--line-soft)">
+          <a class="link-btn" id="send-to-decoder" href="decoder.html" data-simple="Test this state in Decoder →">Test in Multimodal Decoder →</a>
+          <button class="mini-btn" id="copy-link" type="button" data-simple="Copy setup link">Copy setup link</button>
+          <span class="local-note" id="share-feedback"></span>
+        </div>
+      </article>
+    </section>
+
+    <nav class="page-stepper" aria-label="Lab navigation">
+      <a class="stepper-link" href="index.html">← Back to Hub</a>
+      <a class="stepper-link primary" href="cognitive-load.html" data-simple="Next: Focus Conflict Test →">Next: Cognitive Load Lab →</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-row">
+      <strong>BCILab · Signal &amp; State Playground</strong>
+      <span>Synthetic educational simulation · zero dependencies · no analytics · no data stored</span>
+    </div>
+    <div style="margin-top:6px"><a href="../index.html">← Back to BCI Lab</a> · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></div>
+  </footer>
+
+  <p class="sr-only" id="explain-status" aria-live="polite" aria-atomic="true">Explanations are in regular language.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+      const { isSimple, announce, chartToken, setupCanvas, gaussian } = window.BCILab;
+
+      const SAMPLE_RATE = 256;
+      const SAMPLE_COUNT = 512;
+      const WINDOW_SECONDS = SAMPLE_COUNT / SAMPLE_RATE;
+
+      const bandDefs = [
+        { id: 'delta', name: 'Delta', hz: 2.5, token: '--band-delta', dash: [2, 2] },
+        { id: 'theta', name: 'Theta', hz: 6.0, token: '--band-theta', dash: [7, 2] },
+        { id: 'alpha', name: 'Alpha', hz: 10.0, token: '--band-alpha', dash: [3, 2, 1, 2] },
+        { id: 'beta',  name: 'Beta',  hz: 20.0, token: '--band-beta',  dash: [9, 2] },
+        { id: 'gamma', name: 'Gamma', hz: 36.0, token: '--band-gamma', dash: [1, 3] }
+      ];
+
+      const PARADIGMS = {
+        alpha: {
+          bandLabel: 'Alpha (~8-13 Hz)', bandSimple: 'Alpha (middle-speed)',
+          title: 'Eyes Closed → Eyes Open (Berger Effect)', titleSimple: 'Closing & Opening Eyes',
+          desc: 'Closing eyes raises occipital alpha (~8-13 Hz); opening eyes to look around sharply suppresses it.',
+          descSimple: 'Closing eyes makes middle-speed wiggles grow at the back of the head; opening eyes makes them drop.',
+          why: 'Used as a quick headset quality check, visual-attention marker, and drowsiness/vigilance indicator.',
+          whySimple: 'Helps labs verify sensor contact quickly and notice visual attention or sleepiness.',
+          citeText: 'Berger Effect validation (PMC12089117)', citeUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12089117/',
+          decoderMap: 'abstract',
+          region: {
+            name: 'Occipital (back of head)', simpleName: 'Back of head (vision)', sites: 'O1 · O2 · Oz',
+            note: 'Visual cortex sits at the back of the skull.', simpleNote: 'Vision area sits at the back of the head.',
+            cx: 60, cy: 97, rx: 24, ry: 13, dots: [[46, 97, 'O1'], [74, 97, 'O2']], color: '--band-alpha'
+          },
+          states: [
+            { id: 'baseline', label: 'Eyes closed (Baseline)', simpleLabel: 'Eyes closed (Rest)', chip: 'Alpha ↑', caption: 'Eyes Closed · Strong Alpha', values: { delta: 14, theta: 16, alpha: 84, beta: 18, gamma: 8, noise: 12, artifact: 8 } },
+            { id: 'active',   label: 'Eyes open · Visual tracking', simpleLabel: 'Eyes open · Looking', chip: 'Alpha ↓', caption: 'Eyes Open · Alpha Blocked', values: { delta: 12, theta: 18, alpha: 24, beta: 36, gamma: 16, noise: 14, artifact: 10 } },
+            { id: 'confound', label: 'Drowsy drift + slow blinks', simpleLabel: 'Sleepy + slow blinks', chip: 'Drift', caption: 'Drowsy · Slow Drift', values: { delta: 34, theta: 46, alpha: 52, beta: 10, gamma: 6, noise: 18, artifact: 32 } }
+          ]
+        },
+        beta: {
+          bandLabel: 'Beta (~13-30 Hz) & Mu', bandSimple: 'Beta (movement-area)',
+          title: 'Rest → Imagined Hand Movement → Rebound', titleSimple: 'Resting → Imagining a Hand Squeeze',
+          desc: 'Imagining a hand squeeze suppresses sensorimotor beta/mu (ERD), then triggers a brief rebound (ERS) on release.',
+          descSimple: 'Imagining squeezing your hand makes movement-area wiggles dip, then bounce back when you relax.',
+          why: 'Drives non-verbal assistive BCI switches (cursor or communicator selection without limb motion) and stroke rehab.',
+          whySimple: 'Lets people activate a hands-free button or word picker without speaking or moving muscles.',
+          citeText: 'Pfurtscheller & Lopes da Silva (1999) · PMID 10576479', citeUrl: 'https://pubmed.ncbi.nlm.nih.gov/10576479/',
+          decoderMap: 'motor',
+          region: {
+            name: 'Sensorimotor strip', simpleName: 'Movement strip (middle)', sites: 'C3 · Cz · C4',
+            note: 'Right-hand imagery modulates left site C3.', simpleNote: 'Right-hand imagery shifts left middle site C3.',
+            cx: 60, cy: 66, rx: 32, ry: 12, dots: [[36, 66, 'C3'], [60, 66, 'Cz'], [84, 66, 'C4']], color: '--band-beta'
+          },
+          states: [
+            { id: 'baseline', label: 'Motor rest (Baseline)', simpleLabel: 'Resting hand (Rest)', chip: 'Baseline', caption: 'Hand Relaxed · Idling Beta', values: { delta: 14, theta: 16, alpha: 54, beta: 64, gamma: 12, noise: 14, artifact: 8 } },
+            { id: 'active',   label: 'Imagine hand squeeze (ERD)', simpleLabel: 'Imagine squeeze (Dip)', chip: 'Beta ↓', caption: 'Motor Imagery · Beta Dip', values: { delta: 14, theta: 18, alpha: 24, beta: 22, gamma: 16, noise: 16, artifact: 10 } },
+            { id: 'rebound',  label: 'Post-movement rebound (ERS)', simpleLabel: 'Just released (Bounce)', chip: 'Beta ↑', caption: 'Release · Beta Rebound', values: { delta: 14, theta: 16, alpha: 46, beta: 88, gamma: 14, noise: 14, artifact: 8 } }
+          ]
+        },
+        theta: {
+          bandLabel: 'Theta (~4-8 Hz)', bandSimple: 'Theta (effort wiggles)',
+          title: 'Easy Prompt → Working Memory Load', titleSimple: 'Easy Question → Hard Memory Puzzle',
+          desc: 'Rising working-memory or conflict load increases frontal-midline theta while resting alpha tends to drop.',
+          descSimple: 'Juggling hard steps in memory makes front-middle slow wiggles grow while resting alpha shrinks.',
+          why: 'Enables passive BCIs that detect unspoken cognitive overload so adaptive tools simplify before errors happen.',
+          whySimple: 'Lets an adaptive helper notice mental overload without the user having to speak up.',
+          citeText: 'Cavanagh & Frank (2014) · PMC4112145', citeUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4112145/',
+          decoderMap: 'load',
+          region: {
+            name: 'Frontal midline', simpleName: 'Front-center of head', sites: 'AFz · Fz · FCz',
+            note: 'Cognitive control theta peaks near Fz.', simpleNote: 'Thinking-effort shifts show near front-center.',
+            cx: 60, cy: 40, rx: 18, ry: 13, dots: [[60, 34, 'AFz'], [60, 46, 'Fz']], color: '--band-theta'
+          },
+          states: [
+            { id: 'baseline', label: 'Easy task (Baseline)', simpleLabel: 'Easy task (Rest)', chip: 'Baseline', caption: 'Low Load · Calm Stack', values: { delta: 14, theta: 22, alpha: 58, beta: 24, gamma: 10, noise: 12, artifact: 8 } },
+            { id: 'active',   label: 'High working-memory load', simpleLabel: 'Hard memory puzzle', chip: 'Theta ↑', caption: 'High Load · Frontal Theta ↑', values: { delta: 16, theta: 74, alpha: 26, beta: 34, gamma: 18, noise: 16, artifact: 12 } },
+            { id: 'confound', label: 'Overload + blink/strain noise', simpleLabel: 'Overload + blinks', chip: 'Noisy', caption: 'Overload + Artifact Noise', values: { delta: 36, theta: 72, alpha: 24, beta: 38, gamma: 24, noise: 44, artifact: 56 } }
+          ]
+        },
+        delta: {
+          bandLabel: 'Delta (~0.5-4 Hz)', bandSimple: 'Delta (very slow)',
+          title: 'Slow-Wave Deep Sleep vs. Eye-Blink Confound', titleSimple: 'Deep Sleep vs. Eye-Blink Trick',
+          desc: 'Large slow delta waves dominate deep N3 sleep, but awake eye blinks leak large spikes into the exact same band.',
+          descSimple: 'Big slow waves appear in deep sleep, but blinking while awake creates big bumps in the same spot.',
+          why: 'Central to sleep staging, and shows why dedicated EOG channels prevent mistaking blinks for brain delta.',
+          whySimple: 'Used in sleep research and teaches why helpers check eye sensors so blinks do not trick them.',
+          citeText: 'Delta wave regulation (PMC9680038)', citeUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9680038/',
+          decoderMap: 'abstract',
+          region: {
+            name: 'Frontal / Global + EOG', simpleName: 'Forehead & near eyes', sites: 'Fp1 · Fp2 · EOG',
+            note: 'Sleep delta spreads globally; blinks peak near eyes.', simpleNote: 'Blink bumps peak right above the eyebrows.',
+            cx: 60, cy: 31, rx: 28, ry: 12, dots: [[44, 31, 'Fp1'], [76, 31, 'Fp2'], [60, 46, 'Fz']], color: '--band-delta'
+          },
+          states: [
+            { id: 'baseline', label: 'Awake rest (Baseline)', simpleLabel: 'Awake & calm (Rest)', chip: 'Baseline', caption: 'Awake · Low Delta', values: { delta: 16, theta: 18, alpha: 62, beta: 24, gamma: 10, noise: 12, artifact: 8 } },
+            { id: 'active',   label: 'Deep slow-wave sleep (N3)', simpleLabel: 'Deep sleep', chip: 'Delta ↑↑', caption: 'Deep Sleep · Slow Waves', values: { delta: 88, theta: 34, alpha: 12, beta: 6, gamma: 3, noise: 10, artifact: 4 } },
+            { id: 'confound', label: 'Awake + frequent eye blinks', simpleLabel: 'Awake + big blinks', chip: 'EOG Trap', caption: 'Awake · Blink Confound!', values: { delta: 24, theta: 20, alpha: 42, beta: 26, gamma: 12, noise: 18, artifact: 86 } }
+          ]
+        },
+        gamma: {
+          bandLabel: 'Gamma (~30+ Hz)', bandSimple: 'Gamma (very fast)',
+          title: 'Subtle Sensory Focus vs. Jaw-Clench EMG Trap', titleSimple: 'Fast Focus vs. Clenching Your Jaw',
+          desc: 'Scalp cortical gamma is subtle, whereas clenching the jaw floods 30-60+ Hz with broadband muscle (EMG) noise.',
+          descSimple: 'Real fast brain wiggles are tiny on the scalp, while clenching your jaw floods the top of the chart with muscle noise.',
+          why: 'Shows why multimodal EMG monitoring prevents false high-frequency reads, or turns gentle muscle signals into an intentional switch.',
+          whySimple: 'Teaches why labs measure muscle tension alongside brain waves so jaw clenches never fake focus.',
+          citeText: 'Muthukumaraswamy (2013) · PMC3625857', citeUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3625857/',
+          decoderMap: 'load',
+          region: {
+            name: 'Temporal / Jaw muscles', simpleName: 'Sides of head & jaw', sites: 'T7 · T8 · Jaw EMG',
+            note: 'Cranial chewing muscles sit right beneath T7/T8.', simpleNote: 'Jaw muscles run up the sides of the head.',
+            cx: 60, cy: 66, rx: 41, ry: 16, dots: [[21, 66, 'T7'], [99, 66, 'T8']], color: '--band-gamma'
+          },
+          states: [
+            { id: 'baseline', label: 'Relaxed jaw · Rest', simpleLabel: 'Relaxed jaw (Rest)', chip: 'Baseline', caption: 'Relaxed Jaw · Quiet Highs', values: { delta: 14, theta: 16, alpha: 58, beta: 22, gamma: 10, noise: 12, artifact: 6 } },
+            { id: 'active',   label: 'Subtle sensory focus', simpleLabel: 'Close attention', chip: 'Gamma ↑', caption: 'Sensory Focus · Subtle ↑', values: { delta: 12, theta: 22, alpha: 34, beta: 36, gamma: 34, noise: 14, artifact: 8 } },
+            { id: 'confound', label: 'Jaw clench (EMG trap!)', simpleLabel: 'Jaw clench (Trap!)', chip: 'EMG Flood', caption: 'Jaw Clench · EMG Flood!', values: { delta: 16, theta: 20, alpha: 32, beta: 54, gamma: 78, noise: 38, artifact: 94 } }
+          ]
+        }
+      };
+
+      function renderActivityVisual(paradigmKey, stateId, custom) {
+        const svg = document.getElementById('activity-svg');
+        const cap = document.getElementById('activity-visual-caption');
+        const p = PARADIGMS[paradigmKey];
+        const st = p.states.find(s => s.id === stateId) || p.states[0];
+        cap.textContent = custom ? 'Custom Slider Mix' : st.caption;
+
+        let art = `<title id="activity-svg-title">${cap.textContent}</title>`;
+        const cAlpha = 'var(--band-alpha)', cBeta = 'var(--band-beta)', cTheta = 'var(--band-theta)', cDelta = 'var(--band-delta)', cGamma = 'var(--band-gamma)';
+
+        if (paradigmKey === 'alpha') {
+          if (stateId === 'baseline' && !custom) {
+            art += `<path d="M16 24 Q38 6 60 24 T104 24 T146 24" fill="none" stroke="${cAlpha}" stroke-width="2.5" stroke-linecap="round"/>`;
+            art += `<path d="M36 46 Q52 40 68 46 M92 46 Q108 40 124 46" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"/>`;
+            art += `<path d="M34 58 Q52 74 70 58" fill="none" stroke="var(--text)" stroke-width="3.2" stroke-linecap="round"/>`;
+            art += `<path d="M90 58 Q108 74 126 58" fill="none" stroke="var(--text)" stroke-width="3.2" stroke-linecap="round"/>`;
+            art += `<path d="M40 65 L36 72 M52 67 L52 75 M64 65 L68 72 M96 65 L92 72 M108 67 L108 75 M120 65 L124 72" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>`;
+            art += `<ellipse cx="32" cy="76" rx="7" ry="4" fill="${cAlpha}" opacity="0.28"/><ellipse cx="128" cy="76" rx="7" ry="4" fill="${cAlpha}" opacity="0.28"/>`;
+          } else if (stateId === 'confound' && !custom) {
+            art += `<path d="M16 20 Q48 10 80 20 T144 20" fill="none" stroke="${cTheta}" stroke-width="2.4" stroke-linecap="round"/>`;
+            for (const cx of [52, 102]) {
+              art += `<ellipse cx="${cx}" cy="60" rx="18" ry="18" fill="#ffffff" stroke="var(--text)" stroke-width="2.6"/>`;
+              art += `<circle cx="${cx + 1}" cy="66" r="7.5" fill="${cTheta}"/><circle cx="${cx + 1}" cy="66" r="4" fill="#0f172a"/>`;
+              art += `<circle cx="${cx - 1.5}" cy="64" r="1.8" fill="#ffffff"/>`;
+              art += `<path d="M${cx - 19} 58 A19 19 0 0 1 ${cx + 19} 58 L${cx + 18} 60 Q${cx} 65 ${cx - 18} 60 Z" fill="var(--panel-3)" stroke="var(--text)" stroke-width="2.4" stroke-linejoin="round"/>`;
+            }
+            art += `<path d="M36 39 Q50 43 64 40 M90 40 Q104 43 118 39" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"/>`;
+            art += `<text x="131" y="54" fill="${cTheta}" font-size="11" font-weight="800" font-family="system-ui, sans-serif">z</text>`;
+            art += `<text x="139" y="42" fill="${cTheta}" font-size="14" font-weight="800" font-family="system-ui, sans-serif">Z</text>`;
+          } else {
+            art += `<path d="M16 17 Q32 14 48 17 T80 17 T112 17 T144 17" fill="none" stroke="${cAlpha}" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/>`;
+            art += `<path d="M34 36 Q52 28 68 35 M88 35 Q104 28 122 36" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round"/>`;
+            for (const cx of [52, 102]) {
+              art += `<ellipse cx="${cx}" cy="60" rx="18" ry="21" fill="#ffffff" stroke="var(--text)" stroke-width="2.8"/>`;
+              art += `<circle cx="${cx + 5}" cy="59" r="9.5" fill="${cAlpha}"/>`;
+              art += `<circle cx="${cx + 6}" cy="59" r="5.2" fill="#0f172a"/>`;
+              art += `<circle cx="${cx + 2.5}" cy="54.5" r="3.1" fill="#ffffff"/>`;
+              art += `<circle cx="${cx + 9}" cy="62.5" r="1.4" fill="#ffffff"/>`;
+            }
+            art += `<path d="M140 44 L142.5 51.5 L150 54 L142.5 56.5 L140 64 L137.5 56.5 L130 54 L137.5 51.5 Z" fill="${cBeta}"/>`;
+          }
+        } else if (paradigmKey === 'beta') {
+          const isImag = stateId === 'active' && !custom;
+          const isReb = stateId === 'rebound' && !custom;
+          art += `<rect x="58" y="48" width="44" height="36" rx="14" fill="var(--panel)" stroke="${isImag ? cBeta : 'var(--text)'}" stroke-width="2.4"/>`;
+          if (isImag) {
+            art += `<path d="M64 56 Q80 44 96 56 M66 65 Q80 56 94 65" fill="none" stroke="${cBeta}" stroke-width="2.6" stroke-linecap="round"/>`;
+            art += `<path d="M36 32 Q80 10 124 32" fill="none" stroke="${cBeta}" stroke-width="2" stroke-dasharray="4 4"/>`;
+            art += `<circle cx="80" cy="24" r="7" fill="${cBeta}" fill-opacity="0.3" stroke="${cBeta}" stroke-width="2"/>`;
+            art += `<path d="M20 82 L44 82 L50 88 L110 88 L116 82 L140 82" fill="none" stroke="${cBeta}" stroke-width="2"/>`;
+          } else if (isReb) {
+            art += `<path d="M65 48 V28 M75 46 V24 M85 46 V24 M95 48 V30" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>`;
+            art += `<path d="M18 22 L28 10 L38 34 L48 10 L58 34 M104 22 L114 10 L124 34 L134 10 L144 28" fill="none" stroke="${cBeta}" stroke-width="2.3" stroke-linejoin="round"/>`;
+          } else {
+            art += `<path d="M65 48 V30 M75 46 V26 M85 46 V26 M95 48 V32" stroke="var(--muted)" stroke-width="2.8" stroke-linecap="round"/>`;
+            art += `<path d="M18 18 Q30 10 42 18 T66 18 T90 18 T114 18 T138 18" fill="none" stroke="${cBeta}" stroke-width="2" opacity="0.75"/>`;
+          }
+        } else if (paradigmKey === 'theta') {
+          const level = (stateId === 'baseline' && !custom) ? 1 : (stateId === 'active' ? 3 : 4);
+          for (let i = 0; i < 4; i++) {
+            const filled = i < level;
+            const y = 74 - i * 16;
+            const col = i === 3 && level === 4 ? 'var(--error)' : cTheta;
+            art += `<rect x="44" y="${y}" width="72" height="11" rx="4" fill="${filled ? col : 'var(--panel)'}" fill-opacity="${filled ? 0.85 : 1}" stroke="${filled ? col : 'var(--line)'}" stroke-width="1.5"/>`;
+          }
+          if (level >= 3) art += `<path d="M22 66 Q30 42 38 66 M122 66 Q130 42 138 66" fill="none" stroke="${cTheta}" stroke-width="2.2"/>`;
+          if (level === 4) art += `<path d="M126 24 L136 34 M136 24 L126 34" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"/>`;
+        } else if (paradigmKey === 'delta') {
+          if (stateId === 'active' && !custom) {
+            art += `<path d="M114 14 A13 13 0 1 0 128 30 A10 10 0 1 1 114 14 Z" fill="${cDelta}" fill-opacity="0.38" stroke="${cDelta}" stroke-width="2"/>`;
+            art += `<text x="133" y="28" fill="${cDelta}" font-size="11" font-weight="800" font-family="system-ui, sans-serif">z</text>`;
+            art += `<path d="M36 34 Q49 44 62 34 M72 34 Q85 44 98 34" fill="none" stroke="var(--text)" stroke-width="2.8" stroke-linecap="round"/>`;
+            art += `<path d="M14 76 Q36 36 58 76 T102 76 T146 76" fill="none" stroke="${cDelta}" stroke-width="3" stroke-linecap="round"/>`;
+          } else if (stateId === 'confound' && !custom) {
+            art += `<path d="M36 22 L56 32 L36 42" fill="none" stroke="var(--error)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+            art += `<path d="M124 22 L104 32 L124 42" fill="none" stroke="var(--error)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+            art += `<path d="M74 14 L78 22 M86 14 L82 22 M64 46 L60 52 M96 46 L100 52" stroke="${cBeta}" stroke-width="2.2" stroke-linecap="round"/>`;
+            art += `<path d="M16 76 L56 76 L72 48 L86 88 L98 76 L144 76" fill="none" stroke="var(--error)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+          } else {
+            for (const cx of [58, 102]) {
+              art += `<ellipse cx="${cx}" cy="34" rx="14" ry="15" fill="#ffffff" stroke="var(--text)" stroke-width="2.4"/>`;
+              art += `<circle cx="${cx}" cy="35" r="7" fill="${cDelta}"/><circle cx="${cx}" cy="35" r="3.8" fill="#0f172a"/>`;
+              art += `<circle cx="${cx - 2.4}" cy="31.5" r="2.3" fill="#ffffff"/>`;
+            }
+            art += `<path d="M16 76 Q48 70 80 76 T144 76" fill="none" stroke="${cDelta}" stroke-width="2.2" opacity="0.85" stroke-linecap="round"/>`;
+          }
+        } else {
+          if (stateId === 'confound' && !custom) {
+            art += `<path d="M52 24 C52 14 108 14 108 24 L106 60 C104 78 90 86 80 86 C70 86 56 78 54 60 Z" fill="var(--panel)" stroke="var(--error)" stroke-width="2.4"/>`;
+            art += `<path d="M64 64 L96 64 M68 70 L92 70" stroke="var(--error)" stroke-width="2.4" stroke-linecap="round"/>`;
+            art += `<path d="M18 46 L28 36 L34 54 L44 34 L50 52 M110 52 L116 34 L126 54 L132 36 L142 46" fill="none" stroke="${cGamma}" stroke-width="2.4" stroke-linejoin="round"/>`;
+          } else if (stateId === 'active' && !custom) {
+            art += `<circle cx="80" cy="46" r="26" fill="${cGamma}" fill-opacity="0.13"/>`;
+            art += `<path d="M38 44 Q52 38 61 45 M122 44 Q108 38 99 45" fill="none" stroke="${cGamma}" stroke-width="1.8" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>`;
+            art += `<path d="M80 9 V16 M58 17 L63 22 M102 17 L97 22" stroke="${cBeta}" stroke-width="2.2" stroke-linecap="round"/>`;
+            art += `<path d="M80 23 C66 23 59 33 59 45 C59 54 66 59 68 67 L92 67 C94 59 101 54 101 45 C101 33 94 23 80 23 Z" fill="var(--panel)" stroke="var(--text)" stroke-width="2.4" stroke-linejoin="round"/>`;
+            art += `<path d="M74 67 V52 L77 45 L80 51 L83 45 L86 52 V67" fill="none" stroke="${cGamma}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+            art += `<rect x="70" y="69" width="20" height="5" rx="2.5" fill="var(--line)"/><rect x="72" y="76" width="16" height="4.5" rx="2.2" fill="var(--line)"/><path d="M76 82 Q80 86 84 82" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>`;
+            art += `<ellipse cx="24" cy="56" rx="5.5" ry="4" transform="rotate(-18 24 56)" fill="${cTheta}"/>`;
+            art += `<path d="M29 55 V34 L40 31 V37 L29 40" fill="none" stroke="${cTheta}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+            art += `<path d="M134 32 L136.8 41.2 L146 44 L136.8 46.8 L134 56 L131.2 46.8 L122 44 L131.2 41.2 Z" fill="${cBeta}"/>`;
+            art += `<circle cx="122" cy="60" r="2.6" fill="${cDelta}"/><circle cx="141" cy="62" r="1.8" fill="${cAlpha}"/>`;
+          } else {
+            art += `<circle cx="80" cy="48" r="25" fill="var(--panel)" stroke="var(--line)" stroke-width="2.2"/>`;
+            art += `<path d="M68 44 Q72 48 76 44 M84 44 Q88 48 92 44" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round"/>`;
+            art += `<path d="M73 57 Q80 62 87 57" fill="none" stroke="${cGamma}" stroke-width="2.2" stroke-linecap="round"/>`;
+            art += `<path d="M24 48 Q34 44 44 48 M116 48 Q126 44 136 48" fill="none" stroke="${cGamma}" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/>`;
+          }
+        }
+        svg.innerHTML = art;
+      }
+
+      const ids = [...bandDefs.map(b => b.id), 'noise', 'artifact'];
+      const inputs = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+      const outputs = Object.fromEntries(ids.map(id => [id, document.getElementById(`${id}-out`)]));
+      const waveCanvas = document.getElementById('waveform');
+      const spectrumCanvas = document.getElementById('spectrum');
+      const spectroCanvas = document.getElementById('spectrogram');
+      const peakReading = document.getElementById('peak-reading');
+      const streamToggle = document.getElementById('stream-toggle');
+      const stateButtonsEl = document.getElementById('state-buttons');
+      const deltaListEl = document.getElementById('delta-list');
+      const scalpSvg = document.getElementById('scalp-svg');
+      const decoderLink = document.getElementById('send-to-decoder');
+
+      const lensTabs = [...document.querySelectorAll('.lens-tab')];
+      const lensPanels = {
+        spec: document.getElementById('lens-spec'),
+        spectro: document.getElementById('lens-spectro'),
+        scalp: document.getElementById('lens-scalp'),
+        mixer: document.getElementById('lens-mixer')
+      };
+
+      let activeLens = 'spec';
+      let activeParadigmKey = 'alpha';
+      let activeStateId = 'active';
+      let customMix = false;
+      let isStreaming = false;
+      let streamPhase = 0;
+      let rafId = null;
+      let lastFrameTs = 0;
+
+      const SPECTRO_COLS = 64;
+      const SPECTRO_BINS = 32;
+      const spectroHistory = [];
+
+      function activateLens(key) {
+        activeLens = key;
+        lensTabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.lens === key)));
+        for (const [k, panel] of Object.entries(lensPanels)) panel.hidden = k !== key;
+        drawWaveModule(0);
+      }
+      lensTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateLens(tab.dataset.lens));
+        tab.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + lensTabs.length) % lensTabs.length;
+            lensTabs[next].focus();
+            activateLens(lensTabs[next].dataset.lens);
+          }
+        });
+      });
+
+      function readValues() {
+        const values = {};
+        for (const id of ids) values[id] = Number(inputs[id].value);
+        return values;
+      }
+      function writeValues(vals) {
+        for (const id of ids) if (typeof vals[id] === 'number') inputs[id].value = vals[id];
+      }
+
+      function makeSignal(values, phaseSec = 0) {
+        let seed = 0x51A7E;
+        const random = () => {
+          seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+          return ((seed >>> 0) / 4294967295) * 2 - 1;
+        };
+        const signal = new Float32Array(SAMPLE_COUNT);
+        const artifactMix = values.artifact / 100;
+        const noiseMix = values.noise / 100;
+        for (let i = 0; i < SAMPLE_COUNT; i++) {
+          const t = i / SAMPLE_RATE;
+          const tShift = t + phaseSec;
+          let y = 0;
+          for (let b = 0; b < bandDefs.length; b++) {
+            const band = bandDefs[b];
+            y += (values[band.id] / 100) * 0.85 * Math.sin(2 * Math.PI * band.hz * tShift + 0.22 * b);
+          }
+          const tMod = ((tShift % WINDOW_SECONDS) + WINDOW_SECONDS) % WINDOW_SECONDS;
+          const blink = 1.35 * gaussian(tMod, 0.76, 0.024) - 0.68 * gaussian(tMod, 0.81, 0.036) + 0.92 * gaussian(tMod, 1.54, 0.028);
+          const muscleWin = gaussian(tMod, 0.47, 0.14) + 0.78 * gaussian(tMod, 1.64, 0.13);
+          const muscle = 0.34 * muscleWin * (Math.sin(2 * Math.PI * 43 * tShift) + 0.48 * Math.sin(2 * Math.PI * 51 * tShift));
+          y += artifactMix * (blink + muscle) + noiseMix * 0.5 * random();
+          signal[i] = y;
+        }
+        return signal;
+      }
+
+      function fft(real, imag) {
+        const n = real.length;
+        for (let i = 1, j = 0; i < n; i++) {
+          let bit = n >> 1;
+          for (; j & bit; bit >>= 1) j ^= bit;
+          j ^= bit;
+          if (i < j) { [real[i], real[j]] = [real[j], real[i]]; [imag[i], imag[j]] = [imag[j], imag[i]]; }
+        }
+        for (let size = 2; size <= n; size <<= 1) {
+          const half = size >> 1;
+          const angle = -2 * Math.PI / size;
+          const wStepR = Math.cos(angle), wStepI = Math.sin(angle);
+          for (let start = 0; start < n; start += size) {
+            let wR = 1, wI = 0;
+            for (let k = 0; k < half; k++) {
+              const even = start + k, odd = even + half;
+              const tR = wR * real[odd] - wI * imag[odd];
+              const tI = wR * imag[odd] + wI * real[odd];
+              const uR = real[even], uI = imag[even];
+              real[even] = uR + tR; imag[even] = uI + tI;
+              real[odd] = uR - tR; imag[odd] = uI - tI;
+              const nextWR = wR * wStepR - wI * wStepI;
+              wI = wR * wStepI + wI * wStepR; wR = nextWR;
+            }
+          }
+        }
+      }
+
+      function prepareSpectrum(signal) {
+        const real = new Float64Array(SAMPLE_COUNT);
+        const imag = new Float64Array(SAMPLE_COUNT);
+        for (let i = 0; i < SAMPLE_COUNT; i++) {
+          real[i] = signal[i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (SAMPLE_COUNT - 1)));
+        }
+        fft(real, imag);
+        const bins = [];
+        let maxMag = 0, peakIndex = 1;
+        for (let k = 1; k <= Math.floor(60 * SAMPLE_COUNT / SAMPLE_RATE); k++) {
+          const mag = Math.hypot(real[k], imag[k]);
+          bins.push({ hz: k * SAMPLE_RATE / SAMPLE_COUNT, mag });
+          if (mag > maxMag) { maxMag = mag; peakIndex = k; }
+        }
+        return { bins, maxMag, peakHz: peakIndex * SAMPLE_RATE / SAMPLE_COUNT };
+      }
+
+      function pushSpectroColumn(spectrum, repeat = 1) {
+        const col = new Float32Array(SPECTRO_BINS);
+        const binCount = spectrum.bins.length;
+        for (let row = 0; row < SPECTRO_BINS; row++) {
+          const start = Math.floor((row / SPECTRO_BINS) * binCount);
+          const end = Math.max(start + 1, Math.floor(((row + 1) / SPECTRO_BINS) * binCount));
+          let maxVal = 0;
+          for (let k = start; k < end; k++) if (spectrum.bins[k].mag > maxVal) maxVal = spectrum.bins[k].mag;
+          col[row] = Math.max(0, Math.min(1, Math.log10(1 + maxVal * 0.12) / Math.log10(1 + 11)));
+        }
+        for (let r = 0; r < repeat; r++) {
+          spectroHistory.push(col);
+          if (spectroHistory.length > SPECTRO_COLS) spectroHistory.shift();
+        }
+      }
+
+      function seedSpectroHistory(baselineSpec, currentSpec) {
+        spectroHistory.length = 0;
+        pushSpectroColumn(baselineSpec, Math.floor(SPECTRO_COLS * 0.55));
+        pushSpectroColumn(currentSpec, SPECTRO_COLS - Math.floor(SPECTRO_COLS * 0.55));
+      }
+
+      function drawWave(signal) {
+        const { ctx, w, h } = setupCanvas(waveCanvas);
+        const left = 40, right = w - 10, top = 9, bottom = h - 22;
+        const plotW = right - left, plotH = bottom - top;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '10px system-ui, sans-serif'; ctx.lineWidth = 1;
+        for (let v = -4; v <= 4; v += 2) {
+          const y = top + (4 - v) / 8 * plotH;
+          ctx.strokeStyle = v === 0 ? chartToken('--chart-strong-grid') : chartToken('--chart-grid');
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(v), left - 7, y);
+        }
+        for (let s = 0; s <= 4; s++) {
+          const x = left + (s / 4) * plotW;
+          ctx.strokeStyle = chartToken('--chart-grid'); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillText(`${(s * 0.5).toFixed(s === 0 || s === 4 ? 0 : 1)}s`, x, bottom + 5);
+        }
+        const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+        gradient.addColorStop(0, 'rgba(85,224,193,.11)');
+        gradient.addColorStop(0.5, 'rgba(85,224,193,.015)');
+        gradient.addColorStop(1, 'rgba(85,224,193,.08)');
+        ctx.beginPath();
+        signal.forEach((v, i) => {
+          const x = left + (i / (signal.length - 1)) * plotW;
+          const y = top + (4 - Math.max(-5.8, Math.min(5.8, v))) / 8 * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(right, bottom); ctx.lineTo(left, bottom); ctx.closePath();
+        ctx.fillStyle = gradient; ctx.fill();
+        ctx.beginPath();
+        signal.forEach((v, i) => {
+          const x = left + (i / (signal.length - 1)) * plotW;
+          const y = top + (4 - Math.max(-5.8, Math.min(5.8, v))) / 8 * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = chartToken('--teal'); ctx.lineWidth = 1.85; ctx.lineJoin = 'round'; ctx.stroke();
+      }
+
+      function drawSpectrum(spectrum, baselineSpectrum) {
+        if (lensPanels.spec.hidden) return;
+        const { ctx, w, h } = setupCanvas(spectrumCanvas);
+        const left = 40, right = w - 10, top = 9, bottom = h - 22;
+        const plotW = right - left, plotH = bottom - top;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '10px system-ui, sans-serif'; ctx.lineWidth = 1;
+        const dbFloor = -50;
+        for (let db = -50; db <= 0; db += 10) {
+          const y = top + (0 - db) / 50 * plotH;
+          ctx.strokeStyle = db === 0 ? chartToken('--chart-strong-grid') : chartToken('--chart-grid');
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(db), left - 7, y);
+        }
+        for (let hz = 0; hz <= 60; hz += 10) {
+          const x = left + hz / 60 * plotW;
+          ctx.strokeStyle = chartToken('--chart-grid'); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+          ctx.fillStyle = chartToken('--chart-axis'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillText(String(hz), x, bottom + 5);
+        }
+        for (const b of bandDefs) {
+          const x = left + b.hz / 60 * plotW;
+          ctx.strokeStyle = chartToken(b.token); ctx.globalAlpha = 0.55; ctx.setLineDash(b.dash);
+          ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+        }
+        ctx.globalAlpha = 1; ctx.setLineDash([]);
+
+        const refMax = Math.max(spectrum.maxMag, baselineSpectrum ? baselineSpectrum.maxMag : 0);
+        if (baselineSpectrum && refMax > 1e-9) {
+          ctx.beginPath();
+          baselineSpectrum.bins.forEach((bin, i) => {
+            const db = Math.max(dbFloor, 20 * Math.log10(Math.max(1e-9, bin.mag / refMax)));
+            const x = left + bin.hz / 60 * plotW;
+            const y = top + (0 - db) / 50 * plotH;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = chartToken('--chart-baseline'); ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+        }
+
+        const points = spectrum.bins.map(bin => {
+          const db = refMax > 1e-9 ? Math.max(dbFloor, 20 * Math.log10(Math.max(1e-9, bin.mag / refMax))) : dbFloor;
+          return { x: left + bin.hz / 60 * plotW, y: top + (0 - db) / 50 * plotH };
+        });
+        const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+        gradient.addColorStop(0, 'rgba(117,184,255,.26)');
+        gradient.addColorStop(1, 'rgba(117,184,255,.015)');
+        ctx.beginPath(); ctx.moveTo(points[0].x, bottom);
+        for (const p of points) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(points[points.length - 1].x, bottom); ctx.closePath();
+        ctx.fillStyle = gradient; ctx.fill();
+        ctx.beginPath();
+        points.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.strokeStyle = chartToken('--blue'); ctx.lineWidth = 1.85; ctx.lineJoin = 'round'; ctx.stroke();
+      }
+
+      function drawSpectrogram() {
+        if (lensPanels.spectro.hidden) return;
+        const { ctx, w, h } = setupCanvas(spectroCanvas);
+        const left = 40, right = w - 10, top = 6, bottom = h - 18;
+        const plotW = right - left, plotH = bottom - top;
+        const light = document.documentElement.dataset.theme === 'light';
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = light ? '#e7eef5' : '#09111f';
+        ctx.fillRect(left, top, plotW, plotH);
+
+        const colW = plotW / SPECTRO_COLS;
+        const rowH = plotH / SPECTRO_BINS;
+        for (let c = 0; c < spectroHistory.length; c++) {
+          const col = spectroHistory[c];
+          const x = left + c * colW;
+          for (let r = 0; r < SPECTRO_BINS; r++) {
+            const val = col[r];
+            if (val < 0.04) continue;
+            const y = bottom - (r + 1) * rowH;
+            const alpha = Math.min(0.95, val * 1.08);
+            ctx.fillStyle = light
+              ? (val > 0.72 ? `rgba(161,53,56,${alpha})` : val > 0.42 ? `rgba(7,90,145,${alpha})` : `rgba(0,107,90,${alpha * 0.85})`)
+              : (val > 0.72 ? `rgba(255,200,121,${alpha})` : val > 0.42 ? `rgba(178,155,255,${alpha})` : `rgba(85,224,193,${alpha * 0.9})`);
+            ctx.fillRect(x, y, Math.ceil(colW), Math.ceil(rowH));
+          }
+        }
+        ctx.font = '9.5px system-ui, sans-serif'; ctx.fillStyle = chartToken('--chart-axis');
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        for (const hz of [0, 20, 40, 60]) ctx.fillText(`${hz}Hz`, left - 6, bottom - (hz / 60) * plotH);
+        ctx.strokeStyle = chartToken('--chart-grid'); ctx.strokeRect(left, top, plotW, plotH);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('earlier', left, bottom + 4);
+        ctx.textAlign = 'right'; ctx.fillText('now →', right, bottom + 4);
+      }
+
+      function renderDeltaBars(values, baselineValues) {
+        deltaListEl.innerHTML = bandDefs.map(b => {
+          const diff = values[b.id] - baselineValues[b.id];
+          const dir = diff > 2 ? 'up' : (diff < -2 ? 'down' : 'flat');
+          const pctWidth = Math.min(50, Math.abs(diff) * 0.58);
+          const leftPct = diff >= 0 ? 50 : 50 - pctWidth;
+          const sign = diff > 0 ? '+' : '';
+          return `<div class="delta-row">
+            <span class="delta-name">${b.name}</span>
+            <div class="delta-track" aria-hidden="true"><span class="delta-mid"></span><span class="delta-fill" style="left:${leftPct}%;width:${pctWidth}%;background:var(${b.token});"></span></div>
+            <span class="delta-val" data-dir="${dir}">${diff === 0 ? '0%' : `${sign}${diff}%`}</span>
+          </div>`;
+        }).join('');
+      }
+
+      function renderScalpMap(paradigm) {
+        const r = paradigm.region;
+        const simple = isSimple();
+        document.getElementById('scalp-region-name').textContent = simple ? r.simpleName : r.name;
+        document.getElementById('scalp-region-note').textContent = simple ? r.simpleNote : r.note;
+        document.getElementById('scalp-sites').textContent = r.sites;
+        const accent = `var(${r.color})`;
+        const allSites = [[44, 31], [76, 31], [60, 46], [36, 66], [60, 66], [84, 66], [21, 66], [99, 66], [46, 97], [74, 97]];
+        let svg = `<title id="scalp-svg-title">${simple ? r.simpleName : r.name}</title>`;
+        svg += `<desc id="scalp-svg-desc">Schematic top-down head diagram highlighting ${r.name}.</desc>`;
+        svg += `<ellipse cx="14" cy="66" rx="5" ry="12" fill="none" stroke="var(--line)" stroke-width="1.6"/>`;
+        svg += `<ellipse cx="106" cy="66" rx="5" ry="12" fill="none" stroke="var(--line)" stroke-width="1.6"/>`;
+        svg += `<path d="M 52 16 L 60 5 L 68 16" fill="none" stroke="var(--line)" stroke-width="1.8" stroke-linejoin="round"/>`;
+        svg += `<circle cx="60" cy="66" r="46" fill="var(--panel)" stroke="var(--line)" stroke-width="1.8"/>`;
+        svg += `<line x1="60" y1="20" x2="60" y2="112" stroke="var(--chart-grid)" stroke-dasharray="2 3"/>`;
+        svg += `<line x1="14" y1="66" x2="106" y2="66" stroke="var(--chart-grid)" stroke-dasharray="2 3"/>`;
+        svg += `<ellipse cx="${r.cx}" cy="${r.cy}" rx="${r.rx}" ry="${r.ry}" fill="${accent}" fill-opacity="0.24" stroke="${accent}" stroke-width="1.8"/>`;
+        for (const [x, y] of allSites) svg += `<circle cx="${x}" cy="${y}" r="2.2" fill="var(--line)" opacity="0.5"/>`;
+        for (const [x, y, lbl] of r.dots) {
+          svg += `<circle cx="${x}" cy="${y}" r="4.2" fill="${accent}" stroke="var(--panel)" stroke-width="1.4"/>`;
+          svg += `<text x="${x}" y="${y - 7}" text-anchor="middle" fill="var(--text)" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">${lbl}</text>`;
+        }
+        svg += `<text x="60" y="125" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="system-ui, sans-serif">nose at top</text>`;
+        scalpSvg.innerHTML = svg;
+      }
+
+      function updateDecoderLink() {
+        const p = PARADIGMS[activeParadigmKey];
+        const w = readValues();
+        const noise = Math.max(15, Math.min(85, Math.round((w.noise * 0.6 + w.artifact * 0.5) / 5) * 5));
+        decoderLink.href = `decoder.html?scenario=${encodeURIComponent(p.decoderMap)}&noise=${noise}`;
+      }
+
+      function renderParadigmStage() {
+        const p = PARADIGMS[activeParadigmKey];
+        const simple = isSimple();
+        document.querySelectorAll('.paradigm-btn').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.paradigm === activeParadigmKey));
+        });
+        const st = p.states.find(s => s.id === activeStateId) || p.states[0];
+        document.getElementById('brief-band-pill').textContent = simple ? p.bandSimple : p.bandLabel;
+        document.getElementById('brief-state-pill').textContent = customMix
+          ? (simple ? 'Custom mix' : 'Custom slider mix')
+          : (simple ? st.simpleLabel : st.label);
+        document.getElementById('brief-title').textContent = simple ? p.titleSimple : p.title;
+        document.getElementById('brief-desc').textContent = simple ? p.descSimple : p.desc;
+        document.getElementById('brief-why').textContent = simple ? p.whySimple : p.why;
+        document.getElementById('brief-cite').innerHTML = `${simple ? 'Source:' : 'Reference:'} <a href="${p.citeUrl}" target="_blank" rel="noopener noreferrer">${p.citeText} ↗</a>`;
+
+        stateButtonsEl.innerHTML = p.states.map(s => {
+          const active = !customMix && s.id === activeStateId;
+          return `<button class="state-btn" type="button" data-state-id="${s.id}" aria-pressed="${active}">
+            <span>${simple ? s.simpleLabel : s.label}</span>
+            <span class="state-chip">${s.chip}</span>
+          </button>`;
+        }).join('');
+        stateButtonsEl.querySelectorAll('.state-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectState(btn.dataset.stateId, true, 8));
+        });
+
+        renderActivityVisual(activeParadigmKey, activeStateId, customMix);
+        renderScalpMap(p);
+        updateDecoderLink();
+      }
+
+      function drawWaveModule(pushCols = 0) {
+        const p = PARADIGMS[activeParadigmKey];
+        const baselineValues = p.states[0].values;
+        const values = readValues();
+        for (const id of ids) outputs[id].value = `${values[id]}%`;
+
+        const signal = makeSignal(values, streamPhase);
+        const spectrum = prepareSpectrum(signal);
+        const showBaselineOverlay = customMix || activeStateId !== 'baseline';
+        const baselineSpectrum = prepareSpectrum(makeSignal(baselineValues, 0));
+
+        if (spectroHistory.length === 0) seedSpectroHistory(baselineSpectrum, spectrum);
+        else if (pushCols > 0) pushSpectroColumn(spectrum, pushCols);
+
+        const simple = isSimple();
+        peakReading.textContent = spectrum.maxMag > 1e-9
+          ? `${spectrum.peakHz.toFixed(spectrum.peakHz % 1 ? 1 : 0)} Hz · ${simple ? 'pretend' : 'sim'}`
+          : (simple ? 'Off' : 'No signal');
+
+        drawWave(signal);
+        drawSpectrum(spectrum, showBaselineOverlay ? baselineSpectrum : null);
+        drawSpectrogram();
+        renderDeltaBars(values, baselineValues);
+        updateDecoderLink();
+
+        const strongestBand = bandDefs.reduce((best, b) => values[b.id] > values[best.id] ? b : best, bandDefs[0]);
+        document.getElementById('wave-caption').textContent = simple
+          ? `Biggest wiggle: ${strongestBand.name} (${values[strongestBand.id]}%) · Noise ${values.noise}% · Artifact ${values.artifact}%.`
+          : `Largest band: ${strongestBand.name} (${values[strongestBand.id]}%, ~${strongestBand.hz} Hz) · Noise ${values.noise}% · Artifact ${values.artifact}%.`;
+        document.getElementById('spectrum-caption').textContent = spectrum.maxMag > 1e-9
+          ? (simple
+              ? `Peak near ${spectrum.peakHz.toFixed(1)} wiggles/s.${showBaselineOverlay ? ' Dashed gold line = resting baseline.' : ''}`
+              : `Peak near ${spectrum.peakHz.toFixed(1)} Hz.${showBaselineOverlay ? ' Dashed line overlays this paradigm’s baseline.' : ''}`)
+          : 'All synthetic ingredients turned off.';
+      }
+
+      function selectState(stateId, shouldAnnounce = false, spectroSteps = 0) {
+        const p = PARADIGMS[activeParadigmKey];
+        const st = p.states.find(s => s.id === stateId) || p.states[0];
+        activeStateId = st.id;
+        customMix = false;
+        writeValues(st.values);
+        renderParadigmStage();
+        drawWaveModule(spectroSteps);
+        if (shouldAnnounce) announce(`${isSimple() ? p.titleSimple : p.title}: ${isSimple() ? st.simpleLabel : st.label}.`);
+      }
+
+      function selectParadigm(key, stateId = 'active', shouldAnnounce = false) {
+        if (!PARADIGMS[key]) return;
+        activeParadigmKey = key;
+        const p = PARADIGMS[key];
+        const st = p.states.find(s => s.id === stateId) || p.states[0];
+        activeStateId = st.id;
+        customMix = false;
+        writeValues(st.values);
+        seedSpectroHistory(prepareSpectrum(makeSignal(p.states[0].values, 0)), prepareSpectrum(makeSignal(st.values, 0)));
+        renderParadigmStage();
+        drawWaveModule(0);
+        if (shouldAnnounce) announce(`${isSimple() ? p.titleSimple : p.title}: ${isSimple() ? st.simpleLabel : st.label}.`);
+      }
+
+      document.querySelectorAll('.paradigm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PARADIGMS[btn.dataset.paradigm];
+          selectParadigm(btn.dataset.paradigm, p.states[1] ? p.states[1].id : 'baseline', true);
+        });
+      });
+
+      for (const input of Object.values(inputs)) {
+        input.addEventListener('input', () => { customMix = true; renderParadigmStage(); drawWaveModule(2); });
+      }
+      document.getElementById('reset').addEventListener('click', () => selectState('baseline', true, 10));
+
+      function stopStream() {
+        isStreaming = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        streamToggle.dataset.playing = 'false';
+        streamToggle.textContent = isSimple() ? 'Play live wiggle' : 'Play live trace';
+      }
+      function stepStream(ts) {
+        if (!isStreaming) return;
+        if (!lastFrameTs) lastFrameTs = ts;
+        const dt = Math.min(0.1, (ts - lastFrameTs) / 1000);
+        if (dt >= 0.045) { streamPhase = (streamPhase + dt * 0.45) % 1000; lastFrameTs = ts; drawWaveModule(1); }
+        rafId = requestAnimationFrame(stepStream);
+      }
+      streamToggle.addEventListener('click', () => {
+        if (isStreaming) { stopStream(); announce('Live trace paused.'); }
+        else {
+          isStreaming = true; lastFrameTs = 0; streamToggle.dataset.playing = 'true';
+          streamToggle.textContent = isSimple() ? 'Pause live wiggle' : 'Pause live trace';
+          announce('Live trace playing.');
+          rafId = requestAnimationFrame(stepStream);
+        }
+      });
+
+      function restoreFromHash() {
+        if (!location.hash || location.hash.length < 3) return false;
+        const params = new URLSearchParams(location.hash.slice(1));
+        const pKey = params.get('p');
+        if (!pKey || !PARADIGMS[pKey]) return false;
+        activeParadigmKey = pKey;
+        const sKey = params.get('s');
+        const valid = PARADIGMS[pKey].states.some(st => st.id === sKey) ? sKey : 'active';
+        selectParadigm(pKey, valid, false);
+        return true;
+      }
+
+      document.getElementById('copy-link').addEventListener('click', async () => {
+        const params = new URLSearchParams({ p: activeParadigmKey, s: activeStateId });
+        const hash = `#${params.toString()}`;
+        try { history.replaceState(null, '', hash); } catch (_) {}
+        const url = (location.origin && location.origin !== 'null') ? `${location.origin}${location.pathname}${hash}` : hash;
+        const fb = document.getElementById('share-feedback');
+        try { await navigator.clipboard.writeText(url); fb.textContent = isSimple() ? 'Link copied!' : 'Setup link copied.'; }
+        catch (_) { fb.textContent = `State hash: ${hash}`; }
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawWaveModule(0), 80); }, { passive: true });
+      document.addEventListener('bcilab-themechange', () => drawWaveModule(0));
+      document.addEventListener('bcilab-explanationschange', () => {
+        streamToggle.textContent = isStreaming
+          ? (isSimple() ? 'Pause live wiggle' : 'Pause live trace')
+          : (isSimple() ? 'Play live wiggle' : 'Play live trace');
+        renderParadigmStage();
+        drawWaveModule(0);
+      });
+      window.addEventListener('hashchange', restoreFromHash);
+
+      if (!restoreFromHash()) selectParadigm('alpha', 'active', false);
+    });
+  </script>
+</body>
+</html>
