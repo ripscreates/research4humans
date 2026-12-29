@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_soundlab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f8f4ee">
+  <meta name="description" content="Explore why loudness and pitch alone cannot distinguish pleasant excitement from tense frustration, and why honest tools avoid manufacturing valence from simple heuristics.">
+  <title>Acoustic cues vs. emotion labels · Sound Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Acoustic cues vs. emotion labels · Sound Lab | Research4Humans">
+  <meta property="og:description" content="Explore why loudness and pitch alone cannot distinguish pleasant excitement from tense frustration, and why honest tools avoid manufacturing valence from simple heuristics.">
+  <meta property="og:url" content="https://research4humans.com/sound-lab/playground/cues-vs-labels.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Acoustic cues vs. emotion labels · Sound Lab | Research4Humans">
+  <meta name="twitter:description" content="Explore why loudness and pitch alone cannot distinguish pleasant excitement from tense frustration, and why honest tools avoid manufacturing valence from simple heuristics.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="stylesheet" href="assets/sound-lab.css">
+  <script defer src="assets/sound-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos" aria-current="page">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="Sound Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>Sound Lab <span class="lab-brand-sub">Vocal Affect &amp; Prosody Playground</span></span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="experiment-shell">
+    <a class="back-link" href="index.html#demos">&larr; All Sound Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow">04 / INTERPRETATION LIMITS / SOUND LAB</p>
+        <h1 id="demo-title" tabindex="-1">Acoustic cues vs. <em>emotion labels</em></h1>
+        <p class="experiment-lede" data-simple="Can volume and pitch alone tell if someone is thrilled or frustrated? Try 4 quick cases to feel why honest voice tools stop at what sound actually supports.">
+          Test why vocal loudness and pitch track activation well, yet leave valence ambiguous across speakers, contexts, and cultures.
+        </p>
+      </div>
+      <span class="experiment-duration">4 quick cases · about 1 minute</span>
+    </div>
+
+    <article class="demo-panel" aria-labelledby="demo-title">
+      <div class="task-screen">
+        <div class="task-ready" id="screen-ready">
+          <div class="ready-figure" id="ready-fig"></div>
+          <div>
+            <h2 data-simple="One sound shape can mean two opposite things.">Same acoustic energy, opposite feelings.</h2>
+            <p data-simple="You will see 4 simple sound meters (loudness, pitch swing, and speed). Decide whether those numbers alone prove a specific feeling, or only tell you about vocal energy.">
+              You will inspect 4 measured acoustic profiles (loudness, pitch movement, and speaking rate). Decide what those cues can responsibly support, and where a single emotion label overreaches.
+            </p>
+            <div class="task-ready-actions">
+              <button class="btn-primary" id="btn-start" type="button">Start the 4 cases <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn-secondary" id="btn-walkthrough" type="button">Read non-scored walkthrough</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-play" hidden>
+          <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true">
+            <span id="prog-label">CASE 1 OF 4</span>
+            <span id="score-label">0 right so far</span>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="prog-fill"></span></div>
+
+          <div class="stage-card">
+            <div class="stage-split">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px;">MEASURED ACOUSTIC PROFILE</p>
+                <h2 id="case-title" style="margin:0 0 10px;font-family:var(--serif);font-size:24px;font-weight:400;"></h2>
+                <div class="mini-metrics-grid" id="case-bars" style="margin-bottom:10px;"></div>
+                <p class="stage-caption" id="case-question"></p>
+              </div>
+              <div id="fig-slot"></div>
+            </div>
+          </div>
+
+          <div class="choice-grid" id="choices-slot" role="group" aria-label="Choose the defensible interpretation"></div>
+          <p class="task-hint">Keyboard works too: press 1, 2, or 3 to choose, then Enter for the next case.</p>
+
+          <div class="round-feedback" id="round-feedback" hidden aria-live="polite">
+            <div>
+              <strong id="fb-title"></strong>
+              <p id="fb-body"></p>
+            </div>
+            <button class="btn-primary" id="btn-next" type="button">Next case &rarr;</button>
+          </div>
+        </div>
+
+        <div id="screen-result" hidden aria-live="polite">
+          <div class="result-box">
+            <div class="ready-figure" id="result-fig"></div>
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h2 class="result-score" id="result-headline"></h2>
+              <p class="result-summary" id="result-copy"></p>
+              <div class="stat-row">
+                <div class="stat-chip"><span>Score</span><strong id="stat-score"></strong></div>
+                <div class="stat-chip"><span>Core rule</span><strong>No fake valence</strong></div>
+              </div>
+              <div class="task-ready-actions">
+                <a class="btn-coral" href="affect-dial.html">Try Reduced Mode vs. Live Model &rarr;</a>
+                <a class="btn-secondary" href="index.html#demos">Back to Sound Lab hub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="learning-alternative" id="screen-walkthrough" aria-labelledby="wt-title" hidden>
+          <h3 id="wt-title" tabindex="-1">Non-scored text walkthrough</h3>
+          <p>Why the Vocal Affect Dial separates acoustic activation proxies from dimensional valence estimates.</p>
+          <div class="learning-example" id="wt-card" role="status" aria-live="polite"></div>
+          <div class="task-ready-actions">
+            <button class="btn-primary" id="wt-next" type="button">Next takeaway</button>
+            <button class="btn-secondary" id="wt-back" type="button">Back to start</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="demo-method" data-simple="What's happening? Loudness and pitch tell us a lot about how energized a voice sounds, but joyful cheering and angry arguing can both be loud and fast. That is why Sound Lab hides the pleasant-unpleasant axis whenever only simple acoustic math is running.">
+        <strong>What’s happening?</strong> Prosody research (Larrouy-Maestri et al., 2024; van Rijn &amp; Larrouy-Maestri, 2023; Bone et al., 2014) shows that vocal activation/arousal maps far more reliably to acoustic energy and pitch dynamics than valence does, and speaker baselines vary widely. That is why our Reduced Acoustic Mode switches its axes to Activation and Pitch Movement instead of manufacturing valence.
+      </p>
+    </article>
+
+    <p class="experiment-note">* Educational learning demo grounded in prosody research. Zero data leaves your browser.</p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="silence-or-signal.html">&larr; Back: Silence or signal?</a>
+      <a class="experiment-next" href="affect-dial.html">Open flagship: Vocal Affect Dial &rarr;</a>
+    </div>
+  </main>
+
+  <section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+    <div class="r4-signup-inner">
+      <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+      <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+      <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+      <div class="r4-signup-actions">
+        <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+        <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+      </div>
+      <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+    </div>
+  </section>
+
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>Sound Lab</strong> · Browser-local audio demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <a class="easter-egg-link" href="affect-dial.html">Open Vocal Affect Dial &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const CASES = [
+        {
+          title: 'High volume, rapid pace, wide pitch swing',
+          metrics: [
+            ['Loudness (RMS)', '-11 dB (High)'],
+            ['Pitch movement', '68 Hz IQR (Wide)'],
+            ['Speaking rate', 'Fast'],
+            ['Valence known?', 'Unknown from DSP alone']
+          ],
+          question: 'With only loudness, pitch swing, and speed, which claim is scientifically defensible?',
+          simpleQuestion: 'If you only know a voice is loud, fast, and bouncy, what can you honestly say?',
+          options: [
+            { id: 'happy', label: 'The speaker is definitely happy' },
+            { id: 'angry', label: 'The speaker is definitely angry' },
+            { id: 'high_act', label: 'High vocal activation (could be joy, surprise, or tension)' }
+          ],
+          answer: 'high_act',
+          explain: 'Joyful celebration, urgent warning, and heated frustration all share high loudness and wide pitch swings. Activation is observable; valence requires much richer context and remains uncertain.',
+          simpleExplain: 'Both cheering for a goal and yelling about a traffic jam are loud and fast! Loudness shows high energy, not whether the feeling is happy or mad.'
+        },
+        {
+          title: 'Soft volume, slow pace, steady narrow pitch',
+          metrics: [
+            ['Loudness (RMS)', '-29 dB (Low)'],
+            ['Pitch movement', '12 Hz IQR (Narrow)'],
+            ['Speaking rate', 'Slow'],
+            ['Pauses', 'Frequent']
+          ],
+          question: 'What could produce this exact quiet, unhurried acoustic footprint?',
+          simpleQuestion: 'What kinds of real-life moments sound soft, slow, and steady like this?',
+          options: [
+            { id: 'sad_only', label: 'Only sadness' },
+            { id: 'multi', label: 'Calm reassurance, quiet concentration, fatigue, or sadness' },
+            { id: 'deception', label: 'Hiding the truth' }
+          ],
+          answer: 'multi',
+          explain: 'Lower arousal spans both pleasant states (calm warmth, soothing bedtime speech) and unpleasant states (exhaustion, sadness). Single acoustic profiles are many-to-one.',
+          simpleExplain: 'A gentle friend comforting you and someone who is super sleepy both sound soft and slow!'
+        },
+        {
+          title: 'Speaker A vs. Speaker B at the exact same -16 dB level',
+          metrics: [
+            ['Speaker A baseline', 'Usually speaks at -24 dB'],
+            ['Speaker B baseline', 'Usually speaks at -14 dB'],
+            ['Current clip level', 'Both at -16 dB'],
+            ['Absolute score trap', 'Context matters']
+          ],
+          question: 'Why does Bone et al. (2014) warn that absolute vocal arousal scores need speaker baselines?',
+          simpleQuestion: 'Why does the same volume mean something different for a soft-spoken person vs. a booming speaker?',
+          options: [
+            { id: 'baseline', label: '-16 dB is elevated energy for Speaker A, but relaxed for Speaker B' },
+            { id: 'same', label: 'Same decibels always mean the exact same emotion' },
+            { id: 'mic', label: 'Microphones automatically calibrate personality' }
+          ],
+          answer: 'baseline',
+          explain: 'Individual habits, microphone distance, and cultural speaking norms shift absolute baselines. Relative change within a speaker is far more informative than one raw number.',
+          simpleExplain: 'For a quiet speaker, talking louder than usual is a big shift. For a naturally booming speaker, that exact same volume is just normal chatting!'
+        },
+        {
+          title: 'Running on an older laptop or Raspberry Pi without a neural model',
+          metrics: [
+            ['Available compute', 'Fast local DSP only'],
+            ['Measured cues', 'RMS energy + F0 pitch'],
+            ['Valence model', 'Not loaded'],
+            ['Interface choice', 'How to label the dial']
+          ],
+          question: 'When only pitch and loudness math are running, how should the interface label its axes?',
+          simpleQuestion: 'When only simple volume and pitch math are running, what should the screen say?',
+          options: [
+            { id: 'fake', label: 'Keep calling it Valence and Arousal so it looks impressive' },
+            { id: 'truth', label: 'Switch labels honestly to Acoustic Activation and Pitch Movement' },
+            { id: 'random', label: 'Pick a random emotion word like Calm or Happy' }
+          ],
+          answer: 'truth',
+          explain: 'Truthful labeling preserves scientific trust. In the Vocal Affect Dial, selecting Reduced Acoustic Mode switches both the axis labels and marker shape to show activation and pitch variation without faking valence.',
+          simpleExplain: 'Honesty first! If we only measure energy and pitch wiggle, we label the screen Activation and Pitch Movement instead of pretending to read feelings.'
+        }
+      ];
+
+      const WALKTHROUGH = [
+        '1. High arousal is ambiguous: Excitement, surprise, and anger all raise vocal energy and pitch range.',
+        '2. Low arousal is ambiguous too: Calm warmth, thoughtful focus, and fatigue all share softer volume and slower tempo.',
+        '3. Speaker baselines differ: The same loudness or pitch range means different things across individuals, microphones, and cultural norms.',
+        '4. Honest reduced modes: When a device runs acoustic DSP without a trained affect model, Sound Lab labels its axes as Acoustic Activation and Pitch Movement, never fake valence.'
+      ];
+
+      let idx = 0, score = 0, locked = false, wtIdx = 0;
+      const sReady = document.getElementById('screen-ready');
+      const sPlay = document.getElementById('screen-play');
+      const sResult = document.getElementById('screen-result');
+      const sWt = document.getElementById('screen-walkthrough');
+
+      document.getElementById('ready-fig').innerHTML = window.SoundFigures.cuesVsLabels();
+      document.getElementById('result-fig').innerHTML = window.SoundFigures.celebrate();
+
+      function renderRound() {
+        locked = false;
+        const item = CASES[idx];
+        const simple = window.SoundLab?.isSimple();
+        document.getElementById('prog-label').textContent = `CASE ${idx + 1} OF ${CASES.length}`;
+        document.getElementById('score-label').textContent = `${score} right so far`;
+        document.getElementById('prog-fill').style.width = `${((idx + 1) / CASES.length) * 100}%`;
+        document.getElementById('case-title').textContent = item.title;
+        document.getElementById('case-question').textContent = simple ? item.simpleQuestion : item.question;
+        document.getElementById('case-bars').innerHTML = item.metrics
+          .map(([k, v]) => `<div class="mini-metric"><span>${k}</span><strong>${v}</strong></div>`)
+          .join('');
+        document.getElementById('fig-slot').innerHTML = window.SoundFigures.cuesVsLabels();
+        document.getElementById('round-feedback').hidden = true;
+        document.getElementById('round-feedback').classList.remove('is-wrong');
+
+        const slot = document.getElementById('choices-slot');
+        slot.innerHTML = '';
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.dataset.choice = opt.id;
+          btn.innerHTML = `<span>${opt.label}</span><kbd>${i + 1}</kbd>`;
+          btn.addEventListener('click', () => handleGuess(opt.id));
+          slot.appendChild(btn);
+        });
+      }
+
+      function handleGuess(choice) {
+        if (locked) return;
+        locked = true;
+        const item = CASES[idx];
+        const right = choice === item.answer;
+        if (right) score++;
+        document.getElementById('score-label').textContent = `${score} right so far`;
+
+        document.querySelectorAll('#choices-slot .choice-btn').forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.choice === item.answer) b.classList.add('is-correct');
+          else if (b.dataset.choice === choice && !right) b.classList.add('is-wrong');
+        });
+
+        const fb = document.getElementById('round-feedback');
+        fb.hidden = false;
+        fb.classList.toggle('is-wrong', !right);
+        document.getElementById('fb-title').textContent = right
+          ? 'Exactly right.'
+          : 'Not quite: look closely at what acoustics alone can prove.';
+        document.getElementById('fb-body').textContent = window.SoundLab?.isSimple() ? item.simpleExplain : item.explain;
+        document.getElementById('btn-next').textContent = idx + 1 < CASES.length ? 'Next case \u2192' : 'See your summary \u2192';
+        window.SoundLab?.announce(document.getElementById('fb-title').textContent);
+      }
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        idx = 0; score = 0;
+        sReady.hidden = true; sWt.hidden = true; sResult.hidden = true; sPlay.hidden = false;
+        renderRound();
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        if (idx + 1 < CASES.length) {
+          idx++;
+          renderRound();
+        } else {
+          sPlay.hidden = true;
+          sResult.hidden = false;
+          document.getElementById('stat-score').textContent = `${score} / ${CASES.length}`;
+          document.getElementById('result-headline').textContent = `You spotted ${score} of ${CASES.length} interpretation guardrails.`;
+          document.getElementById('result-copy').textContent = 'Acoustic prosody carries rich activation cues, while valence and internal feelings remain far harder and context-dependent. Try flipping between Reduced Acoustic Mode and Live Browser Model on the Vocal Affect Dial to feel the difference.';
+        }
+      });
+
+      document.getElementById('btn-walkthrough').addEventListener('click', () => {
+        wtIdx = 0; sReady.hidden = true; sWt.hidden = false;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+        document.getElementById('wt-title').focus();
+      });
+      document.getElementById('wt-next').addEventListener('click', () => {
+        wtIdx = (wtIdx + 1) % WALKTHROUGH.length;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+      });
+      document.getElementById('wt-back').addEventListener('click', () => {
+        sWt.hidden = true; sReady.hidden = false;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (sPlay.hidden) return;
+        const idxKey = Number(e.key) - 1;
+        if (idxKey >= 0 && idxKey < CASES[idx].options.length) {
+          handleGuess(CASES[idx].options[idxKey].id);
+        } else if (e.key === 'Enter' && locked) {
+          document.getElementById('btn-next').click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
