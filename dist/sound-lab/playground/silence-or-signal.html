@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_soundlab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f8f4ee">
+  <meta name="description" content="Decide when a vocal affect model should plot an estimate and when silence, clipping, or weak audio should trigger a no-estimate state. A 1-minute Sound Lab demo.">
+  <title>Silence or signal? · Sound Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Silence or signal? · Sound Lab | Research4Humans">
+  <meta property="og:description" content="Decide when a vocal affect model should plot an estimate and when silence, clipping, or weak audio should trigger a no-estimate state. A 1-minute Sound Lab demo.">
+  <meta property="og:url" content="https://research4humans.com/sound-lab/playground/silence-or-signal.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Silence or signal? · Sound Lab | Research4Humans">
+  <meta name="twitter:description" content="Decide when a vocal affect model should plot an estimate and when silence, clipping, or weak audio should trigger a no-estimate state. A 1-minute Sound Lab demo.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="stylesheet" href="assets/sound-lab.css">
+  <script defer src="assets/sound-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos" aria-current="page">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="Sound Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>Sound Lab <span class="lab-brand-sub">Vocal Affect &amp; Prosody Playground</span></span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="experiment-shell">
+    <a class="back-link" href="index.html#demos">&larr; All Sound Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow">03 / SIGNAL QUALITY / SOUND LAB</p>
+        <h1 id="demo-title" tabindex="-1">Silence or <em>signal?</em></h1>
+        <p class="experiment-lede" data-simple="Should the affect dial show a moving dot for this 2-second sound window, or hold back with No Estimate?">
+          Play the role of the signal-quality gate: inspect 6 two-second audio windows and decide when to emit an estimate versus when to refuse.
+        </p>
+      </div>
+      <span class="experiment-duration">6 quick windows · about 1 minute</span>
+    </div>
+
+    <article class="demo-panel" aria-labelledby="demo-title">
+      <div class="task-screen">
+        <div class="task-ready" id="screen-ready">
+          <div class="ready-figure" id="ready-fig"></div>
+          <div>
+            <h2 data-simple="Know when to stop guessing.">Never invent an emotion from silence.</h2>
+            <p data-simple="A careless voice tool will happily label dead air or harsh static as Neutral or Angry. Inspect 6 short sound windows and decide whether to show an estimate or show No Estimate. Flip on the meter hint anytime.">
+              A naive audio classifier will gladly score empty silence or clipped distortion as "neutral" or "angry." Inspect 6 two-second audio windows and decide whether the signal gate should pass them or emit a truthful no-estimate state.
+            </p>
+            <div class="task-ready-actions">
+              <button class="btn-primary" id="btn-start" type="button">Start the 6 windows <span aria-hidden="true">&rarr;</span></button>
+              <button class="btn-secondary" id="btn-walkthrough" type="button">Read non-scored walkthrough</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-play" hidden>
+          <div class="task-progress-row" role="status" aria-live="polite" aria-atomic="true">
+            <span id="prog-label">WINDOW 1 OF 6</span>
+            <span id="score-label">0 right so far</span>
+          </div>
+          <div class="progress-track"><span class="progress-fill" id="prog-fill"></span></div>
+
+          <div class="stage-card">
+            <div class="stage-split">
+              <div>
+                <div id="wave-slot"></div>
+                <p class="stage-caption" id="clue-text"></p>
+              </div>
+              <div id="fig-slot"></div>
+            </div>
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <button class="tiny-btn" id="btn-hint" type="button" aria-pressed="false" data-simple="Peek at meter numbers (hint)">Show RMS / VAD / Clipping meter</button>
+              <span id="meter-hint-text" style="font-family:var(--mono);font-size:12px;color:var(--accent);" hidden></span>
+            </div>
+          </div>
+
+          <div class="choice-grid" role="group" aria-label="Decide signal gate action">
+            <button class="choice-btn" type="button" data-choice="usable"><span>Emit estimate</span><kbd>1</kbd></button>
+            <button class="choice-btn" type="button" data-choice="reject"><span>No estimate (gate)</span><kbd>2</kbd></button>
+          </div>
+          <p class="task-hint">Keyboard works too: press 1 to Emit estimate, 2 for No estimate, then Enter for next window.</p>
+
+          <div class="round-feedback" id="round-feedback" hidden aria-live="polite">
+            <div>
+              <strong id="fb-title"></strong>
+              <p id="fb-body"></p>
+            </div>
+            <button class="btn-primary" id="btn-next" type="button">Next window &rarr;</button>
+          </div>
+        </div>
+
+        <div id="screen-result" hidden aria-live="polite">
+          <div class="result-box">
+            <div class="ready-figure" id="result-fig"></div>
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h2 class="result-score" id="result-headline"></h2>
+              <p class="result-summary" id="result-copy"></p>
+              <div class="stat-row">
+                <div class="stat-chip"><span>Gate accuracy</span><strong id="stat-score"></strong></div>
+                <div class="stat-chip"><span>Meter hints used</span><strong id="stat-hints"></strong></div>
+              </div>
+              <div class="task-ready-actions">
+                <a class="btn-coral" href="affect-dial.html?clip=silence-gate-check">Test the Silence-Check clip live &rarr;</a>
+                <a class="btn-secondary" href="cues-vs-labels.html">Next demo: Cues vs. labels &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="learning-alternative" id="screen-walkthrough" aria-labelledby="wt-title" hidden>
+          <h3 id="wt-title" tabindex="-1">Non-scored text walkthrough</h3>
+          <p>Read through the four signal-quality states used by the Vocal Affect Dial.</p>
+          <div class="learning-example" id="wt-card" role="status" aria-live="polite"></div>
+          <div class="task-ready-actions">
+            <button class="btn-primary" id="wt-next" type="button">Next rule</button>
+            <button class="btn-secondary" id="wt-back" type="button">Back to start</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="demo-method" data-simple="What's happening? Before the Vocal Affect Dial draws a point, a fast math check measures loudness, speech activity, and clipping distortion. If the window is mostly quiet or squashed flat, the marker fades out cleanly instead of faking a mood.">
+        <strong>What’s happening?</strong> Every 2-second window in the Vocal Affect Dial passes through a deterministic signal-quality gate (RMS level, active speech ratio, and hard-clipping ratio). Silence, weak murmur, and clipped distortion emit a truthful no-estimate state rather than carrying forward a stale marker or labeling quiet air as "neutral."
+      </p>
+    </article>
+
+    <p class="experiment-note">* Educational learning demo. Runs completely inside your browser with zero data collection.</p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="same-words.html">&larr; Back: Same words, different weight</a>
+      <a class="experiment-next" href="cues-vs-labels.html">Next: Acoustic cues vs. emotion labels &rarr;</a>
+    </div>
+  </main>
+
+  <section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+    <div class="r4-signup-inner">
+      <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+      <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+      <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+      <div class="r4-signup-actions">
+        <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+        <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+      </div>
+      <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+    </div>
+  </section>
+
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>Sound Lab</strong> · Browser-local audio demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <a class="easter-egg-link" href="affect-dial.html?clip=silence-gate-check">Try the live silence-gate clip &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const CASES = [
+        {
+          kind: 'silence', answer: 'reject', fig: 'silenceGate',
+          meter: 'RMS -58.4 dB · Speech activity 2% · Clipping 0.0%',
+          clue: 'Nearly flat line across the entire 2-second window during a long pause between sentences.',
+          simpleClue: 'Almost a completely flat line for 2 full seconds while nobody is talking.',
+          explain: 'Silence must produce a no-estimate state. Labeling empty air as "neutral" or freezing the previous dot misleads viewers into thinking speech is still being analyzed.',
+          simpleExplain: 'Nobody is talking here! The dial should fade out and say No Estimate instead of guessing.'
+        },
+        {
+          kind: 'steady', answer: 'usable', fig: 'listeningHeadphones',
+          meter: 'RMS -18.2 dB · Speech activity 76% · Clipping 0.0%',
+          clue: 'Clean, well-formed voiced syllable bursts filling most of the 2-second window with plenty of headroom.',
+          simpleClue: 'Clear, bouncy voice ripples filling the window cleanly without hitting the top or bottom.',
+          explain: 'Clean voiced speech with strong signal-to-noise ratio and zero clipping passes the gate and produces a live estimate.',
+          simpleExplain: 'Loud and clear speech! The gate lets this window through to update the dial.'
+        },
+        {
+          kind: 'clipping', answer: 'reject', fig: 'clippedStatic',
+          meter: 'RMS -4.1 dB · Speech activity 91% · Clipping 14.8%',
+          clue: 'Peaks slam repeatedly into the ceiling and floor, flattening the tops of the waveform into square blocks.',
+          simpleClue: 'The wave gets squashed totally flat at the top and bottom from distorted microphone clipping.',
+          explain: 'Hard clipping adds artificial harsh high-frequency harmonics that trick speech models into false high-arousal or angry predictions. The gate blocks clipped windows.',
+          simpleExplain: 'Squashed, buzzing distortion tricks voice models into thinking someone is shouting angrily. Better to show No Estimate!'
+        },
+        {
+          kind: 'weak', answer: 'reject', fig: 'silenceGate',
+          meter: 'RMS -39.5 dB · Speech activity 11% · Clipping 0.0%',
+          clue: 'Only one tiny distant puff at the edge of the window; over 85% of the frame is room floor.',
+          simpleClue: 'Just one tiny whisper at the very edge, and the rest is quiet background.',
+          explain: 'With speech activity below the 25% usability threshold, a 2-second window does not contain enough voice evidence for a stable estimate.',
+          simpleExplain: 'Too faint and too brief! Without enough voice in the window, the gate holds back.'
+        },
+        {
+          kind: 'arc', answer: 'usable', fig: 'sameWords',
+          meter: 'RMS -15.6 dB · Speech activity 82% · Clipping 0.0%',
+          clue: 'Two crisp spoken phrases with natural dynamic growth from left to right and intact waveform peaks.',
+          simpleClue: 'Two clear phrases that grow livelier from left to right without any distortion.',
+          explain: 'Dynamic growth with intact peaks is exactly the kind of audible prosodic change the Vocal Affect Dial is built to track.',
+          simpleExplain: 'Great signal! The voice grows brighter cleanly, so the dial can track its movement.'
+        },
+        {
+          kind: 'hum', answer: 'reject', fig: 'silenceGate',
+          meter: 'RMS -31.8 dB · Speech activity 8% · Clipping 0.0% (unvoiced 60 Hz hum)',
+          clue: 'A faint, monotonous background fan hum with no syllabic modulation or voiced pitch contour.',
+          simpleClue: 'A tiny steady buzz like a room fan, with no real speaking rhythm.',
+          explain: 'Steady unvoiced background hum lacks syllabic energy modulation. Gating it out prevents room noise from drifting the marker across the map.',
+          simpleExplain: 'That is just steady room hum, not a voice. The gate refuses to turn fan noise into a mood.'
+        }
+      ];
+
+      const WALKTHROUGH = [
+        '1. Usable speech: Clear syllabic bursts, healthy RMS level, active speech ratio >= 25%, and no hard clipping. The dial updates smoothly.',
+        '2. Silence: When RMS drops below threshold or speech activity falls under 14%, the live marker clears and displays "Silence: no estimate."',
+        '3. Low signal: Faint or barely-present speech (under 25% speech activity) displays "Low signal: no estimate" rather than guessing.',
+        '4. Clipping: When samples slam into full scale (>3% clipped samples), artificial distortion corrupts vocal cues, so the gate emits "Clipping: no estimate."'
+      ];
+
+      function renderWaveSvg(kind) {
+        const pts = [];
+        const N = 130;
+        for (let i = 0; i < N; i++) {
+          const t = i / (N - 1);
+          let y = 0;
+          if (kind === 'silence') {
+            y = Math.sin(t * 70) * 0.025;
+          } else if (kind === 'steady') {
+            const env = Math.pow(Math.sin(t * Math.PI * 4), 2) * 0.62 + 0.12;
+            y = Math.sin(t * 95) * env;
+          } else if (kind === 'clipping') {
+            const raw = Math.sin(t * 82) * 1.9 + Math.sin(t * 140) * 0.7;
+            y = Math.max(-0.96, Math.min(0.96, raw));
+          } else if (kind === 'weak') {
+            const bump = Math.exp(-Math.pow((t - 0.14) / 0.05, 2)) * 0.28;
+            y = Math.sin(t * 88) * bump + Math.sin(t * 60) * 0.02;
+          } else if (kind === 'arc') {
+            const ramp = 0.22 + 0.62 * t;
+            const syll = Math.abs(Math.sin(t * Math.PI * 5));
+            y = Math.sin(t * 105) * ramp * syll;
+          } else {
+            y = Math.sin(t * 42) * 0.10;
+          }
+          const x = 16 + t * 448;
+          const py = 66 - y * 44;
+          pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${py.toFixed(1)}`);
+        }
+        const stroke = kind === 'clipping' ? 'var(--coral)' : 'var(--fig-wave-main)';
+        return `<svg viewBox="0 0 480 132" role="img" aria-label="2-second audio window waveform showing ${kind} pattern" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:12px;background:var(--surface);border:1px solid var(--rule);">
+          <line x1="16" y1="22" x2="464" y2="22" stroke="var(--coral)" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+          <line x1="16" y1="66" x2="464" y2="66" stroke="var(--fig-wave-grid)" stroke-width="1.2"/>
+          <line x1="16" y1="110" x2="464" y2="110" stroke="var(--coral)" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+          <text x="16" y="15" fill="var(--muted)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">2.0 s ROLLING AUDIO WINDOW</text>
+          <text x="464" y="15" text-anchor="end" fill="var(--muted)" font-size="10" font-family="ui-monospace, monospace">CLIP CEILING</text>
+          <path d="${pts.join(' ')}" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      let idx = 0, score = 0, hints = 0, locked = false, wtIdx = 0;
+      const sReady = document.getElementById('screen-ready');
+      const sPlay = document.getElementById('screen-play');
+      const sResult = document.getElementById('screen-result');
+      const sWt = document.getElementById('screen-walkthrough');
+      const choiceBtns = [...document.querySelectorAll('.choice-btn')];
+      const hintBtn = document.getElementById('btn-hint');
+      const hintText = document.getElementById('meter-hint-text');
+
+      document.getElementById('ready-fig').innerHTML = window.SoundFigures.silenceGate();
+      document.getElementById('result-fig').innerHTML = window.SoundFigures.celebrate();
+
+      function renderRound() {
+        locked = false;
+        const item = CASES[idx];
+        const simple = window.SoundLab?.isSimple();
+        document.getElementById('prog-label').textContent = `WINDOW ${idx + 1} OF ${CASES.length}`;
+        document.getElementById('score-label').textContent = `${score} right so far`;
+        document.getElementById('prog-fill').style.width = `${((idx + 1) / CASES.length) * 100}%`;
+        document.getElementById('wave-slot').innerHTML = renderWaveSvg(item.kind);
+        document.getElementById('clue-text').textContent = simple ? item.simpleClue : item.clue;
+        document.getElementById('fig-slot').innerHTML = window.SoundFigures.listeningHeadphones();
+        hintBtn.setAttribute('aria-pressed', 'false');
+        hintText.hidden = true;
+        hintText.textContent = item.meter;
+        document.getElementById('round-feedback').hidden = true;
+        document.getElementById('round-feedback').classList.remove('is-wrong');
+        choiceBtns.forEach((b) => { b.disabled = false; b.classList.remove('is-correct', 'is-wrong'); });
+      }
+
+      hintBtn.addEventListener('click', () => {
+        const next = hintBtn.getAttribute('aria-pressed') !== 'true';
+        hintBtn.setAttribute('aria-pressed', String(next));
+        hintText.hidden = !next;
+        if (next) hints++;
+      });
+
+      function handleGuess(choice) {
+        if (locked) return;
+        locked = true;
+        const item = CASES[idx];
+        const right = choice === item.answer;
+        if (right) score++;
+        document.getElementById('score-label').textContent = `${score} right so far`;
+
+        choiceBtns.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.choice === item.answer) b.classList.add('is-correct');
+          else if (b.dataset.choice === choice && !right) b.classList.add('is-wrong');
+        });
+
+        hintText.hidden = false;
+        const fb = document.getElementById('round-feedback');
+        fb.hidden = false;
+        fb.classList.toggle('is-wrong', !right);
+        document.getElementById('fb-title').textContent = right
+          ? (item.answer === 'usable' ? 'Spot on: emit a live estimate.' : 'Spot on: gate it as No Estimate.')
+          : (item.answer === 'usable' ? 'Actually usable: clear voiced speech.' : 'Careful: this window should be gated as No Estimate.');
+        document.getElementById('fb-body').textContent = window.SoundLab?.isSimple() ? item.simpleExplain : item.explain;
+        document.getElementById('fig-slot').innerHTML = window.SoundFigures[item.fig]();
+        document.getElementById('btn-next').textContent = idx + 1 < CASES.length ? 'Next window \u2192' : 'See your summary \u2192';
+        window.SoundLab?.announce(document.getElementById('fb-title').textContent);
+      }
+
+      choiceBtns.forEach((b) => b.addEventListener('click', () => handleGuess(b.dataset.choice)));
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        idx = 0; score = 0; hints = 0;
+        sReady.hidden = true; sWt.hidden = true; sResult.hidden = true; sPlay.hidden = false;
+        renderRound();
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        if (idx + 1 < CASES.length) {
+          idx++;
+          renderRound();
+        } else {
+          sPlay.hidden = true;
+          sResult.hidden = false;
+          document.getElementById('stat-score').textContent = `${score} / ${CASES.length}`;
+          document.getElementById('stat-hints').textContent = String(hints);
+          document.getElementById('result-headline').textContent = `You gated ${score} of ${CASES.length} windows accurately.`;
+          document.getElementById('result-copy').textContent = 'Honest signal gates are what keep a vocal-affect display from turning quiet gaps, fan hum, or mic clipping into false emotion claims.';
+        }
+      });
+
+      document.getElementById('btn-walkthrough').addEventListener('click', () => {
+        wtIdx = 0; sReady.hidden = true; sWt.hidden = false;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+        document.getElementById('wt-title').focus();
+      });
+      document.getElementById('wt-next').addEventListener('click', () => {
+        wtIdx = (wtIdx + 1) % WALKTHROUGH.length;
+        document.getElementById('wt-card').textContent = WALKTHROUGH[wtIdx];
+      });
+      document.getElementById('wt-back').addEventListener('click', () => {
+        sWt.hidden = true; sReady.hidden = false;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (sPlay.hidden) return;
+        if (e.key === '1') handleGuess('usable');
+        else if (e.key === '2') handleGuess('reject');
+        else if (e.key === 'Enter' && locked) document.getElementById('btn-next').click();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_soundlab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f8f4ee">
+  <meta name="description" content="Explore the Vocal Affect Dial: watch how an audio-only speech model tracks shifting vocal expression across a 2D valence-arousal map, locally in your browser.">
+  <title>Vocal Affect Dial · Sound Lab | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Vocal Affect Dial · Sound Lab | Research4Humans">
+  <meta property="og:description" content="Explore the Vocal Affect Dial: watch how an audio-only speech model tracks shifting vocal expression across a 2D valence-arousal map, locally in your browser.">
+  <meta property="og:url" content="https://research4humans.com/sound-lab/playground/affect-dial.html">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vocal Affect Dial · Sound Lab | Research4Humans">
+  <meta name="twitter:description" content="Explore the Vocal Affect Dial: watch how an audio-only speech model tracks shifting vocal expression across a 2D valence-arousal map, locally in your browser.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="stylesheet" href="assets/sound-lab.css">
+  <script defer src="assets/sound-lab.js"></script>
+  <script type="module" src="assets/affect-dial-app.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos" aria-current="page">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="Sound Lab tools">
+    <a class="lab-brand" href="index.html">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>
+        Sound Lab
+        <span class="lab-brand-sub">Vocal Affect &amp; Prosody Playground</span>
+      </span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="dial-shell">
+    <a class="back-link" href="index.html#demos">&larr; All Sound Lab demos</a>
+
+    <div class="experiment-intro">
+      <div>
+        <p class="eyebrow" data-simple="01 / MAIN PLAYGROUND / SOUND LAB">01 / FLAGSHIP EXHIBIT / VOCAL AFFECT DIAL</p>
+        <h1 id="dial-title" tabindex="-1">Vocal Affect <em>Dial</em></h1>
+        <p class="experiment-lede" data-simple="Press play on a short voice clip and watch one moving dot trace how a computer hears vocal energy and tone shift over time. Everything stays right inside your browser.">
+          Choose a cleared speech clip or test a local audio file to watch how an audio-only speech model tracks shifting vocal expression across two dimensions over time.
+        </p>
+      </div>
+      <span class="experiment-duration">Browser-only · No mic · No upload</span>
+    </div>
+
+    <!-- Persistent plain-language caveat (Spec UX-04) -->
+    <div class="framing-banner" role="note" aria-label="Interpretation limits">
+      <span class="framing-banner-mark" aria-hidden="true">!</span>
+      <p data-simple="Important note: This moving dot is only a computer guess about how a voice sounds out loud. It cannot read anyone's real feelings, honesty, or mental health.">
+        <strong>Interpretation limit:</strong> This is a model estimate of audible vocal expression, not a reading of someone's actual feelings, intention, personality, or mental health.
+      </p>
+    </div>
+
+    <div class="dial-workspace">
+      <!-- Left Column: Preloaded Clip Bank + V2 Local File Drop-in -->
+      <aside class="dial-sidebar" aria-label="Audio sources">
+        <div>
+          <h2 class="sidebar-section-title" data-simple="Preloaded voice clips">Cleared Clip Bank</h2>
+          <ul class="clip-list" id="clip-list" role="list">
+            <li><p class="clip-item-sub">Loading cleared speech clips...</p></li>
+          </ul>
+        </div>
+
+        <div class="local-file-box" id="local-file-zone">
+          <h2 class="sidebar-section-title" data-simple="Try your own audio file (stays on your device)">Local Audio File (V2 · Local Only)</h2>
+          <p data-simple="Pick or drop an audio file up to 5 minutes and 300 MB. It never leaves your device, is never saved, and turns off as soon as you clear it.">
+            Select or drop one local audio file (up to 5:00 and 300 MB). Decoded in a bounded browser buffer with zero network upload or saved history.
+          </p>
+          <div class="local-file-actions">
+            <label class="tiny-btn" for="local-file-input">Choose audio file</label>
+            <input class="sr-only" id="local-file-input" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.webm">
+            <button class="tiny-btn" id="clear-local-btn" type="button" hidden>Remove file</button>
+          </div>
+          <div class="file-active-meta" id="local-file-meta" hidden></div>
+          <div class="file-error" id="local-file-error" role="alert" hidden></div>
+        </div>
+      </aside>
+
+      <!-- Main Stage: Mode bar, 2D Dial, Live Readouts, Playback Deck -->
+      <section class="dial-main-card" aria-label="Vocal Affect Dial stage">
+        <div class="mode-bar">
+          <div class="mode-segmented" role="group" aria-label="Analysis mode">
+            <button class="mode-seg-btn" type="button" data-analysis-mode="sample-trace" aria-pressed="true" data-simple="Sample trace (instant)">Sample trace</button>
+            <button class="mode-seg-btn" type="button" data-analysis-mode="reduced-acoustic" aria-pressed="false" data-simple="Acoustic only (instant)">Reduced acoustic</button>
+            <button class="mode-seg-btn" type="button" data-analysis-mode="live-model" aria-pressed="false" data-simple="Live AI model (in browser)">Live browser model</button>
+          </div>
+
+          <div class="signal-badge" id="signal-badge" data-state="ready" role="status" aria-live="polite">
+            <svg class="signal-badge-shape" id="signal-shape" viewBox="0 0 12 12" aria-hidden="true">
+              <circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span id="signal-badge-text">Ready</span>
+          </div>
+        </div>
+
+        <div class="truth-strip" id="truth-strip">
+          <span id="truth-label"><strong>Mode:</strong> Sample playback illustration (precomputed from Wav2Vec2 ONNX on cleared clips; zero download).</span>
+          <button class="tiny-btn" id="cadence-toggle" type="button" aria-pressed="false" title="Slower 1 Hz update rate for older laptops or Raspberry Pi">1 Hz reduced cadence</button>
+        </div>
+
+        <div class="model-progress-row" id="model-progress-row" hidden>
+          <span id="model-progress-text">Preparing in-browser model...</span>
+          <progress id="model-progress-bar" max="100" value="0" aria-label="Model download progress"></progress>
+        </div>
+
+        <div class="dial-visual-grid">
+          <figure style="margin:0;">
+            <div class="dial-canvas-wrap">
+              <canvas id="dial-canvas" role="img" aria-label="Two-axis vocal affect map showing current position and fading history trail"></canvas>
+            </div>
+            <figcaption class="sr-only" id="dial-sr-caption">
+              Two-axis vocal affect map. Press play to hear the clip and track the live estimate.
+            </figcaption>
+          </figure>
+
+          <div class="dial-readout-panel">
+            <div class="readout-card">
+              <h3 id="readout-heading">Current Window Estimate</h3>
+              <p style="margin:0 0 10px;">
+                <span class="quadrant-pill" id="quadrant-pill">Waiting for playback</span>
+              </p>
+
+              <div class="axis-meter">
+                <div class="axis-meter-head">
+                  <span id="axis-x-label">Valence (unpleasant to pleasant)</span>
+                  <span class="axis-meter-val" id="axis-x-val">--</span>
+                </div>
+                <div class="meter-bar" aria-hidden="true">
+                  <span class="meter-bar-mid"></span>
+                  <span class="meter-bar-fill" id="axis-x-bar" style="left:50%;width:0%;"></span>
+                </div>
+              </div>
+
+              <div class="axis-meter">
+                <div class="axis-meter-head">
+                  <span id="axis-y-label">Arousal (lower to higher)</span>
+                  <span class="axis-meter-val" id="axis-y-val">--</span>
+                </div>
+                <div class="meter-bar" aria-hidden="true">
+                  <span class="meter-bar-mid"></span>
+                  <span class="meter-bar-fill is-coral" id="axis-y-bar" style="left:50%;width:0%;"></span>
+                </div>
+              </div>
+
+              <p class="stage-caption" id="window-time-note" style="font-size:12.5px;margin-top:10px;">
+                Rolling window: ~2.0 s, hop 0.5 s.
+              </p>
+            </div>
+
+            <div class="readout-card">
+              <h3>Signal Quality &amp; Runtime</h3>
+              <div class="mini-metrics-grid">
+                <div class="mini-metric"><span>Level (RMS)</span><strong id="metric-rms">--</strong></div>
+                <div class="mini-metric"><span>Speech activity</span><strong id="metric-vad">--</strong></div>
+                <div class="mini-metric"><span>Pitch (F0)</span><strong id="metric-f0">--</strong></div>
+                <div class="mini-metric"><span>Compute path</span><strong id="metric-provider">Precomputed</strong></div>
+              </div>
+              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+                <span id="metric-classes" style="font-size:12px;color:var(--muted);">Top classes: press Play</span>
+                <button class="tiny-btn" id="clear-trail-btn" type="button">Clear trail</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Playback Deck -->
+        <div class="playback-deck" aria-label="Audio playback controls">
+          <div class="playback-row">
+            <button class="play-btn" id="btn-play" type="button">
+              <span aria-hidden="true" id="play-icon">&#9654;</span>
+              <span id="play-label">Play</span>
+            </button>
+            <button class="tiny-btn" id="btn-replay" type="button">Replay</button>
+
+            <div class="waveform-box">
+              <canvas class="waveform-canvas" id="waveform-canvas" aria-hidden="true"></canvas>
+              <label class="sr-only" for="scrubber">Playback position</label>
+              <input class="r4-slider" id="scrubber" type="range" min="0" max="100" step="0.05" value="0" aria-valuetext="0:00 of 0:00">
+              <div class="time-row">
+                <span id="time-current">0:00</span>
+                <span id="active-clip-name">Select a clip</span>
+                <span id="time-total">0:00</span>
+              </div>
+            </div>
+
+            <div class="volume-wrap">
+              <label for="volume-slider">Vol</label>
+              <input class="r4-slider" id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.9" aria-valuetext="90 percent">
+            </div>
+          </div>
+          <audio id="audio-el" preload="metadata" crossorigin="anonymous"></audio>
+        </div>
+      </section>
+    </div>
+
+    <!-- Transcript, Provenance, Model Card & Hardware Matrix -->
+    <div class="info-grid">
+      <section class="info-card" aria-labelledby="clip-details-title">
+        <h2 id="clip-details-title">Active Clip Transcript &amp; Provenance</h2>
+        <p id="clip-delivery-note">Select a clip from the bank to view its transcript, license, and measured acoustic summary.</p>
+        <details class="refs-details" open>
+          <summary>Verbatim transcript &amp; accessible coordinate log</summary>
+          <p id="clip-transcript" style="margin-top:10px;font-style:italic;"></p>
+          <p id="clip-provenance" style="font-family:var(--mono);font-size:12px;color:var(--muted);"></p>
+          <div style="max-height:190px;overflow:auto;margin-top:8px;">
+            <table class="data-table">
+              <caption>Accessible timeline summary of current clip windows</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Valence / Pitch</th>
+                  <th scope="col">Arousal / Act.</th>
+                </tr>
+              </thead>
+              <tbody id="accessible-trace-body">
+                <tr><td colspan="4">Loading clip trace...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="info-card" aria-labelledby="model-card-title">
+        <h2 id="model-card-title">Model Provenance &amp; Hardware Inclusion</h2>
+        <p data-simple="Every mode tells you honestly what it is computing: precomputed sample traces, instant acoustic volume and pitch math, or a real open-source neural speech model running locally in a background browser worker.">
+          This playground uses <code>onnx-community/Speech-Emotion-Classification-ONNX</code> (Apache-2.0, audio-only 16 kHz Wav2Vec2) projected onto a provisional 2D circumplex. No audio or filenames leave your browser.
+        </p>
+        <details class="refs-details">
+          <summary>Model contract, circumplex anchors &amp; benchmark</summary>
+          <div id="model-card-details" style="margin-top:10px;font-size:13.5px;color:var(--ink-soft);"></div>
+        </details>
+        <details class="refs-details">
+          <summary>Device tiers (Desktop, Older Laptop, Raspberry Pi, ESP32-S3)</summary>
+          <table class="data-table">
+            <caption>Truthful reduced modes across hardware tiers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tier</th>
+                <th scope="col">Recommended Mode</th>
+                <th scope="col">Honest Label</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Desktop / Laptop</strong></td>
+                <td>Live browser model (WebGPU or WASM) + local file up to 5:00 / 300 MB</td>
+                <td>Model-estimated vocal expression</td>
+              </tr>
+              <tr>
+                <td><strong>Older CPU Laptop</strong></td>
+                <td>Live WASM at 1 Hz cadence or Reduced acoustic mode</td>
+                <td>Discloses slower cadence or acoustic-only proxy</td>
+              </tr>
+              <tr>
+                <td><strong>Raspberry Pi 5</strong></td>
+                <td>Preloaded clips with Sample trace or Reduced acoustic DSP</td>
+                <td>Sample playback illustration or acoustic variation</td>
+              </tr>
+              <tr>
+                <td><strong>ESP32-S3 / MCU</strong></td>
+                <td>Separate edge VAD / acoustic front-end (not a browser SER host)</td>
+                <td>Speech activity / acoustic feature only</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+
+    <p class="experiment-note">
+      * Privacy note: Zero microphone capture, zero audio uploads, zero visitor-response storage, and zero behavioral analytics. Local audio file handles are cleared when removed or when you leave the page.
+    </p>
+
+    <div class="experiment-nav-row">
+      <a class="experiment-next" href="index.html#demos">&larr; All Sound Lab demos</a>
+      <a class="experiment-next" href="same-words.html">Next: Same words, different weight &rarr;</a>
+    </div>
+  </main>
+
+  <section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+    <div class="r4-signup-inner">
+      <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+      <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+      <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+      <div class="r4-signup-actions">
+        <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+        <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+      </div>
+      <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+    </div>
+  </section>
+
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>Sound Lab</strong> · Vocal Affect Dial Playground · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <span class="footer-links">
+        <a href="affect-dial.html" aria-current="page">Vocal Affect Dial</a>
+        <a href="same-words.html">Same words</a>
+        <a href="silence-or-signal.html">Silence or signal?</a>
+        <a href="cues-vs-labels.html">Cues vs. labels</a>
+      </span>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+  <p class="sr-only" id="app-alert" role="alert" aria-atomic="true"></p>
+</body>
+</html>

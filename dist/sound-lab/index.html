@@ -44,6 +44,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="./index.html" aria-current="page">Sound-Lab</a>
+        <a href="/sound-lab/playground/">Playground</a>
         <a href="/speechbench/lab/">SpeechBench</a>
         <a href="/signal-show/">Signal Show</a>
         <a href="/motion-trace-lab/">Motion-Trace Lab</a>
@@ -79,8 +80,9 @@
             Sound-Lab is the audio and speech research hub for Research4Humans. It brings together acoustic perception studies, machine-mediation benchmarks, and cultural-dialogue inquiries grounded in directly measured physical signals and transparent human evaluation protocols.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/speechbench/lab/" data-eli5="Open SpeechBench (Sound &amp; AI Tests)">Explore SpeechBench</a>
-            <a class="btn btn-accent" href="/signal-show/" data-eli5="Try Signal Show (Voice &amp; Trust)">Explore Signal Show Inquiry</a>
+            <a class="btn btn-primary" href="/sound-lab/playground/" data-eli5="Play with the Vocal Affect Dial">Open Sound Lab Playground</a>
+            <a class="btn btn-accent" href="/speechbench/lab/" data-eli5="Open SpeechBench (Sound &amp; AI Tests)">Explore SpeechBench</a>
+            <a class="btn btn-secondary" href="/signal-show/" data-eli5="Try Signal Show (Voice &amp; Trust)">Signal Show Inquiry</a>
             <a class="btn btn-secondary" href="#protocol" data-eli5="Our Safety Rules">Stimulus Protocol</a>
           </div>
         </div>
@@ -219,6 +221,50 @@
         </div>
 
         <div class="module-stack">
+          <article class="module-entry featured" id="sound-lab-playground-card">
+            <div class="module-art teal" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="84" height="84">
+                <circle cx="42" cy="42" r="32" fill="#faf6f0" stroke="#136870" stroke-width="2.2"/>
+                <line x1="14" y1="42" x2="70" y2="42" stroke="#b8a99a" stroke-width="1.5"/>
+                <line x1="42" y1="14" x2="42" y2="70" stroke="#b8a99a" stroke-width="1.5"/>
+                <path d="M 28 52 Q 40 46 54 28" fill="none" stroke="#be3d24" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="54" cy="28" r="6" fill="#be3d24" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="module-top">
+                <span class="status-chip">Interactive Playground</span>
+                <span class="status-chip">Browser-Local ONNX &amp; DSP</span>
+              </div>
+              <h3 data-eli5="Sound Lab Playground: Vocal Affect Dial and 3 Quick Stick-Figure Games">Sound Lab Playground: Vocal Affect Dial &amp; Stick-Figure Demos</h3>
+              <p class="module-rq" data-eli5="Big question: Can a live moving dot help you see how a computer hears vocal energy and tone shift over time, without pretending to read someone's real feelings?">
+                Design question: Can a transparent two-axis visualization help visitors notice how an audio-only speech model tracks shifting vocal expression across a clip while staying honest about silence gates and interpretation limits?
+              </p>
+              <p class="module-desc" data-eli5="Play 6 cleared voice clips or drop in your own local audio file (stays right on your device!), switch between instant acoustic math and a live browser AI model, and try three 1-minute stick-figure games.">
+                Features the flagship 2D Valence-Arousal Vocal Affect Dial (with precomputed sample traces, instant acoustic-only reduced mode, on-demand Web Worker Wav2Vec2 ONNX inference, and local-only file support up to 5 min / 300 MB) plus three 1-minute stick-figure demos.
+              </p>
+              <div class="module-links">
+                <a class="btn btn-primary" href="/sound-lab/playground/" data-eli5="Open Sound Lab Playground">Open Sound Lab Playground</a>
+                <a class="btn btn-secondary" href="/sound-lab/playground/affect-dial.html" data-eli5="Jump straight to the Vocal Affect Dial">Launch Vocal Affect Dial</a>
+              </div>
+            </div>
+            <div class="module-meta-col">
+              <div class="meta-block">
+                <h4 data-eli5="What’s inside">Interactive exhibits</h4>
+                <ul>
+                  <li data-eli5="Live 2D Vocal Affect Dial with 6 cleared voice clips + local audio file drop-in">01: Vocal Affect Dial (2D valence-arousal map, fading trail, silence-gate check, V2 local file)</li>
+                  <li data-eli5="3 one-minute stick-figure games about delivery contrast, silence gates, and cue limits">02-04: Same words different weight, Silence or signal?, and Acoustic cues vs. emotion labels</li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <h4>Open provenance &amp; privacy</h4>
+                <ul>
+                  <li data-eli5="Freshly generated Apache-2.0 voice clips, no mic, no uploads, zero tracking.">6 cleared Apache-2.0 Kokoro-82M WAVs and Apache-2.0 Wav2Vec2 ONNX. Zero microphone capture, zero uploads, zero stored responses.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
           <article class="module-entry featured" id="speechbench-card">
             <div class="module-art gold" aria-hidden="true">
               <svg viewBox="0 0 84 84" width="84" height="84">

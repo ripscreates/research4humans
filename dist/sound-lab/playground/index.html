@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_soundlab_scheme_v1');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(_){}</script>
+  <meta name="theme-color" content="#f8f4ee">
+  <meta name="description" content="Explore the Vocal Affect Dial and three quick stick-figure interactive demos about vocal prosody, signal quality gates, and why acoustic cues are not mind reading. Runs locally in your browser.">
+  <title>Sound Lab · Vocal Affect &amp; Prosody Demos | Research4Humans</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Research4Humans">
+  <meta property="og:title" content="Sound Lab · Vocal Affect &amp; Prosody Demos | Research4Humans">
+  <meta property="og:description" content="Explore the Vocal Affect Dial and three quick stick-figure interactive demos about vocal prosody, signal quality gates, and why acoustic cues are not mind reading. Runs locally in your browser.">
+  <meta property="og:url" content="https://research4humans.com/sound-lab/playground/">
+  <meta property="og:image" content="https://research4humans.com/images/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sound Lab · Vocal Affect &amp; Prosody Demos | Research4Humans">
+  <meta name="twitter:description" content="Explore the Vocal Affect Dial and three quick stick-figure interactive demos about vocal prosody, signal quality gates, and why acoustic cues are not mind reading. Runs locally in your browser.">
+  <meta name="twitter:image" content="https://research4humans.com/images/share-card.jpg">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=figure-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/images/r4h-figure.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/r4-nav.css">
+  <link rel="stylesheet" href="assets/sound-lab.css">
+  <script defer src="assets/sound-lab.js"></script>
+</head>
+<body>
+  <a class="r4-skip" href="#main">Skip to content</a>
+  <header class="r4-header">
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos" aria-current="page">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
+  </header>
+
+  <div class="shell lab-bar" role="region" aria-label="Sound Lab tools">
+    <a class="lab-brand" href="index.html" aria-current="page">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>
+        Sound Lab
+        <span class="lab-brand-sub">Vocal Affect &amp; Prosody Playground</span>
+      </span>
+    </a>
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false" aria-describedby="mode-status">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="hub-hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow" data-simple="SOUND LAB · 1 LIVE DIAL + 3 QUICK VOICE GAMES">SOUND LAB · VOCAL AFFECT &amp; PROSODY DEMOS</p>
+        <h1 id="hero-title" tabindex="-1" data-simple="What does a voice say beyond the words?">What does a voice carry <em>beyond the words?</em></h1>
+        <p class="hero-lede" data-simple="Play short voice clips, watch a live moving dot track vocal energy and tone, and try three 1-minute games to feel why silence gates matter and why loudness alone cannot read feelings.">
+          Watch how an audio-only speech model tracks shifting vocal expression on a two-axis dial, then explore three 1-minute stick-figure demos on matched delivery, silence gates, and interpretation limits.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-coral" href="affect-dial.html" data-simple="Open the Vocal Affect Dial">Launch Vocal Affect Dial <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn-secondary" href="#demos" data-simple="See all 4 demos">Browse all 4 demos <span aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
+
+      <figure class="hero-stage" id="hero-stage" aria-label="Stick-figure illustration listening to a vocal affect dial">
+        <div id="hero-figure"></div>
+        <figcaption class="hero-stage-bar">
+          <span data-simple="Local in your browser. No mic, no uploads, no mind reading.">Audio stays in your browser. Estimates audible expression, never actual feelings.</span>
+          <button class="tiny-btn" id="hero-motion-btn" type="button">Pause motion</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="studies-section" id="demos" aria-labelledby="demos-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-simple="PICK ANY CARD TO PLAY">START ANYWHERE</p>
+          <h2 id="demos-title" data-simple="One live dial and three quick games to try.">Four small questions, <em>heard firsthand.</em></h2>
+        </div>
+        <p class="section-intro" data-simple="Every clip and every click stays right inside your browser with zero tracking.">
+          Launch the flagship Vocal Affect Dial or try any 1-minute companion demo. Zero microphone capture, zero uploads, zero trackers.
+        </p>
+      </div>
+
+      <div class="study-grid">
+        <a class="study-card is-flagship" href="affect-dial.html">
+          <div class="snapshot" aria-hidden="true">
+            <span class="snapshot-tag is-flagship">FLAGSHIP PLAYGROUND</span>
+            <div data-fig="affectDial"></div>
+          </div>
+          <div class="card-copy">
+            <div class="card-meta"><span>01 / LIVE 2D DIAL</span><span class="live-status"><i></i> OPEN PLAYGROUND</span></div>
+            <h3 data-simple="Vocal Affect Dial">Vocal Affect Dial</h3>
+            <p data-simple="Play cleared voice clips or drop in your own local audio file and watch one moving dot follow shifting vocal tone in real time.">
+              Play cleared speech clips or test a local audio file on a two-axis valence-arousal map with live browser inference and truthful reduced mode.
+            </p>
+            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+        </a>
+
+        <a class="study-card" href="same-words.html">
+          <div class="snapshot" aria-hidden="true">
+            <span class="snapshot-tag">MATCHED PHRASES</span>
+            <div data-fig="sameWords"></div>
+          </div>
+          <div class="card-copy">
+            <div class="card-meta"><span>02 / DELIVERY CONTRAST</span><span class="live-status"><i></i> 1-MIN DEMO</span></div>
+            <h3 data-simple="Same words, different weight">Same words, different weight</h3>
+            <p data-simple="Hear the exact same sentence spoken two ways and spot which delivery has the wider pitch arc, brisker pace, or quieter pause.">
+              Compare matched-phrase deliveries blind, guess how their acoustic profiles differ, and see what text transcripts leave behind.
+            </p>
+            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+        </a>
+
+        <a class="study-card" href="silence-or-signal.html">
+          <div class="snapshot" aria-hidden="true">
+            <span class="snapshot-tag">NO-ESTIMATE GATE</span>
+            <div data-fig="silenceGate"></div>
+          </div>
+          <div class="card-copy">
+            <div class="card-meta"><span>03 / SIGNAL QUALITY</span><span class="live-status"><i></i> 1-MIN DEMO</span></div>
+            <h3 data-simple="Silence or signal?">Silence or signal?</h3>
+            <p data-simple="Decide when a vocal model should show a guess and when it should pause and say No Estimate during quiet gaps or clipping.">
+              When should an audio model plot a point, and when should silence, low level, or clipping trigger a truthful no-estimate state?
+            </p>
+            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+        </a>
+
+        <a class="study-card" href="cues-vs-labels.html">
+          <div class="snapshot" aria-hidden="true">
+            <span class="snapshot-tag">WHY VALENCE IS HARD</span>
+            <div data-fig="cuesVsLabels"></div>
+          </div>
+          <div class="card-copy">
+            <div class="card-meta"><span>04 / INTERPRETATION LIMITS</span><span class="live-status"><i></i> 1-MIN DEMO</span></div>
+            <h3 data-simple="Acoustic cues vs. emotion labels">Acoustic cues vs. emotion labels</h3>
+            <p data-simple="Feel why loud, bright speech can mean either joy or frustration, and why honest tools refuse to fake feelings from volume alone.">
+              Why can high vocal energy point to opposite emotions, and why must acoustic-only fallback modes hide valence rather than guess it?
+            </p>
+            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="grid-footnote" data-simple="* These are educational sound demos, not research studies, lie detectors, or medical tools. Your audio and answers stay inside your browser and are never sent anywhere.">
+        * These are browser-local educational demos, not research participation, clinical tools, or ground-truth emotion detection. Preloaded clips are cleared synthetic speech; local files never leave your device.
+      </p>
+    </section>
+
+    <section class="about-band" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow" data-simple="WHY WE BUILT THIS LAB">ABOUT SOUND LAB</p>
+        <h2 id="about-title" data-simple="Listening carefully comes before labeling.">Observable vocal cues, <em>honestly framed.</em></h2>
+      </div>
+      <div>
+        <p data-simple="Speech tools often slap one confident emotion word onto a voice clip, even when the clip is mostly silent or the speaker's tone could mean two opposite things. Sound Lab lets you see how vocal energy and pitch actually move, and where model estimates stop.">
+          Research4Humans studies how people understand one another through expression (voice, face, and body) beyond the words themselves, and what that means for designing AI people can trust. Sound Lab turns acoustic prosody and dimensional affect research into transparent, browser-local exhibits.
+        </p>
+        <details class="refs-details">
+          <summary data-simple="Research papers behind these demos">Further reading &amp; research references</summary>
+          <ol class="refs-list">
+            <li>Tseng, A. et al. (2014). Using the Circumplex Model of Affect to study valence and arousal ratings. <em>PMC</em>. (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4301408/" target="_blank" rel="noopener noreferrer">PMC4301408</a>)</li>
+            <li>Larrouy-Maestri, P. et al. (2024). The Sound of Emotional Prosody: Nearly 3 Decades of Research and Future Directions. <em>Perspectives on Psychological Science</em>. (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12231869/" target="_blank" rel="noopener noreferrer">PMC12231869</a>)</li>
+            <li>van Rijn, P. &amp; Larrouy-Maestri, P. (2023). Modelling individual and cross-cultural variation in the mapping of emotions to speech prosody. <em>Nature Human Behaviour</em>. (<a href="https://www.nature.com/articles/s41562-022-01505-5" target="_blank" rel="noopener noreferrer">DOI 10.1038/s41562-022-01505-5</a>)</li>
+            <li>Bone, D., Lee, C.-C., &amp; Narayanan, S. (2014). Robust Unsupervised Arousal Rating: A Rule-Based Framework with Knowledge-Inspired Vocal Features. <em>IEEE Transactions on Affective Computing</em>. (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4334478/" target="_blank" rel="noopener noreferrer">PMC4334478</a>)</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section class="r4-signup r4-signup--demo" aria-label="Mailing list signup">
+    <div class="r4-signup-inner">
+      <p class="r4-signup-eyebrow">STAY IN THE LOOP</p>
+      <h2 class="r4-signup-title">Enjoyed playing with this?</h2>
+      <p class="r4-signup-body">Research4Humans sends occasional field notes on the questions behind demos like this one.</p>
+      <div class="r4-signup-actions">
+        <a class="r4-signup-btn r4-signup-btn--primary" href="https://sendfox.com/form/1w56zr/1jnere" target="_blank" rel="noopener noreferrer">Get field notes</a>
+        <a class="r4-signup-btn r4-signup-btn--secondary" href="https://sendfox.com/form/1w56zr/m2ozel" target="_blank" rel="noopener noreferrer">Tell me when studies open</a>
+      </div>
+      <p class="r4-signup-fine">We will email you to confirm before adding you. Unsubscribe anytime. Joining the study interest list is not consent to participate in research. If a study opens, you will get the full details and can decide then.</p>
+    </div>
+  </section>
+
+  <footer class="shell site-footer">
+    <div class="footer-top">
+      <span><strong>Sound Lab</strong> · Browser-local audio demos · <a href="/agenda/#demos">All Research4Humans demos</a> · <a href="/ethics/">Demo privacy</a></span>
+      <span class="footer-links">
+        <a href="affect-dial.html">Vocal Affect Dial</a>
+        <a href="same-words.html">Same words</a>
+        <a href="silence-or-signal.html">Silence or signal?</a>
+        <a href="cues-vs-labels.html">Cues vs. labels</a>
+      </span>
+    </div>
+    <div class="easter-egg-note">
+      <span data-simple="Want to test your own local audio file or inspect the model details?">Ready to test local audio files, live browser inference, and hardware tiers?</span>
+      <a class="easter-egg-link" href="affect-dial.html" data-simple="Open Vocal Affect Dial &rarr;">Open the Vocal Affect Dial &rarr;</a>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="mode-status" aria-live="polite" aria-atomic="true">Standard explanations are on.</p>
+  <p class="sr-only" id="app-live" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroEl = document.getElementById('hero-figure');
+      if (heroEl && window.SoundFigures) {
+        heroEl.innerHTML = window.SoundFigures.heroSoundDial();
+      }
+      document.querySelectorAll('[data-fig]').forEach((slot) => {
+        const name = slot.dataset.fig;
+        if (window.SoundFigures && typeof window.SoundFigures[name] === 'function') {
+          slot.innerHTML = window.SoundFigures[name]();
+        }
+      });
+
+      const stage = document.getElementById('hero-stage');
+      const motionBtn = document.getElementById('hero-motion-btn');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let paused = reduced;
+      function updateMotion() {
+        stage.classList.toggle('fig-paused', paused);
+        motionBtn.textContent = paused ? 'Play motion' : 'Pause motion';
+      }
+      updateMotion();
+      motionBtn.addEventListener('click', () => {
+        paused = !paused;
+        updateMotion();
+      });
+    });
+  </script>
+</body>
+</html>

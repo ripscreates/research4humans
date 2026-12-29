@@ -1,0 +1,3247 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-29",
+  "windowSec": 2.0,
+  "hopSec": 0.5,
+  "modelMetadata": {
+    "modelId": "onnx-community/Speech-Emotion-Classification-ONNX",
+    "baseModel": "prithivMLmods/Speech-Emotion-Classification (facebook/wav2vec2-base-960h)",
+    "license": "Apache-2.0",
+    "quantizedVariantBenchmarked": "onnx/model_int8.onnx",
+    "sizeMb": 91.0,
+    "sha256": "1720a40017ecd8d71bc41988b115bd9d96cfdf796c127268b2afa1302473632f",
+    "expectedSampleRateHz": 16000,
+    "channels": 1,
+    "normalization": "zero-mean, unit-variance per window (Wav2Vec2FeatureExtractor do_normalize=true)",
+    "benchmarkMedianLatencyMsCpu": 162.6,
+    "benchmarkMeanLatencyMsCpu": 167.2,
+    "circumplexProjection": {
+      "note": "Provisional weighted centroid mapping 8 audio-only class probabilities onto Russell's 2D valence-arousal circumplex. Not calibrated to human perceptual ratings on these clips.",
+      "anchors": {
+        "ANG": [
+          -0.75,
+          0.82
+        ],
+        "CAL": [
+          0.55,
+          -0.62
+        ],
+        "DIS": [
+          -0.72,
+          0.18
+        ],
+        "FEA": [
+          -0.68,
+          0.74
+        ],
+        "HAP": [
+          0.85,
+          0.65
+        ],
+        "NEU": [
+          0.0,
+          -0.18
+        ],
+        "SAD": [
+          -0.72,
+          -0.66
+        ],
+        "SUR": [
+          0.25,
+          0.88
+        ]
+      }
+    },
+    "knownLimitations": [
+      "Trained primarily on acted English speech corpora; cross-speaker and cross-cultural prosody mappings vary widely.",
+      "Outputs are projected from 8 discrete audio classes into 2D space rather than directly calibrated human valence-arousal ratings.",
+      "Valence is substantially harder to estimate from audio alone than activation/arousal.",
+      "Never reflects a speaker's true internal feeling, honesty, intent, or mental health."
+    ]
+  },
+  "clips": [
+    {
+      "id": "steady-delivery",
+      "title": "Steady delivery (even pace)",
+      "shortTitle": "Steady pace",
+      "matchedSet": "Matched phrase A",
+      "deliveryNote": "Even tempo and narrow pitch contour on the same sentence.",
+      "simpleNote": "Same words spoken calmly at an even, steady speed.",
+      "transcript": "Wait right there. Take a breath, look closely at the screen, and tell me what you notice.",
+      "file": "assets/clips/steady-delivery.wav",
+      "sampleRateHz": 16000,
+      "durationSec": 5.49,
+      "sizeKb": 171.5,
+      "sha256": "c35bc3269c4d5bf9f6af635dea7ee6c8acd5faf0843df799333e16f3bdc50bb1",
+      "provenance": {
+        "generator": "Kokoro-82M v1.0 ONNX (synthetic speech)",
+        "voice": "af_sarah",
+        "license": "Apache-2.0 (cleared for public web demonstration)",
+        "recordedHuman": false
+      },
+      "acousticSummary": {
+        "rmsDb": -20.6,
+        "speechRatio": 0.663,
+        "medianF0Hz": 216.2,
+        "f0IqrHz": 60.0,
+        "meanValence": 0.625,
+        "meanArousal": 0.537
+      },
+      "waveformPeaks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004,
+        0.224,
+        0.669,
+        0.663,
+        0.6,
+        0.263,
+        0.224,
+        0.082,
+        0.422,
+        0.577,
+        0.658,
+        0.292,
+        0.048,
+        0.044,
+        0.522,
+        0.441,
+        0.441,
+        0.404,
+        0.271,
+        0.096,
+        0.014,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.21,
+        0.127,
+        0.534,
+        0.444,
+        0.183,
+        0.458,
+        0.169,
+        0.382,
+        0.477,
+        0.682,
+        0.7,
+        0.548,
+        0.168,
+        0.019,
+        0.012,
+        0.008,
+        0.005,
+        0.118,
+        0.645,
+        0.564,
+        0.034,
+        0.005,
+        0.068,
+        0.036,
+        0.447,
+        0.446,
+        0.27,
+        0.269,
+        0.234,
+        0.34,
+        0.364,
+        0.125,
+        0.241,
+        0.243,
+        0.228,
+        0.312,
+        0.075,
+        0.376,
+        0.378,
+        0.353,
+        0.331,
+        0.324,
+        0.141,
+        0.11,
+        0.054,
+        0.005,
+        0.004,
+        0.474,
+        0.341,
+        0.195,
+        0.346,
+        0.274,
+        0.466,
+        0.529,
+        0.286,
+        0.271,
+        0.265,
+        0.528,
+        0.501,
+        0.178,
+        0.172,
+        0.272,
+        0.271,
+        0.379,
+        0.471,
+        0.45,
+        0.365,
+        0.385,
+        0.524,
+        0.181,
+        0.128,
+        0.183,
+        0.164,
+        0.155,
+        0.008,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampleTrace": [
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 500,
+          "tMs": 500,
+          "status": "usable",
+          "rmsDb": -18.4,
+          "speechRatio": 0.458,
+          "f0Hz": 238.8,
+          "f0IqrHz": 68.6,
+          "activation": 0.511,
+          "pitchMovement": 1.0,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1000,
+          "tMs": 1000,
+          "status": "usable",
+          "rmsDb": -19.0,
+          "speechRatio": 0.633,
+          "f0Hz": 227.0,
+          "f0IqrHz": 51.2,
+          "activation": 0.463,
+          "pitchMovement": 0.915,
+          "valence": 0.784,
+          "arousal": 0.621,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.938
+            },
+            {
+              "label": "NEU",
+              "prob": 0.03
+            },
+            {
+              "label": "ANG",
+              "prob": 0.01
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1500,
+          "tMs": 1500,
+          "status": "usable",
+          "rmsDb": -20.5,
+          "speechRatio": 0.527,
+          "f0Hz": 220.7,
+          "f0IqrHz": 84.4,
+          "activation": 0.346,
+          "pitchMovement": 1.0,
+          "valence": 0.603,
+          "arousal": 0.656,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.834
+            },
+            {
+              "label": "ANG",
+              "prob": 0.133
+            },
+            {
+              "label": "NEU",
+              "prob": 0.013
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 2000,
+          "tMs": 2000,
+          "status": "usable",
+          "rmsDb": -20.3,
+          "speechRatio": 0.525,
+          "f0Hz": 228.6,
+          "f0IqrHz": 83.8,
+          "activation": 0.36,
+          "pitchMovement": 1.0,
+          "valence": 0.749,
+          "arousal": 0.63,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.92
+            },
+            {
+              "label": "ANG",
+              "prob": 0.034
+            },
+            {
+              "label": "NEU",
+              "prob": 0.024
+            }
+          ]
+        },
+        {
+          "windowStartMs": 500,
+          "windowEndMs": 2500,
+          "tMs": 2500,
+          "status": "usable",
+          "rmsDb": -21.1,
+          "speechRatio": 0.556,
+          "f0Hz": 216.2,
+          "f0IqrHz": 73.6,
+          "activation": 0.301,
+          "pitchMovement": 1.0,
+          "valence": 0.812,
+          "arousal": 0.641,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.97
+            },
+            {
+              "label": "ANG",
+              "prob": 0.008
+            },
+            {
+              "label": "FEA",
+              "prob": 0.007
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1000,
+          "windowEndMs": 3000,
+          "tMs": 3000,
+          "status": "usable",
+          "rmsDb": -20.7,
+          "speechRatio": 0.545,
+          "f0Hz": 216.2,
+          "f0IqrHz": 64.0,
+          "activation": 0.332,
+          "pitchMovement": 1.0,
+          "valence": 0.81,
+          "arousal": 0.645,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.97
+            },
+            {
+              "label": "ANG",
+              "prob": 0.009
+            },
+            {
+              "label": "FEA",
+              "prob": 0.009
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1500,
+          "windowEndMs": 3500,
+          "tMs": 3500,
+          "status": "usable",
+          "rmsDb": -19.8,
+          "speechRatio": 0.697,
+          "f0Hz": 216.2,
+          "f0IqrHz": 37.1,
+          "activation": 0.402,
+          "pitchMovement": 0.664,
+          "valence": 0.778,
+          "arousal": 0.623,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.938
+            },
+            {
+              "label": "NEU",
+              "prob": 0.022
+            },
+            {
+              "label": "FEA",
+              "prob": 0.015
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2000,
+          "windowEndMs": 4000,
+          "tMs": 4000,
+          "status": "usable",
+          "rmsDb": -20.3,
+          "speechRatio": 0.747,
+          "f0Hz": 197.5,
+          "f0IqrHz": 55.4,
+          "activation": 0.358,
+          "pitchMovement": 1.0,
+          "valence": 0.785,
+          "arousal": 0.629,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.948
+            },
+            {
+              "label": "NEU",
+              "prob": 0.014
+            },
+            {
+              "label": "FEA",
+              "prob": 0.013
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2500,
+          "windowEndMs": 4500,
+          "tMs": 4500,
+          "status": "usable",
+          "rmsDb": -19.9,
+          "speechRatio": 0.848,
+          "f0Hz": 200.0,
+          "f0IqrHz": 44.4,
+          "activation": 0.392,
+          "pitchMovement": 0.831,
+          "valence": 0.499,
+          "arousal": 0.423,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.651
+            },
+            {
+              "label": "NEU",
+              "prob": 0.24
+            },
+            {
+              "label": "ANG",
+              "prob": 0.031
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3000,
+          "windowEndMs": 5000,
+          "tMs": 5000,
+          "status": "usable",
+          "rmsDb": -20.4,
+          "speechRatio": 0.909,
+          "f0Hz": 183.9,
+          "f0IqrHz": 48.6,
+          "activation": 0.351,
+          "pitchMovement": 0.928,
+          "valence": 0.372,
+          "arousal": 0.576,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.646
+            },
+            {
+              "label": "ANG",
+              "prob": 0.18
+            },
+            {
+              "label": "NEU",
+              "prob": 0.081
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3485,
+          "windowEndMs": 5485,
+          "tMs": 5485,
+          "status": "usable",
+          "rmsDb": -21.6,
+          "speechRatio": 0.747,
+          "f0Hz": 177.8,
+          "f0IqrHz": 39.8,
+          "activation": 0.26,
+          "pitchMovement": 0.7,
+          "valence": 0.058,
+          "arousal": -0.07,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.852
+            },
+            {
+              "label": "HAP",
+              "prob": 0.099
+            },
+            {
+              "label": "ANG",
+              "prob": 0.021
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rising-energy-arc",
+      "title": "Shifting arc (calm start to bright lift)",
+      "shortTitle": "Shifting arc",
+      "matchedSet": "Matched phrase A",
+      "deliveryNote": "Starts measured and quiet, then lifts in pace and brightness across the second half.",
+      "simpleNote": "Starts soft and slow, then perks up with more energy halfway through.",
+      "transcript": "Wait right there. Take a breath, look closely at the screen, and tell me what you notice.",
+      "file": "assets/clips/rising-energy-arc.wav",
+      "sampleRateHz": 16000,
+      "durationSec": 5.54,
+      "sizeKb": 173.0,
+      "sha256": "97cfef042b56042efd45dbd8c1baf9a48aa0151a50e799ad00a538cbd7aa7918",
+      "provenance": {
+        "generator": "Kokoro-82M v1.0 ONNX (synthetic speech)",
+        "voice": "af_bella + af_heart",
+        "license": "Apache-2.0 (cleared for public web demonstration)",
+        "recordedHuman": false
+      },
+      "acousticSummary": {
+        "rmsDb": -18.9,
+        "speechRatio": 0.658,
+        "medianF0Hz": 207.8,
+        "f0IqrHz": 45.1,
+        "meanValence": 0.312,
+        "meanArousal": 0.592
+      },
+      "waveformPeaks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.016,
+        0.246,
+        0.267,
+        0.451,
+        0.414,
+        0.246,
+        0.179,
+        0.084,
+        0.129,
+        0.454,
+        0.509,
+        0.515,
+        0.239,
+        0.026,
+        0.026,
+        0.487,
+        0.378,
+        0.314,
+        0.334,
+        0.298,
+        0.228,
+        0.115,
+        0.044,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.065,
+        0.366,
+        0.497,
+        0.498,
+        0.489,
+        0.455,
+        0.102,
+        0.359,
+        0.505,
+        0.59,
+        0.6,
+        0.459,
+        0.147,
+        0.039,
+        0.008,
+        0.021,
+        0.025,
+        0.009,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.574,
+        0.396,
+        0.009,
+        0.228,
+        0.098,
+        0.592,
+        0.556,
+        0.335,
+        0.185,
+        0.267,
+        0.388,
+        0.434,
+        0.409,
+        0.1,
+        0.29,
+        0.143,
+        0.261,
+        0.102,
+        0.337,
+        0.32,
+        0.309,
+        0.197,
+        0.147,
+        0.103,
+        0.108,
+        0.025,
+        0.002,
+        0.002,
+        0.001,
+        0.001,
+        0.003,
+        0.92,
+        0.727,
+        0.655,
+        0.286,
+        0.655,
+        0.676,
+        0.492,
+        0.634,
+        0.607,
+        0.556,
+        0.467,
+        0.216,
+        0.427,
+        0.452,
+        0.373,
+        0.449,
+        0.334,
+        0.254,
+        0.186,
+        0.154,
+        0.093,
+        0.187,
+        0.106,
+        0.118,
+        0.055,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampleTrace": [
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 500,
+          "tMs": 500,
+          "status": "usable",
+          "rmsDb": -19.6,
+          "speechRatio": 0.583,
+          "f0Hz": 260.2,
+          "f0IqrHz": 78.9,
+          "activation": 0.412,
+          "pitchMovement": 1.0,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1000,
+          "tMs": 1000,
+          "status": "usable",
+          "rmsDb": -20.2,
+          "speechRatio": 0.694,
+          "f0Hz": 219.2,
+          "f0IqrHz": 54.6,
+          "activation": 0.372,
+          "pitchMovement": 0.987,
+          "valence": 0.092,
+          "arousal": 0.145,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.572
+            },
+            {
+              "label": "HAP",
+              "prob": 0.237
+            },
+            {
+              "label": "ANG",
+              "prob": 0.093
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1500,
+          "tMs": 1500,
+          "status": "usable",
+          "rmsDb": -21.4,
+          "speechRatio": 0.635,
+          "f0Hz": 210.5,
+          "f0IqrHz": 72.6,
+          "activation": 0.274,
+          "pitchMovement": 1.0,
+          "valence": -0.41,
+          "arousal": 0.771,
+          "topClasses": [
+            {
+              "label": "ANG",
+              "prob": 0.772
+            },
+            {
+              "label": "HAP",
+              "prob": 0.206
+            },
+            {
+              "label": "DIS",
+              "prob": 0.008
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 2000,
+          "tMs": 2000,
+          "status": "usable",
+          "rmsDb": -20.2,
+          "speechRatio": 0.717,
+          "f0Hz": 207.8,
+          "f0IqrHz": 52.0,
+          "activation": 0.367,
+          "pitchMovement": 0.928,
+          "valence": -0.667,
+          "arousal": 0.802,
+          "topClasses": [
+            {
+              "label": "ANG",
+              "prob": 0.936
+            },
+            {
+              "label": "HAP",
+              "prob": 0.046
+            },
+            {
+              "label": "DIS",
+              "prob": 0.007
+            }
+          ]
+        },
+        {
+          "windowStartMs": 500,
+          "windowEndMs": 2500,
+          "tMs": 2500,
+          "status": "usable",
+          "rmsDb": -21.7,
+          "speechRatio": 0.596,
+          "f0Hz": 190.5,
+          "f0IqrHz": 65.3,
+          "activation": 0.257,
+          "pitchMovement": 1.0,
+          "valence": 0.143,
+          "arousal": 0.613,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.511
+            },
+            {
+              "label": "ANG",
+              "prob": 0.349
+            },
+            {
+              "label": "NEU",
+              "prob": 0.085
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1000,
+          "windowEndMs": 3000,
+          "tMs": 3000,
+          "status": "usable",
+          "rmsDb": -21.3,
+          "speechRatio": 0.515,
+          "f0Hz": 200.0,
+          "f0IqrHz": 76.6,
+          "activation": 0.283,
+          "pitchMovement": 1.0,
+          "valence": 0.761,
+          "arousal": 0.628,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.929
+            },
+            {
+              "label": "ANG",
+              "prob": 0.015
+            },
+            {
+              "label": "DIS",
+              "prob": 0.015
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1500,
+          "windowEndMs": 3500,
+          "tMs": 3500,
+          "status": "usable",
+          "rmsDb": -20.5,
+          "speechRatio": 0.596,
+          "f0Hz": 207.8,
+          "f0IqrHz": 48.8,
+          "activation": 0.346,
+          "pitchMovement": 0.989,
+          "valence": 0.71,
+          "arousal": 0.636,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.887
+            },
+            {
+              "label": "FEA",
+              "prob": 0.053
+            },
+            {
+              "label": "SUR",
+              "prob": 0.024
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2000,
+          "windowEndMs": 4000,
+          "tMs": 4000,
+          "status": "usable",
+          "rmsDb": -21.7,
+          "speechRatio": 0.525,
+          "f0Hz": 205.1,
+          "f0IqrHz": 56.5,
+          "activation": 0.251,
+          "pitchMovement": 1.0,
+          "valence": 0.722,
+          "arousal": 0.649,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.907
+            },
+            {
+              "label": "FEA",
+              "prob": 0.063
+            },
+            {
+              "label": "SUR",
+              "prob": 0.011
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2500,
+          "windowEndMs": 4500,
+          "tMs": 4500,
+          "status": "usable",
+          "rmsDb": -17.0,
+          "speechRatio": 0.707,
+          "f0Hz": 213.3,
+          "f0IqrHz": 53.4,
+          "activation": 0.613,
+          "pitchMovement": 1.0,
+          "valence": 0.736,
+          "arousal": 0.637,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.918
+            },
+            {
+              "label": "FEA",
+              "prob": 0.052
+            },
+            {
+              "label": "DIS",
+              "prob": 0.007
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3000,
+          "windowEndMs": 5000,
+          "tMs": 5000,
+          "status": "usable",
+          "rmsDb": -16.4,
+          "speechRatio": 0.828,
+          "f0Hz": 201.3,
+          "f0IqrHz": 31.8,
+          "activation": 0.664,
+          "pitchMovement": 0.448,
+          "valence": 0.533,
+          "arousal": 0.608,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.775
+            },
+            {
+              "label": "FEA",
+              "prob": 0.145
+            },
+            {
+              "label": "SAD",
+              "prob": 0.021
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3500,
+          "windowEndMs": 5500,
+          "tMs": 5500,
+          "status": "usable",
+          "rmsDb": -16.8,
+          "speechRatio": 0.737,
+          "f0Hz": 205.1,
+          "f0IqrHz": 32.4,
+          "activation": 0.634,
+          "pitchMovement": 0.472,
+          "valence": 0.499,
+          "arousal": 0.426,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.68
+            },
+            {
+              "label": "NEU",
+              "prob": 0.181
+            },
+            {
+              "label": "FEA",
+              "prob": 0.054
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brisk-clipped",
+      "title": "Brisk, clipped delivery (higher pace)",
+      "shortTitle": "Brisk pace",
+      "matchedSet": "Matched phrase A",
+      "deliveryNote": "Faster speaking rate, firmer vocal attack, and crisp high-frequency emphasis.",
+      "simpleNote": "Same words spoken quickly and crisply with higher vocal energy.",
+      "transcript": "Wait right there. Take a breath, look closely at the screen, and tell me what you notice.",
+      "file": "assets/clips/brisk-clipped.wav",
+      "sampleRateHz": 16000,
+      "durationSec": 4.38,
+      "sizeKb": 136.8,
+      "sha256": "a11fcd0cd92444d066d73cfeb17a34a2a7cd77ee271fdf51e8d711722d245740",
+      "provenance": {
+        "generator": "Kokoro-82M v1.0 ONNX (synthetic speech)",
+        "voice": "am_fenrir",
+        "license": "Apache-2.0 (cleared for public web demonstration)",
+        "recordedHuman": false
+      },
+      "acousticSummary": {
+        "rmsDb": -20.3,
+        "speechRatio": 0.76,
+        "medianF0Hz": 158.4,
+        "f0IqrHz": 60.4,
+        "meanValence": -0.055,
+        "meanArousal": -0.004
+      },
+      "waveformPeaks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.095,
+        0.299,
+        0.592,
+        0.286,
+        0.202,
+        0.06,
+        0.109,
+        0.529,
+        0.791,
+        0.797,
+        0.538,
+        0.3,
+        0.02,
+        0.001,
+        0.38,
+        0.578,
+        0.566,
+        0.471,
+        0.366,
+        0.174,
+        0.058,
+        0.002,
+        0.002,
+        0.184,
+        0.459,
+        0.432,
+        0.065,
+        0.515,
+        0.544,
+        0.099,
+        0.218,
+        0.692,
+        0.93,
+        0.908,
+        0.716,
+        0.403,
+        0.1,
+        0.018,
+        0.025,
+        0.02,
+        0.013,
+        0.112,
+        0.196,
+        0.693,
+        0.488,
+        0.004,
+        0.001,
+        0.107,
+        0.079,
+        0.31,
+        0.585,
+        0.459,
+        0.39,
+        0.196,
+        0.181,
+        0.296,
+        0.348,
+        0.47,
+        0.479,
+        0.024,
+        0.165,
+        0.255,
+        0.303,
+        0.362,
+        0.037,
+        0.109,
+        0.454,
+        0.409,
+        0.374,
+        0.369,
+        0.392,
+        0.352,
+        0.357,
+        0.227,
+        0.171,
+        0.212,
+        0.172,
+        0.173,
+        0.53,
+        0.498,
+        0.271,
+        0.348,
+        0.334,
+        0.271,
+        0.172,
+        0.371,
+        0.445,
+        0.194,
+        0.041,
+        0.139,
+        0.233,
+        0.285,
+        0.232,
+        0.376,
+        0.407,
+        0.345,
+        0.277,
+        0.201,
+        0.175,
+        0.097,
+        0.064,
+        0.147,
+        0.17,
+        0.134,
+        0.121,
+        0.057,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampleTrace": [
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 500,
+          "tMs": 500,
+          "status": "usable",
+          "rmsDb": -22.9,
+          "speechRatio": 0.5,
+          "f0Hz": 188.2,
+          "f0IqrHz": 56.4,
+          "activation": 0.165,
+          "pitchMovement": 1.0,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1000,
+          "tMs": 1000,
+          "status": "usable",
+          "rmsDb": -19.9,
+          "speechRatio": 0.673,
+          "f0Hz": 186.0,
+          "f0IqrHz": 61.1,
+          "activation": 0.393,
+          "pitchMovement": 1.0,
+          "valence": 0.137,
+          "arousal": 0.086,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.661
+            },
+            {
+              "label": "HAP",
+              "prob": 0.23
+            },
+            {
+              "label": "ANG",
+              "prob": 0.058
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1500,
+          "tMs": 1500,
+          "status": "usable",
+          "rmsDb": -18.6,
+          "speechRatio": 0.743,
+          "f0Hz": 164.9,
+          "f0IqrHz": 41.8,
+          "activation": 0.49,
+          "pitchMovement": 0.69,
+          "valence": -0.084,
+          "arousal": 0.2,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.523
+            },
+            {
+              "label": "ANG",
+              "prob": 0.213
+            },
+            {
+              "label": "HAP",
+              "prob": 0.121
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 2000,
+          "tMs": 2000,
+          "status": "usable",
+          "rmsDb": -19.4,
+          "speechRatio": 0.687,
+          "f0Hz": 160.0,
+          "f0IqrHz": 40.7,
+          "activation": 0.433,
+          "pitchMovement": 0.661,
+          "valence": -0.446,
+          "arousal": 0.496,
+          "topClasses": [
+            {
+              "label": "ANG",
+              "prob": 0.587
+            },
+            {
+              "label": "NEU",
+              "prob": 0.238
+            },
+            {
+              "label": "DIS",
+              "prob": 0.077
+            }
+          ]
+        },
+        {
+          "windowStartMs": 500,
+          "windowEndMs": 2500,
+          "tMs": 2500,
+          "status": "usable",
+          "rmsDb": -18.6,
+          "speechRatio": 0.788,
+          "f0Hz": 158.4,
+          "f0IqrHz": 22.1,
+          "activation": 0.491,
+          "pitchMovement": 0.194,
+          "valence": -0.009,
+          "arousal": -0.147,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.914
+            },
+            {
+              "label": "HAP",
+              "prob": 0.022
+            },
+            {
+              "label": "DIS",
+              "prob": 0.02
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1000,
+          "windowEndMs": 3000,
+          "tMs": 3000,
+          "status": "usable",
+          "rmsDb": -19.3,
+          "speechRatio": 0.828,
+          "f0Hz": 150.9,
+          "f0IqrHz": 47.7,
+          "activation": 0.442,
+          "pitchMovement": 0.956,
+          "valence": -0.007,
+          "arousal": -0.167,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.952
+            },
+            {
+              "label": "HAP",
+              "prob": 0.011
+            },
+            {
+              "label": "SAD",
+              "prob": 0.011
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1500,
+          "windowEndMs": 3500,
+          "tMs": 3500,
+          "status": "usable",
+          "rmsDb": -20.6,
+          "speechRatio": 0.838,
+          "f0Hz": 113.1,
+          "f0IqrHz": 51.2,
+          "activation": 0.339,
+          "pitchMovement": 1.0,
+          "valence": -0.018,
+          "arousal": -0.164,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.92
+            },
+            {
+              "label": "SAD",
+              "prob": 0.023
+            },
+            {
+              "label": "DIS",
+              "prob": 0.019
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2000,
+          "windowEndMs": 4000,
+          "tMs": 4000,
+          "status": "usable",
+          "rmsDb": -20.6,
+          "speechRatio": 0.939,
+          "f0Hz": 105.6,
+          "f0IqrHz": 19.0,
+          "activation": 0.338,
+          "pitchMovement": 0.123,
+          "valence": -0.007,
+          "arousal": -0.161,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.937
+            },
+            {
+              "label": "HAP",
+              "prob": 0.015
+            },
+            {
+              "label": "DIS",
+              "prob": 0.014
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2375,
+          "windowEndMs": 4375,
+          "tMs": 4375,
+          "status": "usable",
+          "rmsDb": -22.7,
+          "speechRatio": 0.788,
+          "f0Hz": 103.2,
+          "f0IqrHz": 12.5,
+          "activation": 0.18,
+          "pitchMovement": -0.045,
+          "valence": -0.002,
+          "arousal": -0.174,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.973
+            },
+            {
+              "label": "CAL",
+              "prob": 0.007
+            },
+            {
+              "label": "SAD",
+              "prob": 0.006
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hushed-slow",
+      "title": "Hushed, unhurried delivery (lower energy)",
+      "shortTitle": "Hushed slow",
+      "matchedSet": "Matched phrase A",
+      "deliveryNote": "Softer overall amplitude, slower cadence, and a mid-sentence breath pause.",
+      "simpleNote": "Same words spoken softly and slowly with a quiet pause in the middle.",
+      "transcript": "Wait right there. Take a breath, look closely at the screen, and tell me what you notice.",
+      "file": "assets/clips/hushed-slow.wav",
+      "sampleRateHz": 16000,
+      "durationSec": 10.78,
+      "sizeKb": 336.9,
+      "sha256": "cb862e84a6f6584fe5b8a9a7905180429a212e59508c730e9af8b39c08fecc22",
+      "provenance": {
+        "generator": "Kokoro-82M v1.0 ONNX (synthetic speech)",
+        "voice": "af_nicole",
+        "license": "Apache-2.0 (cleared for public web demonstration)",
+        "recordedHuman": false
+      },
+      "acousticSummary": {
+        "rmsDb": -27.5,
+        "speechRatio": 0.364,
+        "medianF0Hz": 161.2,
+        "f0IqrHz": 32.3,
+        "meanValence": -0.603,
+        "meanArousal": -0.437
+      },
+      "waveformPeaks": [
+        0.0,
+        0.0,
+        0.0,
+        0.011,
+        0.039,
+        0.238,
+        0.229,
+        0.101,
+        0.165,
+        0.023,
+        0.208,
+        0.259,
+        0.199,
+        0.067,
+        0.004,
+        0.28,
+        0.228,
+        0.092,
+        0.052,
+        0.026,
+        0.011,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.104,
+        0.052,
+        0.307,
+        0.191,
+        0.155,
+        0.311,
+        0.2,
+        0.27,
+        0.102,
+        0.04,
+        0.028,
+        0.019,
+        0.017,
+        0.005,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002,
+        0.021,
+        0.336,
+        0.181,
+        0.18,
+        0.164,
+        0.068,
+        0.38,
+        0.298,
+        0.068,
+        0.028,
+        0.116,
+        0.115,
+        0.133,
+        0.241,
+        0.086,
+        0.048,
+        0.143,
+        0.232,
+        0.231,
+        0.141,
+        0.058,
+        0.015,
+        0.016,
+        0.011,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.112,
+        0.248,
+        0.092,
+        0.131,
+        0.28,
+        0.245,
+        0.175,
+        0.116,
+        0.059,
+        0.016,
+        0.005,
+        0.001,
+        0.001,
+        0.085,
+        0.342,
+        0.092,
+        0.19,
+        0.163,
+        0.276,
+        0.238,
+        0.094,
+        0.22,
+        0.022,
+        0.019,
+        0.015,
+        0.012,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampleTrace": [
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 500,
+          "tMs": 500,
+          "status": "silence",
+          "rmsDb": -30.1,
+          "speechRatio": 0.125,
+          "f0Hz": 186.0,
+          "f0IqrHz": 0.0,
+          "activation": -0.394,
+          "pitchMovement": -0.594,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1000,
+          "tMs": 1000,
+          "status": "usable",
+          "rmsDb": -25.1,
+          "speechRatio": 0.367,
+          "f0Hz": 156.9,
+          "f0IqrHz": 39.0,
+          "activation": -0.01,
+          "pitchMovement": 0.517,
+          "valence": -0.689,
+          "arousal": -0.011,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.745
+            },
+            {
+              "label": "SAD",
+              "prob": 0.217
+            },
+            {
+              "label": "NEU",
+              "prob": 0.018
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1500,
+          "tMs": 1500,
+          "status": "usable",
+          "rmsDb": -24.8,
+          "speechRatio": 0.486,
+          "f0Hz": 158.4,
+          "f0IqrHz": 32.1,
+          "activation": 0.014,
+          "pitchMovement": 0.311,
+          "valence": -0.647,
+          "arousal": -0.618,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.905
+            },
+            {
+              "label": "CAL",
+              "prob": 0.036
+            },
+            {
+              "label": "NEU",
+              "prob": 0.033
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 2000,
+          "tMs": 2000,
+          "status": "usable",
+          "rmsDb": -25.9,
+          "speechRatio": 0.444,
+          "f0Hz": 156.1,
+          "f0IqrHz": 22.4,
+          "activation": -0.068,
+          "pitchMovement": 0.039,
+          "valence": -0.664,
+          "arousal": 0.052,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.811
+            },
+            {
+              "label": "SAD",
+              "prob": 0.13
+            },
+            {
+              "label": "CAL",
+              "prob": 0.027
+            }
+          ]
+        },
+        {
+          "windowStartMs": 500,
+          "windowEndMs": 2500,
+          "tMs": 2500,
+          "status": "usable",
+          "rmsDb": -26.3,
+          "speechRatio": 0.404,
+          "f0Hz": 153.9,
+          "f0IqrHz": 18.4,
+          "activation": -0.101,
+          "pitchMovement": -0.077,
+          "valence": 0.197,
+          "arousal": -0.419,
+          "topClasses": [
+            {
+              "label": "CAL",
+              "prob": 0.626
+            },
+            {
+              "label": "SAD",
+              "prob": 0.118
+            },
+            {
+              "label": "NEU",
+              "prob": 0.11
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1000,
+          "windowEndMs": 3000,
+          "tMs": 3000,
+          "status": "usable",
+          "rmsDb": -27.7,
+          "speechRatio": 0.374,
+          "f0Hz": 160.8,
+          "f0IqrHz": 20.3,
+          "activation": -0.211,
+          "pitchMovement": -0.009,
+          "valence": -0.344,
+          "arousal": -0.599,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.672
+            },
+            {
+              "label": "CAL",
+              "prob": 0.272
+            },
+            {
+              "label": "NEU",
+              "prob": 0.025
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1500,
+          "windowEndMs": 3500,
+          "tMs": 3500,
+          "status": "usable",
+          "rmsDb": -28.8,
+          "speechRatio": 0.384,
+          "f0Hz": 158.4,
+          "f0IqrHz": 40.8,
+          "activation": -0.289,
+          "pitchMovement": 0.586,
+          "valence": -0.579,
+          "arousal": -0.626,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.868
+            },
+            {
+              "label": "CAL",
+              "prob": 0.1
+            },
+            {
+              "label": "NEU",
+              "prob": 0.011
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2000,
+          "windowEndMs": 4000,
+          "tMs": 4000,
+          "status": "usable",
+          "rmsDb": -29.1,
+          "speechRatio": 0.313,
+          "f0Hz": 161.6,
+          "f0IqrHz": 44.6,
+          "activation": -0.314,
+          "pitchMovement": 0.694,
+          "valence": -0.69,
+          "arousal": -0.635,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.958
+            },
+            {
+              "label": "CAL",
+              "prob": 0.018
+            },
+            {
+              "label": "DIS",
+              "prob": 0.009
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2500,
+          "windowEndMs": 4500,
+          "tMs": 4500,
+          "status": "usable",
+          "rmsDb": -29.1,
+          "speechRatio": 0.313,
+          "f0Hz": 161.6,
+          "f0IqrHz": 44.6,
+          "activation": -0.314,
+          "pitchMovement": 0.694,
+          "valence": -0.681,
+          "arousal": -0.637,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.953
+            },
+            {
+              "label": "CAL",
+              "prob": 0.024
+            },
+            {
+              "label": "DIS",
+              "prob": 0.007
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3000,
+          "windowEndMs": 5000,
+          "tMs": 5000,
+          "status": "low_signal",
+          "rmsDb": -28.4,
+          "speechRatio": 0.242,
+          "f0Hz": 158.4,
+          "f0IqrHz": 42.3,
+          "activation": -0.259,
+          "pitchMovement": 0.612,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 3500,
+          "windowEndMs": 5500,
+          "tMs": 5500,
+          "status": "low_signal",
+          "rmsDb": -27.7,
+          "speechRatio": 0.202,
+          "f0Hz": 168.4,
+          "f0IqrHz": 10.9,
+          "activation": -0.206,
+          "pitchMovement": -0.297,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 4000,
+          "windowEndMs": 6000,
+          "tMs": 6000,
+          "status": "usable",
+          "rmsDb": -27.3,
+          "speechRatio": 0.343,
+          "f0Hz": 172.0,
+          "f0IqrHz": 22.7,
+          "activation": -0.174,
+          "pitchMovement": 0.071,
+          "valence": -0.711,
+          "arousal": 0.168,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.968
+            },
+            {
+              "label": "SAD",
+              "prob": 0.018
+            },
+            {
+              "label": "FEA",
+              "prob": 0.003
+            }
+          ]
+        },
+        {
+          "windowStartMs": 4500,
+          "windowEndMs": 6500,
+          "tMs": 6500,
+          "status": "usable",
+          "rmsDb": -25.5,
+          "speechRatio": 0.515,
+          "f0Hz": 168.4,
+          "f0IqrHz": 27.7,
+          "activation": -0.039,
+          "pitchMovement": 0.217,
+          "valence": -0.7,
+          "arousal": -0.463,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.769
+            },
+            {
+              "label": "DIS",
+              "prob": 0.199
+            },
+            {
+              "label": "FEA",
+              "prob": 0.014
+            }
+          ]
+        },
+        {
+          "windowStartMs": 5000,
+          "windowEndMs": 7000,
+          "tMs": 7000,
+          "status": "usable",
+          "rmsDb": -26.9,
+          "speechRatio": 0.505,
+          "f0Hz": 168.4,
+          "f0IqrHz": 33.5,
+          "activation": -0.145,
+          "pitchMovement": 0.38,
+          "valence": -0.703,
+          "arousal": -0.638,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.971
+            },
+            {
+              "label": "CAL",
+              "prob": 0.009
+            },
+            {
+              "label": "FEA",
+              "prob": 0.008
+            }
+          ]
+        },
+        {
+          "windowStartMs": 5500,
+          "windowEndMs": 7500,
+          "tMs": 7500,
+          "status": "usable",
+          "rmsDb": -29.2,
+          "speechRatio": 0.354,
+          "f0Hz": 166.7,
+          "f0IqrHz": 36.7,
+          "activation": -0.322,
+          "pitchMovement": 0.481,
+          "valence": -0.686,
+          "arousal": -0.635,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.955
+            },
+            {
+              "label": "CAL",
+              "prob": 0.021
+            },
+            {
+              "label": "DIS",
+              "prob": 0.008
+            }
+          ]
+        },
+        {
+          "windowStartMs": 6000,
+          "windowEndMs": 8000,
+          "tMs": 8000,
+          "status": "low_signal",
+          "rmsDb": -29.9,
+          "speechRatio": 0.212,
+          "f0Hz": 153.8,
+          "f0IqrHz": 5.9,
+          "activation": -0.376,
+          "pitchMovement": -0.412,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 6500,
+          "windowEndMs": 8500,
+          "tMs": 8500,
+          "status": "low_signal",
+          "rmsDb": -31.9,
+          "speechRatio": 0.202,
+          "f0Hz": 148.1,
+          "f0IqrHz": 11.6,
+          "activation": -0.528,
+          "pitchMovement": -0.239,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 7000,
+          "windowEndMs": 9000,
+          "tMs": 9000,
+          "status": "usable",
+          "rmsDb": -27.9,
+          "speechRatio": 0.333,
+          "f0Hz": 157.6,
+          "f0IqrHz": 31.6,
+          "activation": -0.223,
+          "pitchMovement": 0.308,
+          "valence": -0.695,
+          "arousal": -0.118,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.602
+            },
+            {
+              "label": "SAD",
+              "prob": 0.36
+            },
+            {
+              "label": "FEA",
+              "prob": 0.014
+            }
+          ]
+        },
+        {
+          "windowStartMs": 7500,
+          "windowEndMs": 9500,
+          "tMs": 9500,
+          "status": "usable",
+          "rmsDb": -27.4,
+          "speechRatio": 0.394,
+          "f0Hz": 157.6,
+          "f0IqrHz": 31.6,
+          "activation": -0.186,
+          "pitchMovement": 0.313,
+          "valence": -0.692,
+          "arousal": -0.409,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.766
+            },
+            {
+              "label": "DIS",
+              "prob": 0.11
+            },
+            {
+              "label": "FEA",
+              "prob": 0.101
+            }
+          ]
+        },
+        {
+          "windowStartMs": 8000,
+          "windowEndMs": 10000,
+          "tMs": 10000,
+          "status": "usable",
+          "rmsDb": -25.5,
+          "speechRatio": 0.636,
+          "f0Hz": 161.6,
+          "f0IqrHz": 30.2,
+          "activation": -0.038,
+          "pitchMovement": 0.279,
+          "valence": -0.608,
+          "arousal": -0.63,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.894
+            },
+            {
+              "label": "CAL",
+              "prob": 0.077
+            },
+            {
+              "label": "NEU",
+              "prob": 0.013
+            }
+          ]
+        },
+        {
+          "windowStartMs": 8500,
+          "windowEndMs": 10500,
+          "tMs": 10500,
+          "status": "usable",
+          "rmsDb": -26.4,
+          "speechRatio": 0.485,
+          "f0Hz": 161.6,
+          "f0IqrHz": 28.1,
+          "activation": -0.11,
+          "pitchMovement": 0.214,
+          "valence": -0.699,
+          "arousal": -0.642,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.97
+            },
+            {
+              "label": "CAL",
+              "prob": 0.012
+            },
+            {
+              "label": "DIS",
+              "prob": 0.005
+            }
+          ]
+        },
+        {
+          "windowStartMs": 8780,
+          "windowEndMs": 10780,
+          "tMs": 10780,
+          "status": "usable",
+          "rmsDb": -29.1,
+          "speechRatio": 0.343,
+          "f0Hz": 161.6,
+          "f0IqrHz": 15.6,
+          "activation": -0.315,
+          "pitchMovement": -0.124,
+          "valence": -0.666,
+          "arousal": -0.568,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.863
+            },
+            {
+              "label": "DIS",
+              "prob": 0.085
+            },
+            {
+              "label": "CAL",
+              "prob": 0.033
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warm-reassuring",
+      "title": "Warm opening to bright finish",
+      "shortTitle": "Warm finish",
+      "matchedSet": "Matched phrase B",
+      "deliveryNote": "Gentle opening phrase followed by a brighter, lifted closing rhythm.",
+      "simpleNote": "A warm, encouraging line that starts gentle and brightens at the end.",
+      "transcript": "You have got this. One calm step at a time, and we will figure the rest out together.",
+      "file": "assets/clips/warm-reassuring.wav",
+      "sampleRateHz": 16000,
+      "durationSec": 5.42,
+      "sizeKb": 169.5,
+      "sha256": "32bd69851df507b48274e97b8754ad41fba9491cd531776f09cdb5dc7c38d283",
+      "provenance": {
+        "generator": "Kokoro-82M v1.0 ONNX (synthetic speech)",
+        "voice": "af_heart + af_sky",
+        "license": "Apache-2.0 (cleared for public web demonstration)",
+        "recordedHuman": false
+      },
+      "acousticSummary": {
+        "rmsDb": -20.2,
+        "speechRatio": 0.711,
+        "medianF0Hz": 193.9,
+        "f0IqrHz": 59.0,
+        "meanValence": 0.555,
+        "meanArousal": 0.482
+      },
+      "waveformPeaks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.109,
+        0.243,
+        0.383,
+        0.364,
+        0.488,
+        0.123,
+        0.216,
+        0.431,
+        0.41,
+        0.251,
+        0.018,
+        0.091,
+        0.346,
+        0.19,
+        0.089,
+        0.1,
+        0.065,
+        0.083,
+        0.043,
+        0.002,
+        0.002,
+        0.001,
+        0.001,
+        0.001,
+        0.158,
+        0.376,
+        0.621,
+        0.558,
+        0.373,
+        0.381,
+        0.168,
+        0.153,
+        0.373,
+        0.339,
+        0.401,
+        0.235,
+        0.233,
+        0.121,
+        0.167,
+        0.465,
+        0.439,
+        0.219,
+        0.39,
+        0.314,
+        0.295,
+        0.155,
+        0.316,
+        0.14,
+        0.243,
+        0.233,
+        0.239,
+        0.214,
+        0.16,
+        0.11,
+        0.113,
+        0.097,
+        0.019,
+        0.002,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.544,
+        0.526,
+        0.372,
+        0.389,
+        0.364,
+        0.299,
+        0.552,
+        0.101,
+        0.025,
+        0.033,
+        0.638,
+        0.454,
+        0.128,
+        0.487,
+        0.475,
+        0.362,
+        0.548,
+        0.594,
+        0.226,
+        0.514,
+        0.86,
+        0.709,
+        0.231,
+        0.214,
+        0.115,
+        0.126,
+        0.688,
+        0.63,
+        0.38,
+        0.149,
+        0.063,
+        0.238,
+        0.239,
+        0.487,
+        0.591,
+        0.437,
+        0.209,
+        0.175,
+        0.187,
+        0.158,
+        0.126,
+        0.041,
+        0.002,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampleTrace": [
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 500,
+          "tMs": 500,
+          "status": "usable",
+          "rmsDb": -20.3,
+          "speechRatio": 0.5,
+          "f0Hz": 232.3,
+          "f0IqrHz": 40.7,
+          "activation": 0.359,
+          "pitchMovement": 0.571,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1000,
+          "tMs": 1000,
+          "status": "usable",
+          "rmsDb": -21.2,
+          "speechRatio": 0.694,
+          "f0Hz": 232.3,
+          "f0IqrHz": 55.6,
+          "activation": 0.289,
+          "pitchMovement": 1.0,
+          "valence": 0.82,
+          "arousal": 0.645,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.976
+            },
+            {
+              "label": "FEA",
+              "prob": 0.008
+            },
+            {
+              "label": "ANG",
+              "prob": 0.004
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1500,
+          "tMs": 1500,
+          "status": "usable",
+          "rmsDb": -21.1,
+          "speechRatio": 0.622,
+          "f0Hz": 219.2,
+          "f0IqrHz": 67.2,
+          "activation": 0.299,
+          "pitchMovement": 1.0,
+          "valence": 0.82,
+          "arousal": 0.645,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.977
+            },
+            {
+              "label": "FEA",
+              "prob": 0.007
+            },
+            {
+              "label": "ANG",
+              "prob": 0.005
+            }
+          ]
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 2000,
+          "tMs": 2000,
+          "status": "usable",
+          "rmsDb": -20.6,
+          "speechRatio": 0.717,
+          "f0Hz": 213.3,
+          "f0IqrHz": 63.5,
+          "activation": 0.342,
+          "pitchMovement": 1.0,
+          "valence": 0.819,
+          "arousal": 0.644,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.974
+            },
+            {
+              "label": "FEA",
+              "prob": 0.007
+            },
+            {
+              "label": "ANG",
+              "prob": 0.005
+            }
+          ]
+        },
+        {
+          "windowStartMs": 500,
+          "windowEndMs": 2500,
+          "tMs": 2500,
+          "status": "usable",
+          "rmsDb": -20.8,
+          "speechRatio": 0.808,
+          "f0Hz": 193.9,
+          "f0IqrHz": 57.1,
+          "activation": 0.32,
+          "pitchMovement": 1.0,
+          "valence": 0.797,
+          "arousal": 0.635,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.954
+            },
+            {
+              "label": "DIS",
+              "prob": 0.009
+            },
+            {
+              "label": "FEA",
+              "prob": 0.009
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1000,
+          "windowEndMs": 3000,
+          "tMs": 3000,
+          "status": "usable",
+          "rmsDb": -21.5,
+          "speechRatio": 0.717,
+          "f0Hz": 188.2,
+          "f0IqrHz": 39.4,
+          "activation": 0.272,
+          "pitchMovement": 0.699,
+          "valence": 0.802,
+          "arousal": 0.629,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.957
+            },
+            {
+              "label": "NEU",
+              "prob": 0.02
+            },
+            {
+              "label": "ANG",
+              "prob": 0.007
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1500,
+          "windowEndMs": 3500,
+          "tMs": 3500,
+          "status": "usable",
+          "rmsDb": -19.6,
+          "speechRatio": 0.737,
+          "f0Hz": 190.5,
+          "f0IqrHz": 40.4,
+          "activation": 0.416,
+          "pitchMovement": 0.693,
+          "valence": 0.803,
+          "arousal": 0.63,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.959
+            },
+            {
+              "label": "NEU",
+              "prob": 0.017
+            },
+            {
+              "label": "DIS",
+              "prob": 0.006
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2000,
+          "windowEndMs": 4000,
+          "tMs": 4000,
+          "status": "usable",
+          "rmsDb": -19.1,
+          "speechRatio": 0.697,
+          "f0Hz": 195.1,
+          "f0IqrHz": 44.3,
+          "activation": 0.453,
+          "pitchMovement": 0.733,
+          "valence": 0.709,
+          "arousal": 0.557,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.862
+            },
+            {
+              "label": "NEU",
+              "prob": 0.089
+            },
+            {
+              "label": "FEA",
+              "prob": 0.016
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2500,
+          "windowEndMs": 4500,
+          "tMs": 4500,
+          "status": "usable",
+          "rmsDb": -18.4,
+          "speechRatio": 0.727,
+          "f0Hz": 186.0,
+          "f0IqrHz": 57.8,
+          "activation": 0.504,
+          "pitchMovement": 1.0,
+          "valence": -0.01,
+          "arousal": -0.005,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.751
+            },
+            {
+              "label": "HAP",
+              "prob": 0.099
+            },
+            {
+              "label": "ANG",
+              "prob": 0.069
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3000,
+          "windowEndMs": 5000,
+          "tMs": 5000,
+          "status": "usable",
+          "rmsDb": -18.2,
+          "speechRatio": 0.828,
+          "f0Hz": 183.9,
+          "f0IqrHz": 62.0,
+          "activation": 0.524,
+          "pitchMovement": 1.0,
+          "valence": -0.009,
+          "arousal": 0.578,
+          "topClasses": [
+            {
+              "label": "HAP",
+              "prob": 0.389
+            },
+            {
+              "label": "ANG",
+              "prob": 0.344
+            },
+            {
+              "label": "DIS",
+              "prob": 0.127
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3422,
+          "windowEndMs": 5422,
+          "tMs": 5422,
+          "status": "usable",
+          "rmsDb": -19.8,
+          "speechRatio": 0.747,
+          "f0Hz": 165.0,
+          "f0IqrHz": 57.4,
+          "activation": 0.397,
+          "pitchMovement": 1.0,
+          "valence": -0.0,
+          "arousal": -0.134,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.925
+            },
+            {
+              "label": "HAP",
+              "prob": 0.028
+            },
+            {
+              "label": "ANG",
+              "prob": 0.017
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silence-gate-check",
+      "title": "Speech with quiet gaps (signal-gate check)",
+      "shortTitle": "Silence check",
+      "matchedSet": "Signal-quality test",
+      "deliveryNote": "Includes intentional 1.8 s and 2.5 s quiet gaps so you can verify the no-estimate silence state.",
+      "simpleNote": "Includes long quiet pauses so you can watch the dial stop guessing during silence.",
+      "transcript": "[1.8 s silence] Testing the signal gate. Now listen for the quiet gap. [2.5 s silence] Notice how the marker fades during silence instead of guessing.",
+      "file": "assets/clips/silence-gate-check.wav",
+      "sampleRateHz": 16000,
+      "durationSec": 12.69,
+      "sizeKb": 396.5,
+      "sha256": "6d03cc4ee7c0375d6f4b8b35389a66909a2f3f81c58edb8f950dd54bf6c1e588",
+      "provenance": {
+        "generator": "Kokoro-82M v1.0 ONNX (synthetic speech)",
+        "voice": "am_michael",
+        "license": "Apache-2.0 (cleared for public web demonstration)",
+        "recordedHuman": false
+      },
+      "acousticSummary": {
+        "rmsDb": -23.6,
+        "speechRatio": 0.464,
+        "medianF0Hz": 118.1,
+        "f0IqrHz": 34.2,
+        "meanValence": -0.468,
+        "meanArousal": -0.055
+      },
+      "waveformPeaks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.332,
+        0.78,
+        0.407,
+        0.352,
+        0.231,
+        0.335,
+        0.394,
+        0.402,
+        0.261,
+        0.194,
+        0.452,
+        0.512,
+        0.023,
+        0.006,
+        0.002,
+        0.004,
+        0.01,
+        0.61,
+        0.639,
+        0.407,
+        0.486,
+        0.34,
+        0.312,
+        0.197,
+        0.275,
+        0.114,
+        0.442,
+        0.453,
+        0.275,
+        0.04,
+        0.428,
+        0.59,
+        0.061,
+        0.05,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.086,
+        0.479,
+        0.74,
+        0.345,
+        0.302,
+        0.305,
+        0.322,
+        0.205,
+        0.331,
+        0.475,
+        0.117,
+        0.254,
+        0.039,
+        0.402,
+        0.224,
+        0.137,
+        0.186,
+        0.211,
+        0.218,
+        0.246,
+        0.42,
+        0.341,
+        0.333,
+        0.065,
+        0.102,
+        0.187,
+        0.003,
+        0.003,
+        0.175,
+        0.261,
+        0.422,
+        0.452,
+        0.316,
+        0.108,
+        0.432,
+        0.442,
+        0.2,
+        0.085,
+        0.011,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sampleTrace": [
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 500,
+          "tMs": 500,
+          "status": "silence",
+          "rmsDb": -140.0,
+          "speechRatio": 0.0,
+          "f0Hz": null,
+          "f0IqrHz": 0.0,
+          "activation": -1.0,
+          "pitchMovement": -0.668,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1000,
+          "tMs": 1000,
+          "status": "silence",
+          "rmsDb": -140.0,
+          "speechRatio": 0.0,
+          "f0Hz": null,
+          "f0IqrHz": 0.0,
+          "activation": -1.0,
+          "pitchMovement": -0.668,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 1500,
+          "tMs": 1500,
+          "status": "silence",
+          "rmsDb": -140.0,
+          "speechRatio": 0.0,
+          "f0Hz": null,
+          "f0IqrHz": 0.0,
+          "activation": -1.0,
+          "pitchMovement": -0.668,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 0,
+          "windowEndMs": 2000,
+          "tMs": 2000,
+          "status": "silence",
+          "rmsDb": -27.0,
+          "speechRatio": 0.081,
+          "f0Hz": 134.5,
+          "f0IqrHz": 1.1,
+          "activation": -0.156,
+          "pitchMovement": -0.311,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 500,
+          "windowEndMs": 2500,
+          "tMs": 2500,
+          "status": "usable",
+          "rmsDb": -24.1,
+          "speechRatio": 0.313,
+          "f0Hz": 135.0,
+          "f0IqrHz": 24.2,
+          "activation": 0.067,
+          "pitchMovement": 0.42,
+          "valence": -0.69,
+          "arousal": -0.127,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.557
+            },
+            {
+              "label": "SAD",
+              "prob": 0.384
+            },
+            {
+              "label": "FEA",
+              "prob": 0.033
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1000,
+          "windowEndMs": 3000,
+          "tMs": 3000,
+          "status": "usable",
+          "rmsDb": -21.9,
+          "speechRatio": 0.566,
+          "f0Hz": 119.0,
+          "f0IqrHz": 30.6,
+          "activation": 0.241,
+          "pitchMovement": 0.473,
+          "valence": -0.588,
+          "arousal": -0.532,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.775
+            },
+            {
+              "label": "NEU",
+              "prob": 0.152
+            },
+            {
+              "label": "DIS",
+              "prob": 0.048
+            }
+          ]
+        },
+        {
+          "windowStartMs": 1500,
+          "windowEndMs": 3500,
+          "tMs": 3500,
+          "status": "usable",
+          "rmsDb": -21.8,
+          "speechRatio": 0.606,
+          "f0Hz": 118.1,
+          "f0IqrHz": 33.5,
+          "activation": 0.247,
+          "pitchMovement": 0.545,
+          "valence": -0.135,
+          "arousal": -0.275,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.755
+            },
+            {
+              "label": "SAD",
+              "prob": 0.198
+            },
+            {
+              "label": "CAL",
+              "prob": 0.028
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2000,
+          "windowEndMs": 4000,
+          "tMs": 4000,
+          "status": "usable",
+          "rmsDb": -20.5,
+          "speechRatio": 0.717,
+          "f0Hz": 122.1,
+          "f0IqrHz": 35.4,
+          "activation": 0.345,
+          "pitchMovement": 0.542,
+          "valence": -0.016,
+          "arousal": -0.177,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.95
+            },
+            {
+              "label": "SAD",
+              "prob": 0.019
+            },
+            {
+              "label": "DIS",
+              "prob": 0.011
+            }
+          ]
+        },
+        {
+          "windowStartMs": 2500,
+          "windowEndMs": 4500,
+          "tMs": 4500,
+          "status": "usable",
+          "rmsDb": -20.9,
+          "speechRatio": 0.727,
+          "f0Hz": 111.1,
+          "f0IqrHz": 37.9,
+          "activation": 0.316,
+          "pitchMovement": 0.581,
+          "valence": -0.273,
+          "arousal": -0.343,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.568
+            },
+            {
+              "label": "SAD",
+              "prob": 0.372
+            },
+            {
+              "label": "CAL",
+              "prob": 0.022
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3000,
+          "windowEndMs": 5000,
+          "tMs": 5000,
+          "status": "usable",
+          "rmsDb": -21.3,
+          "speechRatio": 0.687,
+          "f0Hz": 118.1,
+          "f0IqrHz": 39.3,
+          "activation": 0.281,
+          "pitchMovement": 0.632,
+          "valence": -0.683,
+          "arousal": -0.619,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.938
+            },
+            {
+              "label": "NEU",
+              "prob": 0.026
+            },
+            {
+              "label": "CAL",
+              "prob": 0.012
+            }
+          ]
+        },
+        {
+          "windowStartMs": 3500,
+          "windowEndMs": 5500,
+          "tMs": 5500,
+          "status": "usable",
+          "rmsDb": -20.6,
+          "speechRatio": 0.758,
+          "f0Hz": 115.1,
+          "f0IqrHz": 38.2,
+          "activation": 0.336,
+          "pitchMovement": 0.599,
+          "valence": -0.281,
+          "arousal": -0.393,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.429
+            },
+            {
+              "label": "NEU",
+              "prob": 0.426
+            },
+            {
+              "label": "CAL",
+              "prob": 0.092
+            }
+          ]
+        },
+        {
+          "windowStartMs": 4000,
+          "windowEndMs": 6000,
+          "tMs": 6000,
+          "status": "usable",
+          "rmsDb": -23.6,
+          "speechRatio": 0.545,
+          "f0Hz": 103.6,
+          "f0IqrHz": 18.2,
+          "activation": 0.109,
+          "pitchMovement": 0.047,
+          "valence": -0.49,
+          "arousal": -0.494,
+          "topClasses": [
+            {
+              "label": "SAD",
+              "prob": 0.674
+            },
+            {
+              "label": "NEU",
+              "prob": 0.224
+            },
+            {
+              "label": "CAL",
+              "prob": 0.047
+            }
+          ]
+        },
+        {
+          "windowStartMs": 4500,
+          "windowEndMs": 6500,
+          "tMs": 6500,
+          "status": "usable",
+          "rmsDb": -24.9,
+          "speechRatio": 0.303,
+          "f0Hz": 107.7,
+          "f0IqrHz": 29.6,
+          "activation": 0.009,
+          "pitchMovement": 0.29,
+          "valence": -0.702,
+          "arousal": 0.188,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.96
+            },
+            {
+              "label": "ANG",
+              "prob": 0.017
+            },
+            {
+              "label": "NEU",
+              "prob": 0.006
+            }
+          ]
+        },
+        {
+          "windowStartMs": 5000,
+          "windowEndMs": 7000,
+          "tMs": 7000,
+          "status": "silence",
+          "rmsDb": -28.5,
+          "speechRatio": 0.091,
+          "f0Hz": 107.4,
+          "f0IqrHz": 17.3,
+          "activation": -0.268,
+          "pitchMovement": -0.032,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 5500,
+          "windowEndMs": 7500,
+          "tMs": 7500,
+          "status": "silence",
+          "rmsDb": -140.0,
+          "speechRatio": 0.0,
+          "f0Hz": null,
+          "f0IqrHz": 0.0,
+          "activation": -1.0,
+          "pitchMovement": -0.668,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 6000,
+          "windowEndMs": 8000,
+          "tMs": 8000,
+          "status": "silence",
+          "rmsDb": -91.7,
+          "speechRatio": 0.0,
+          "f0Hz": null,
+          "f0IqrHz": 0.0,
+          "activation": -1.0,
+          "pitchMovement": -0.668,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 6500,
+          "windowEndMs": 8500,
+          "tMs": 8500,
+          "status": "low_signal",
+          "rmsDb": -23.3,
+          "speechRatio": 0.242,
+          "f0Hz": 145.5,
+          "f0IqrHz": 32.0,
+          "activation": 0.128,
+          "pitchMovement": 0.438,
+          "valence": null,
+          "arousal": null,
+          "topClasses": []
+        },
+        {
+          "windowStartMs": 7000,
+          "windowEndMs": 9000,
+          "tMs": 9000,
+          "status": "usable",
+          "rmsDb": -22.0,
+          "speechRatio": 0.495,
+          "f0Hz": 129.0,
+          "f0IqrHz": 27.5,
+          "activation": 0.228,
+          "pitchMovement": 0.26,
+          "valence": -0.671,
+          "arousal": 0.23,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.79
+            },
+            {
+              "label": "ANG",
+              "prob": 0.113
+            },
+            {
+              "label": "SAD",
+              "prob": 0.032
+            }
+          ]
+        },
+        {
+          "windowStartMs": 7500,
+          "windowEndMs": 9500,
+          "tMs": 9500,
+          "status": "usable",
+          "rmsDb": -21.4,
+          "speechRatio": 0.657,
+          "f0Hz": 126.5,
+          "f0IqrHz": 28.6,
+          "activation": 0.28,
+          "pitchMovement": 0.289,
+          "valence": -0.696,
+          "arousal": 0.68,
+          "topClasses": [
+            {
+              "label": "ANG",
+              "prob": 0.78
+            },
+            {
+              "label": "DIS",
+              "prob": 0.168
+            },
+            {
+              "label": "NEU",
+              "prob": 0.017
+            }
+          ]
+        },
+        {
+          "windowStartMs": 8000,
+          "windowEndMs": 10000,
+          "tMs": 10000,
+          "status": "usable",
+          "rmsDb": -20.9,
+          "speechRatio": 0.889,
+          "f0Hz": 115.1,
+          "f0IqrHz": 30.4,
+          "activation": 0.315,
+          "pitchMovement": 0.34,
+          "valence": -0.664,
+          "arousal": 0.681,
+          "topClasses": [
+            {
+              "label": "ANG",
+              "prob": 0.773
+            },
+            {
+              "label": "DIS",
+              "prob": 0.143
+            },
+            {
+              "label": "SUR",
+              "prob": 0.029
+            }
+          ]
+        },
+        {
+          "windowStartMs": 8500,
+          "windowEndMs": 10500,
+          "tMs": 10500,
+          "status": "usable",
+          "rmsDb": -23.3,
+          "speechRatio": 0.879,
+          "f0Hz": 109.6,
+          "f0IqrHz": 28.5,
+          "activation": 0.134,
+          "pitchMovement": 0.305,
+          "valence": -0.638,
+          "arousal": 0.53,
+          "topClasses": [
+            {
+              "label": "ANG",
+              "prob": 0.561
+            },
+            {
+              "label": "DIS",
+              "prob": 0.327
+            },
+            {
+              "label": "NEU",
+              "prob": 0.047
+            }
+          ]
+        },
+        {
+          "windowStartMs": 9000,
+          "windowEndMs": 11000,
+          "tMs": 11000,
+          "status": "usable",
+          "rmsDb": -24.9,
+          "speechRatio": 0.677,
+          "f0Hz": 105.3,
+          "f0IqrHz": 26.5,
+          "activation": 0.004,
+          "pitchMovement": 0.306,
+          "valence": -0.287,
+          "arousal": -0.162,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.484
+            },
+            {
+              "label": "DIS",
+              "prob": 0.249
+            },
+            {
+              "label": "SAD",
+              "prob": 0.179
+            }
+          ]
+        },
+        {
+          "windowStartMs": 9500,
+          "windowEndMs": 11500,
+          "tMs": 11500,
+          "status": "usable",
+          "rmsDb": -24.2,
+          "speechRatio": 0.737,
+          "f0Hz": 107.4,
+          "f0IqrHz": 35.0,
+          "activation": 0.065,
+          "pitchMovement": 0.568,
+          "valence": -0.522,
+          "arousal": -0.118,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.421
+            },
+            {
+              "label": "SAD",
+              "prob": 0.308
+            },
+            {
+              "label": "NEU",
+              "prob": 0.192
+            }
+          ]
+        },
+        {
+          "windowStartMs": 10000,
+          "windowEndMs": 12000,
+          "tMs": 12000,
+          "status": "usable",
+          "rmsDb": -23.8,
+          "speechRatio": 0.707,
+          "f0Hz": 123.1,
+          "f0IqrHz": 37.1,
+          "activation": 0.095,
+          "pitchMovement": 0.687,
+          "valence": -0.55,
+          "arousal": 0.109,
+          "topClasses": [
+            {
+              "label": "DIS",
+              "prob": 0.738
+            },
+            {
+              "label": "NEU",
+              "prob": 0.165
+            },
+            {
+              "label": "SAD",
+              "prob": 0.04
+            }
+          ]
+        },
+        {
+          "windowStartMs": 10500,
+          "windowEndMs": 12500,
+          "tMs": 12500,
+          "status": "usable",
+          "rmsDb": -25.3,
+          "speechRatio": 0.475,
+          "f0Hz": 127.0,
+          "f0IqrHz": 26.3,
+          "activation": -0.023,
+          "pitchMovement": 0.4,
+          "valence": -0.069,
+          "arousal": -0.119,
+          "topClasses": [
+            {
+              "label": "NEU",
+              "prob": 0.851
+            },
+            {
+              "label": "DIS",
+              "prob": 0.092
+            },
+            {
+              "label": "ANG",
+              "prob": 0.018
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
