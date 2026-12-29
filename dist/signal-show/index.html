@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('r4h_soundlab_scheme_v1');if(s==='light'||s==='dark'){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.theme=s;}}catch(_){}</script>
+  <meta name="theme-color" content="#f8f4ee">
   <meta name="description" content="Signal Show &amp; Same Words: Exploratory Cue Lens inquiries on prosodic trust calibration, cultural-dialogue normalization, and bold stick-figure visual match in Research4Humans.">
   <meta property="og:title" content="Signal Show &amp; Same Words | Research4Humans">
   <meta property="og:description" content="Explore how tone of voice builds trust, how AI normalizes cultural voice, and how bold stick-figure visuals match or clash with audio.">
@@ -21,44 +24,54 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="r4-header">
-  <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
-  <nav aria-label="Main">
-    <a href="/agenda/">Research</a>
-    <a href="/agenda/#demos" aria-current="page">Demos</a>
-    <a href="/notes/">Field notes</a>
-    <a href="/ethics/">Ethics</a>
-    <a href="/about/">About</a>
-    <a href="/work-with-us/">Contact</a>
-  </nav>
-</header>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <span class="brand-badge" aria-hidden="true">R4H</span>
-        <span class="brand-text">
-          <span class="brand-root">Research4Humans</span>
-          <span class="brand-sep" aria-hidden="true">/</span>
-          <span class="brand-lab">Signal Show</span>
-        </span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="/sound-lab/">Sound-Lab</a>
-        <a href="/speechbench/lab/">SpeechBench</a>
-        <a href="./index.html" aria-current="page">Signal Show</a>
-        <a href="/motion-trace-lab/">Motion-Trace Lab</a>
-      </nav>
-      <div class="mode-toggle-wrap" role="group" aria-label="Choose reading level">
-        <button type="button" class="mode-btn" data-set-mode="academic" aria-pressed="true">Researcher</button>
-        <button type="button" class="mode-btn" data-set-mode="eli5" aria-pressed="false">Explain Like I’m 5</button>
-      </div>
-    </div>
+    <a class="r4-home" href="/"><span aria-hidden="true">✳</span> Research4Humans</a>
+    <nav aria-label="Main">
+      <a href="/agenda/">Research</a>
+      <a href="/agenda/#demos" aria-current="page">Demos</a>
+      <a href="/notes/">Field notes</a>
+      <a href="/ethics/">Ethics</a>
+      <a href="/about/">About</a>
+      <a href="/work-with-us/">Contact</a>
+    </nav>
   </header>
+
+  <div class="shell lab-bar" role="region" aria-label="Sound-Lab navigation and display tools">
+    <a class="lab-brand" href="/signal-show/" aria-current="page">
+      <span class="lab-brand-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="18" r="11.5" fill="#fff8f2"/>
+          <g fill="none" stroke="#fff8f2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="10" d="M32 38 30.5 54"/>
+            <path stroke-width="7" d="M31 39 18 50 8 42 M33 39 46 47 55 29"/>
+          </g>
+        </svg>
+      </span>
+      <span>
+        Signal Show
+        <span class="lab-brand-sub">Sound-Lab Prosody Inquiry</span>
+      </span>
+    </a>
+
+    <nav class="lab-subnav" aria-label="Sound-Lab exhibits">
+      <a href="/sound-lab/">Sound-Lab</a>
+      <a href="/sound-lab/playground/">Playground</a>
+      <a href="/speechbench/lab/">SpeechBench</a>
+      <a href="/signal-show/" aria-current="page">Signal Show</a>
+    </nav>
+
+    <div class="lab-tools">
+      <button class="pill-btn" id="explain-toggle" type="button" aria-pressed="false">Explain it like I’m 5</button>
+      <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </div>
 
   <div class="eli5-banner" role="status">
     <div class="container eli5-banner-inner">
-      <span><strong>Plain-Language Mode is ON:</strong> Everyday storytelling about how tone of voice builds trust and why AI should respect cultural voice!</span>
-      <button type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" data-set-mode="academic">Switch to Researcher terms</button>
+      <span><strong>Plain-Language Mode is ON:</strong> Everyday storytelling about how tone of voice builds trust and why AI should respect cultural voice.</span>
+      <button type="button" class="tiny-btn" data-set-mode="academic">Switch to Researcher terms</button>
     </div>
   </div>
 
@@ -218,8 +231,8 @@
               Standard speech benchmarks overwhelmingly prioritize prestige-dialect text fidelity. Here, we inspect two documented local cases where cultural register interacts with neural synthesis: unintended phonological standardization on <em>“Where’s da beef?”</em> (directly linked to SpeechBench’s <code>DIALECTAL_VERNACULAR_ERASURE</code> metric, <code>CIS = 0.80</code>) and a 2×3 Voice by Stance comparison on <em>“Aight, I’ma holla at ya later.”</em>
             </p>
           </div>
-          <aside class="qc-note" style="border-left-color:var(--accent);border-color:var(--accent-border);background:linear-gradient(135deg,#fff1f2 0%,#ffffff 100%);">
-            <strong style="color:var(--accent);" data-eli5="Connected straight to SpeechBench">Cross-Lab Link to SpeechBench</strong>
+          <aside class="qc-note is-accent">
+            <strong data-eli5="Connected straight to SpeechBench">Cross-Lab Link to SpeechBench</strong>
             <span data-eli5="The Empress V4 “da to the” rewrite is scored live inside SpeechBench’s Meaning-Break Explorer, showing how a small spelling difference hides real cultural erasure.">
               The measured Empress V4 wording drift (<code>Where’s da beef?</code> to <code>Where’s the beef?</code>) is logged as item <code>SIGSHOW_WHERES_DA_BEEF</code> in <a href="/speechbench/lab/#module-2">SpeechBench Module 2</a> (WER 33.3%, CIS 0.80, Silent Meaning Break).
             </span>
@@ -240,8 +253,8 @@
               Human listeners integrate vocal prosody with visual posture and gesture. This exploratory visual-match prototype pairs Signal Show audio takes with bold, expressive on-brand stick figures across three experimental conditions: <strong>Matched Visual Congruence</strong>, <strong>Comedic Mismatch</strong>, and <strong>Audio Only</strong>.
             </p>
           </div>
-          <aside class="qc-note" style="border-left-color:var(--teal);border-color:var(--teal-border);background:linear-gradient(135deg,#f0fdfa 0%,#ffffff 100%);">
-            <strong style="color:var(--teal);" data-eli5="Why bold stick figures?">Why Bold Stick Figures?</strong>
+          <aside class="qc-note is-teal">
+            <strong data-eli5="Why bold stick figures?">Why Bold Stick Figures?</strong>
             <span data-eli5="Bold stick figures keep the mood warm, funny, and inviting while isolating pure posture and gesture without distracting faces or photo backgrounds!">
               Minimalist bold stick figures add warm humor for public science sharing while isolating posture, gesture, and stance cues without photographic confounds.
             </span>
@@ -299,12 +312,13 @@
 </section>
 <footer class="site-footer">
     <div class="container footer-grid">
-      <p><strong>Research4Humans · Signal Show &amp; Same Words</strong> · Exploratory Cue Lens inquiries. Audio generated via local VoiceStudio and ElevenLabs (elevenlabs.io); local review pending final redistribution check. Your playback stays in your browser; if aggregate Cloudflare Web Analytics is enabled for Research4Humans, it counts page visits by URL only and never records clip interactions.</p>
-      <p><a href="/">R4H Home</a> · <a href="/sound-lab/">Sound-Lab</a> · <a href="/speechbench/lab/">SpeechBench</a> · <a href="/motion-trace-lab/">Motion-Trace Lab</a> · <a href="/cognitive-experiments/">Cognition Lab</a></p>
+      <p><strong>Research4Humans · Signal Show &amp; Same Words</strong> · Exploratory Cue Lens inquiries. Audio generated via local VoiceStudio and ElevenLabs (elevenlabs.io); local review pending final redistribution check. Your playback stays in your browser; <a href="/ethics/">Demo privacy</a>.</p>
+      <p><a href="/">R4H Home</a> · <a href="/sound-lab/">Sound-Lab</a> · <a href="/sound-lab/playground/">Playground</a> · <a href="/speechbench/lab/">SpeechBench</a> · <a href="/agenda/#demos">All Demos</a></p>
     </div>
   </footer>
 
   <script src="/shared/r4h-mode.js"></script>
+  <script src="/shared/sound-family-ui.js"></script>
   <script src="data/signal_show_measured.js"></script>
   <script src="app.js"></script>
 </body>
