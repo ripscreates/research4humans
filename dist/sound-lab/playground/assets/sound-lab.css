@@ -91,6 +91,7 @@
     --berry-soft: #3a1a28;
     --berry-ink: #ffd4df;
     --coral: #ff947c;
+    --coral-ink: #2c0b04;
     --coral-soft: #3c201a;
     --coral-border: #8d4334;
     --gold: #ffd479;
@@ -149,6 +150,7 @@
   --berry-soft: #3a1a28;
   --berry-ink: #ffd4df;
   --coral: #ff947c;
+  --coral-ink: #2c0b04;
   --coral-soft: #3c201a;
   --coral-border: #8d4334;
   --gold: #ffd479;
@@ -302,6 +304,27 @@ button, input, select { font: inherit; }
   color: var(--muted);
 }
 
+.lab-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.lab-subnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 2px;
+}
+.lab-subnav a:hover,
+.lab-subnav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
 .lab-tools {
   display: flex;
   flex-wrap: wrap;
@@ -423,14 +446,14 @@ button, input, select { font: inherit; }
   border-radius: 999px;
   border: 1.5px solid var(--coral);
   background: var(--coral);
-  color: #ffffff;
+  color: var(--coral-ink, #ffffff);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition: opacity 0.16s ease;
 }
-.btn-coral:hover { opacity: 0.92; color: #ffffff; }
+.btn-coral:hover { opacity: 0.92; color: var(--coral-ink, #ffffff); }
 
 .btn-secondary {
   display: inline-flex;
