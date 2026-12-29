@@ -10,7 +10,7 @@ const progress = document.querySelector('#progress');
 const slides = [
   [3, 'Would you trust this voice?', 'Explore the Same Words study concept', '#voice', 6],
   [2, 'How much of an expression is enough?', 'Explore Cue Lens', '/case-study/cue-lens/', 10],
-  [4, 'What can we understand without understanding the words?', 'Explore the research agenda', '/agenda/#dissertation', 3],
+  [4, 'What can we understand without understanding the words?', 'Explore the Sound-Lab Playground', '/sound-lab/playground/', 3],
   [1, 'What makes an interaction feel human?', 'Read the research questions', '#questions', 11.5],
   [5, 'Can we communicate without speaking?', 'Explore the interactive demos', '/agenda/#demos', 7],
   [0, 'How do we decide what to do next?', 'Explore Cognition Lab', '/cognitive-experiments/', 2.5],
