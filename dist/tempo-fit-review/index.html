@@ -1,0 +1,1915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" href="data:," />
+<title>Tempo Fit Reviewer Demo</title>
+<style>
+  :root{
+    --paper:#fdfdfa; --paper2:#f4f7f5; --ink:#1c2b33; --muted:#5b6b72;
+    --grid:rgba(43,108,128,.13); --grid2:rgba(43,108,128,.07);
+    --teal:#0f766e; --teal-soft:#d9efec; --coral:#e4572e; --coral-soft:#fde7de;
+    --mustard:#b7791f; --mustard-soft:#f7ecd2; --violet:#6d5bd0; --violet-soft:#e7e3fb;
+    --line:#cfdcd8; --card:#ffffff; --shadow:0 18px 45px rgba(28,60,66,.13);
+    --margin-line:rgba(228,87,46,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#101a1e; --paper2:#162227; --ink:#eef4f2; --muted:#a9babd;
+      --grid:rgba(125,211,199,.14); --grid2:rgba(125,211,199,.07);
+      --teal:#2dd4bf; --teal-soft:#123b38; --coral:#ff8a5c; --coral-soft:#47271a;
+      --mustard:#f2c14e; --mustard-soft:#40351a; --violet:#b7aaff; --violet-soft:#2d2852;
+      --line:#2c4148; --card:#17242a; --shadow:0 18px 45px rgba(0,0,0,.4);
+      --margin-line:rgba(255,138,92,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:
+      linear-gradient(var(--grid2) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      var(--paper2);
+    background-size:22px 22px,22px 22px,110px 110px,110px 110px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  button:disabled{cursor:not-allowed;opacity:.45}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 16px 56px}
+  header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem;letter-spacing:.04em;color:var(--muted)}
+  .brand strong{color:var(--ink)}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:var(--mustard-soft);color:var(--ink);
+    border:1.5px dashed var(--mustard);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+  .steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+  .step-chip{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.72rem;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);background:var(--card)}
+  .step-chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+  .step-chip.done{background:var(--teal-soft);color:var(--ink);border-color:var(--teal)}
+  .sheet{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:30px 30px 30px 52px;overflow:hidden;
+  }
+  .sheet::before{content:"";position:absolute;top:0;bottom:0;left:34px;width:2px;background:var(--margin-line)}
+  .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(var(--grid2) 1px,transparent 1px);background-size:100% 30px;opacity:.55}
+  .sheet>*{position:relative;z-index:1}
+  @media(max-width:640px){.sheet{padding:24px 18px 24px 34px}.sheet::before{left:20px}}
+  h1{font-family:Georgia,"Iowan Old Style",serif;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02;margin:.1em 0 .35em;font-weight:700}
+  h2{font-family:Georgia,"Iowan Old Style",serif;font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.1;margin:.1em 0 .4em}
+  h3{font-size:1.02rem;margin:1.2em 0 .45em}
+  p{line-height:1.6}
+  .lede{font-size:1.12rem;max-width:42em}
+  .muted{color:var(--muted)}
+  .small{font-size:.9rem}
+  .kicker{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .contrast{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+  @media(max-width:640px){.contrast{grid-template-columns:1fr}}
+  .note{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+  .note.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .note.coral{border-color:var(--coral);background:var(--coral-soft)}
+  .note h3{margin-top:0}
+  .note p{margin:.3em 0}
+  .callouts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+  .callout{display:flex;gap:9px;align-items:flex-start;border:1px dashed var(--line);border-radius:12px;padding:11px 14px;background:var(--paper);max-width:100%}
+  .callout .ic{font-size:1.1rem;line-height:1.3}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+  .btn{border-radius:999px;border:2px solid var(--ink);padding:12px 26px;font-weight:800;font-size:1rem;background:var(--ink);color:var(--paper);transition:transform .12s ease}
+  .btn:hover:not(:disabled){transform:translateY(-1px)}
+  .btn.secondary{background:transparent;color:var(--ink)}
+  .btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media(prefers-color-scheme:dark){.btn.teal{color:#06231f}}
+  .btn.small-btn{padding:9px 18px;font-size:.92rem}
+  .hidden{display:none !important}
+  /* sliders */
+  .slider-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin-top:10px}
+  @media(max-width:700px){.slider-grid{grid-template-columns:1fr}}
+  .slider-row{padding:9px 0 4px;border-bottom:1px dotted var(--line)}
+  .slider-row label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.96rem}
+  .slider-row label .val{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--teal);min-width:2.2em;text-align:right}
+  .slider-row .ends{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:2px}
+  input[type=range]{width:100%;height:36px;accent-color:var(--teal);margin:0;cursor:pointer}
+  .slider-row.required label::after{content:"needed";font-family:ui-monospace,monospace;font-size:.66rem;letter-spacing:.06em;
+    background:var(--mustard-soft);border:1px dashed var(--mustard);border-radius:999px;padding:2px 8px;align-self:center}
+  .slider-row.touched.required label::after{content:"set";background:var(--teal-soft);border-color:var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+  .chip{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;min-height:44px}
+  .chip[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft)}
+  /* tap pad */
+  .tap-zone{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin-top:16px}
+  @media(max-width:700px){.tap-zone{grid-template-columns:1fr}}
+  #tapPad{
+    width:100%;aspect-ratio:1.25;border-radius:26px;border:3px solid var(--teal);
+    background:radial-gradient(circle at 50% 42%,var(--teal-soft),var(--paper) 72%);
+    color:var(--ink);font-family:Georgia,serif;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden;
+  }
+  #tapPad .sub{font-family:ui-monospace,monospace;font-size:.78rem;font-weight:400;color:var(--muted)}
+  #tapPad.pulse{animation:padpulse .22s ease}
+  @keyframes padpulse{0%{transform:scale(.985);border-color:var(--coral)}100%{transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){#tapPad.pulse{animation:none}.btn{transition:none}}
+  .readouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .readout{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--paper)}
+  .readout .num{font-family:ui-monospace,Menlo,monospace;font-size:1.7rem;font-weight:700;line-height:1.1}
+  .readout .lab{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .meter{height:10px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);overflow:hidden;margin-top:14px}
+  .meter>div{height:100%;background:var(--teal);width:0%;transition:width .2s ease}
+  /* preferred pulse */
+  .bpm-big{font-family:ui-monospace,Menlo,monospace;font-size:clamp(3rem,11vw,4.6rem);font-weight:700;line-height:1;text-align:center}
+  .bpm-big small{font-size:1rem;color:var(--muted);font-weight:400}
+  .nudge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 6px}
+  .nudge{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;min-width:64px}
+  .beat-dot{width:18px;height:18px;border-radius:50%;background:var(--line);margin:14px auto 0;transition:background .05s,transform .05s}
+  .beat-dot.on{background:var(--coral);transform:scale(1.35)}
+  /* trials */
+  .trial-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  .texture-tag{font-family:ui-monospace,monospace;font-size:.8rem;font-weight:700;border-radius:999px;padding:6px 13px;border:1.5px solid}
+  .texture-tag.warm{background:var(--coral-soft);border-color:var(--coral)}
+  .texture-tag.bright{background:var(--mustard-soft);border-color:var(--mustard)}
+  .texture-tag.industrial{background:var(--violet-soft);border-color:var(--violet)}
+  .player{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0 6px;border:1.5px solid var(--line);
+    border-radius:16px;padding:16px;background:var(--paper)}
+  .play-btn{width:64px;height:64px;border-radius:50%;border:3px solid var(--teal);background:var(--teal-soft);
+    font-size:1.5rem;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+  .player .track{flex:1;min-width:170px}
+  .player .track .meter{margin-top:6px}
+  .player .time{font-family:ui-monospace,monospace;font-size:.85rem;color:var(--muted)}
+  .bars{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:8px}
+  .bars i{flex:1;background:var(--line);border-radius:3px 3px 0 0;min-height:4px}
+  .bars.playing i{background:var(--teal);animation:eq .7s ease-in-out infinite alternate}
+  @media(prefers-reduced-motion:reduce){.bars.playing i{animation:none}}
+  @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+  /* choice */
+  .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:640px){.ab-grid{grid-template-columns:1fr}}
+  .ab-card{border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--paper);text-align:center}
+  .ab-card.picked{border-color:var(--teal);background:var(--teal-soft)}
+  .ab-card .letter{font-family:Georgia,serif;font-size:2.6rem;font-weight:700;line-height:1}
+  /* results */
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}
+  @media(max-width:760px){.result-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.result-grid{grid-template-columns:1fr}}
+  .stat{border:1.5px solid var(--line);border-radius:15px;padding:15px 17px;background:var(--paper)}
+  .stat .num{font-family:ui-monospace,Menlo,monospace;font-size:1.85rem;font-weight:700;line-height:1.15}
+  .stat .lab{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .stat p{margin:.45em 0 0;font-size:.92rem}
+  .chart-box{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--paper);margin:16px 0}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin-top:8px}
+  .legend span{display:inline-flex;gap:6px;align-items:center}
+  .swatch{width:12px;height:12px;border-radius:50%;display:inline-block}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px dotted var(--line)}
+  th{font-family:ui-monospace,monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .table-scroll{overflow-x:auto}
+  @media(max-width:640px){
+    table{font-size:.8rem;table-layout:fixed}
+    th,td{padding:7px 5px;overflow-wrap:break-word}
+    th{font-size:.62rem}
+    .table-scroll{overflow-x:visible}
+  }
+  .methods{margin-top:28px;border-top:2px dashed var(--line);padding-top:16px}
+  footer{margin-top:18px;color:var(--muted);font-size:.86rem;line-height:1.6;padding:0 4px}
+
+  /* stages hub + reviewer */
+  .stage-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .stage-nav button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.9rem}
+  .stage-nav button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media(prefers-color-scheme:dark){.stage-nav button.on{color:#06231f}}
+  .hub{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+  @media(max-width:700px){.hub{grid-template-columns:1fr}}
+  .hub-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+  .hub-card h3{margin:0;font-family:Georgia,serif;font-size:1.25rem}
+  .hub-card p{margin:0;font-size:.94rem}
+  .hub-card .meta{font-family:ui-monospace,monospace;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .hub-card .actions{margin-top:auto;padding-top:10px}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  @media(max-width:700px){.info-grid{grid-template-columns:1fr}}
+  .info{border:1px dashed var(--line);border-radius:13px;padding:13px 15px;background:var(--paper);font-size:.93rem}
+  .info strong{display:block;margin-bottom:3px}
+  .panel{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--paper);margin:16px 0}
+  .panel h3{margin-top:0}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:700px){.field-grid{grid-template-columns:1fr}}
+  .field label{display:block;font-weight:700;margin-bottom:5px;font-size:.95rem}
+  .field input[type=number]{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:1rem}
+  .field .hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+  .big-count{font-family:ui-monospace,monospace;font-size:3rem;font-weight:700;text-align:center;line-height:1.1}
+  .breath-ring{width:118px;height:118px;border-radius:50%;border:3px solid var(--teal);background:var(--teal-soft);margin:14px auto;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:10px;transition:transform 3.6s ease-in-out}
+  .breath-ring.grow{transform:scale(1.22)}
+  @media(prefers-reduced-motion:reduce){.breath-ring{transition:none}}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 86px;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+  @media(max-width:560px){.bar-row{grid-template-columns:104px 1fr 70px;font-size:.84rem}}
+  .bar-track{height:16px;border:1px solid var(--line);border-radius:99px;background:var(--paper2);overflow:hidden}
+  .bar-fill{height:100%;background:var(--teal)}
+  .bar-fill.coral{background:var(--coral)} .bar-fill.violet{background:var(--violet)} .bar-fill.mustard{background:var(--mustard)}
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  @media(max-width:760px){.ladder{grid-template-columns:1fr 1fr}}
+  @media(max-width:440px){.ladder{grid-template-columns:1fr}}
+  .ladder button{text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:13px 14px;font-weight:700}
+  .ladder button[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft)}
+  .ladder button small{display:block;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.4}
+  .q-list li{margin:.55em 0;line-height:1.55}
+  details{border:1px dashed var(--line);border-radius:13px;padding:12px 15px;background:var(--paper);margin:14px 0}
+  summary{font-weight:800;cursor:pointer;min-height:32px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div role="note" style="margin:12px auto;max-width:980px;padding:12px 16px;border:2px dashed #b7791f;border-radius:12px;background:rgba(247,236,210,.65);font:600 14px/1.5 system-ui,sans-serif;">Reviewer demo only. Not research participation. Not recruiting. This unlisted page should be gated by Cloudflare Access before it is shared for professor feedback on a possible February IRB submission. No data leaves your browser.</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><strong>Research4Humans</strong> / Tempo Fit / Stages 1 to 4 reviewer demo</div>
+    <div class="badge"><span class="dot"></span>Demo prototype. Not research participation. Not recruiting.</div>
+  </header>
+
+  <nav class="stage-nav" aria-label="Tempo Fit stages">
+    <button data-nav="welcome" class="on">Stages hub</button>
+    <button data-nav="state">Stage 1 Find My Pace</button>
+    <button data-nav="stage2">Stage 2 State Shift</button>
+    <button data-nav="stage3">Stage 3 Body Layer</button>
+    <button data-nav="stage4">Stage 4 Voice Fit</button>
+    <button data-nav="reviewer">Reviewer packet</button>
+  </nav>
+  <nav class="steps" aria-label="Prototype progress" id="stepChips">
+    <span class="step-chip on" data-step="welcome">1 Welcome</span>
+    <span class="step-chip" data-step="state">2 State check</span>
+    <span class="step-chip" data-step="tap">3 Your pace</span>
+    <span class="step-chip" data-step="trials">4 Listening trials</span>
+    <span class="step-chip" data-step="choice">5 Choice</span>
+    <span class="step-chip" data-step="results">6 Your fit curve</span>
+  </nav>
+
+  <main class="sheet">
+
+    <!-- 1 WELCOME -->
+    <section id="screen-welcome" aria-labelledby="welcome-h">
+      <p class="kicker">Find My Pace</p>
+      <h1 id="welcome-h">What tempo feels like you?</h1>
+      <div class="contrast">
+        <div class="note teal">
+          <h3>Cue Lens asks</h3>
+          <p>How accurately, and how confidently, do we read expression in <strong>others</strong>?</p>
+        </div>
+        <div class="note coral">
+          <h3>Tempo Fit asks</h3>
+          <p>How accurately, and how confidently, do we read fit in <strong>ourselves</strong>?</p>
+        </div>
+      </div>
+      <p class="lede">In about 3 minutes you will tap your natural pace, nudge a pulse until it feels right, then rate short music loops played at tempos near and far from that pace. At the end you get a personal fit curve: how felt fit changes as tempo moves away from your profile.</p>
+      <div class="callouts">
+        <div class="callout"><span class="ic" aria-hidden="true">&#127911;</span><span><strong>Headphones help</strong> if you have them. Speakers work too.</span></div>
+        <div class="callout"><span class="ic" aria-hidden="true">&#128264;</span><span><strong>Volume is capped low</strong> in the prototype. Set your device to a comfortable level first.</span></div>
+        <div class="callout"><span class="ic" aria-hidden="true">&#128274;</span><span><strong>No data leaves the browser.</strong> Nothing is sent, saved, or tracked. Downloads at the end are generated on your device.</span></div>
+      </div>
+      <p class="muted small">All music here is generated live in your browser. No recordings, no copyrighted tracks. There are no right answers. Rate what you actually feel, including boredom or irritation. Clash is data too.</p>
+
+      <h2 style="margin-top:26px">Four stages, one question</h2>
+      <p class="muted">Each stage is playable on its own in about 2 to 4 minutes. Stage 1 is the full original flow. Stages 2 to 4 are compressed reviewer demos of the proposed follow-on studies. Nothing here recruits participants or collects data.</p>
+      <div class="hub">
+        <div class="hub-card"><span class="meta">Stage 1 / about 3 min</span><h3>Find My Pace</h3>
+          <p>Tap a spontaneous pace, tune a preferred pulse, rate loops at matched and mismatched tempos, see a personal fit curve.</p>
+          <p><strong>Hypothesis:</strong> felt fit peaks near the personal profile and falls with tempo distance.</p>
+          <div class="actions"><button class="btn small-btn" data-nav="state">Play Stage 1</button></div></div>
+        <div class="hub-card"><span class="meta">Stage 2 / about 3 min</span><h3>State Shift</h3>
+          <p>Does the pace that feels like you move when you settle versus activate? Includes expert cohorts and the Carstensen lifespan layer.</p>
+          <p><strong>Hypothesis:</strong> preferred tempo and fit peak shift with state, and experts shift differently.</p>
+          <div class="actions"><button class="btn small-btn" data-nav="stage2">Play Stage 2</button></div></div>
+        <div class="hub-card"><span class="meta">Stage 3 / about 2 min</span><h3>Body Layer</h3>
+          <p>Manual, optional body numbers only: heart rate if known, breathing pace by tap counter, hearing sensitivity self-report.</p>
+          <p><strong>Hypothesis:</strong> body rhythms relate to preferred pulse without being the same thing as it.</p>
+          <div class="actions"><button class="btn small-btn" data-nav="stage3">Play Stage 3</button></div></div>
+        <div class="hub-card"><span class="meta">Stage 4 / about 3 min</span><h3>Voice Fit / Adaptive Fit</h3>
+          <p>Generated voice-like phrases at varied speech tempo, pitch, pauses, and roughness. Then two adaptive music strategies head to head.</p>
+          <p><strong>Hypothesis:</strong> voice pace and adaptive shifting regulate better when they start from fit.</p>
+          <div class="actions"><button class="btn small-btn" data-nav="stage4">Play Stage 4</button></div></div>
+      </div>
+      <div class="note mustard" style="border-color:var(--mustard);background:var(--mustard-soft)">
+        <h3>For the reviewer</h3>
+        <p>The reviewer packet gathers the study arc, a stage table, and the IRB design questions where professor feedback would most help: standalone sister study or part of Cue Lens, online first, stimulus licensing, physiology burden, expert cohorts, the Carstensen layer, and February submission timing.</p>
+        <div class="actions"><button class="btn secondary small-btn" data-nav="reviewer">Open reviewer packet</button></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="startBtn">Start Stage 1</button>
+        <span class="muted small">About 3 minutes. You can stop any sound at any time.</span>
+      </div>
+    </section>
+
+    <!-- 2 STATE -->
+    <section id="screen-state" class="hidden" aria-labelledby="state-h">
+      <p class="kicker">Step 2 / State check</p>
+      <h2 id="state-h">How are you arriving?</h2>
+      <p class="muted">Your pace may depend on your state, so Stage 1 records the state first. Slide each one to where you are right now.</p>
+      <div class="slider-grid" id="stateSliders"></div>
+      <h3>Right now, time feels...</h3>
+      <div class="chips" id="ftpChips" role="group" aria-label="Future time perspective">
+        <button class="chip" data-ftp="open-ended" aria-pressed="false">Open-ended</button>
+        <button class="chip" data-ftp="mixed" aria-pressed="false">Mixed</button>
+        <button class="chip" data-ftp="limited" aria-pressed="false">Limited</button>
+        <button class="chip" data-ftp="skip" aria-pressed="false">Skip this one</button>
+      </div>
+      <p class="muted small">Optional. In the full study this single item stands in for future time perspective, a lifespan layer from Carstensen's socioemotional selectivity work: how open or limited time feels may shape how selective we are about sound that feels meaningful.</p>
+      <div class="actions">
+        <button class="btn" id="stateNext">Continue to tapping</button>
+        <button class="btn secondary" data-back="welcome">Back</button>
+      </div>
+    </section>
+
+    <!-- 3 TAPPING -->
+    <section id="screen-tap" class="hidden" aria-labelledby="tap-h">
+      <p class="kicker">Step 3a / Spontaneous tapping</p>
+      <h2 id="tap-h">Tap at a comfortable, steady pace.</h2>
+      <p class="muted">No music, no counting out loud. Tap the pad, or press the spacebar, at whatever pace feels natural and easy to keep. Aim for about 20 seconds, at least 16 taps.</p>
+      <div class="tap-zone">
+        <button id="tapPad" aria-label="Tap pad. Tap repeatedly at a comfortable steady pace, or press spacebar.">
+          <span id="tapPadMain">Tap here</span>
+          <span class="sub">or press spacebar</span>
+        </button>
+        <div>
+          <div class="readouts">
+            <div class="readout"><div class="num" id="tapCount">0</div><div class="lab">Taps</div></div>
+            <div class="readout"><div class="num" id="tapTime">20.0</div><div class="lab">Seconds left</div></div>
+            <div class="readout"><div class="num" id="tapBpm">--</div><div class="lab">Median pace, BPM</div></div>
+            <div class="readout"><div class="num" id="tapStability">--</div><div class="lab">Interval stability</div></div>
+          </div>
+          <div class="meter" aria-hidden="true"><div id="tapMeter"></div></div>
+          <p class="small muted" id="tapHint" aria-live="polite">Your first tap starts the clock.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="tapNext" disabled>Use this pace</button>
+        <button class="btn secondary" id="tapRedo">Redo tapping</button>
+        <button class="btn secondary" data-back="state">Back</button>
+      </div>
+    </section>
+
+    <!-- 3B PREFERRED -->
+    <section id="screen-preferred" class="hidden" aria-labelledby="pref-h">
+      <p class="kicker">Step 3b / Preferred pulse</p>
+      <h2 id="pref-h">Now tune the pulse until it feels like yours.</h2>
+      <p class="muted">This starts at your tapping pace. Play the soft pulse and nudge it up or down. Stop where you would happily keep listening. Tapping pace and preferred pulse are saved separately, because they may not be the same thing.</p>
+      <div class="bpm-big"><span id="prefBpm">--</span> <small>BPM</small></div>
+      <div class="beat-dot" id="beatDot" aria-hidden="true"></div>
+      <div class="nudge-row">
+        <button class="nudge" data-nudge="-5" aria-label="Decrease tempo by 5 BPM">-5</button>
+        <button class="nudge" data-nudge="-1" aria-label="Decrease tempo by 1 BPM">-1</button>
+        <button class="btn teal" id="metroBtn" aria-pressed="false">&#9654; Play pulse</button>
+        <button class="nudge" data-nudge="1" aria-label="Increase tempo by 1 BPM">+1</button>
+        <button class="nudge" data-nudge="5" aria-label="Increase tempo by 5 BPM">+5</button>
+      </div>
+      <label class="small muted" for="prefSlider">Fine tune, 40 to 240 BPM</label>
+      <input type="range" id="prefSlider" min="40" max="240" step="1" value="90" aria-label="Preferred pulse in BPM" />
+      <p class="small muted" id="prefCompare" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn" id="prefNext">This is my pace. Start listening trials</button>
+        <button class="btn secondary" data-back="tap">Back to tapping</button>
+      </div>
+    </section>
+
+    <!-- 4 TRIALS -->
+    <section id="screen-trials" class="hidden" aria-labelledby="trial-h">
+      <div class="trial-head">
+        <div>
+          <p class="kicker">Step 4 / Listening trials</p>
+          <h2 id="trial-h">Trial <span id="trialNum">1</span> of 12</h2>
+        </div>
+        <span class="texture-tag warm" id="trialTexture">Warm pulse</span>
+      </div>
+      <p class="muted">Each loop plays at a tempo somewhere around your pace. The exact tempo is hidden until your results. Listen for a few seconds, then rate what you feel. <strong>Felt fit</strong> and <strong>confidence</strong> need a deliberate slide. The rest are quick if you want them.</p>
+      <div class="player">
+        <button class="play-btn" id="trialPlay" aria-label="Play this loop" aria-pressed="false">&#9654;</button>
+        <div class="track">
+          <div class="time"><span id="trialTime">0.0</span> / 12.0 seconds <span class="muted">(loops stop on their own)</span></div>
+          <div class="meter" aria-hidden="true"><div id="trialMeter"></div></div>
+          <div class="bars" id="trialBars" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="slider-grid" id="trialSliders"></div>
+      <div class="actions">
+        <button class="btn" id="trialNext" disabled>Next trial</button>
+        <button class="btn secondary" id="trialBack">Back</button>
+        <span class="muted small" id="trialHint">Slide felt fit and confidence to continue.</span>
+      </div>
+    </section>
+
+    <!-- 5 CHOICE -->
+    <section id="screen-choice" class="hidden" aria-labelledby="choice-h">
+      <p class="kicker">Step 5 / Choice task</p>
+      <h2 id="choice-h">Which one would you keep listening to?</h2>
+      <p class="muted">Same texture, two tempos. One matches your pace, one does not. Play both, pick one, then say how confident you are. Which is which stays hidden until your results.</p>
+      <div class="ab-grid">
+        <div class="ab-card" id="cardA">
+          <div class="letter">A</div>
+          <div class="actions" style="justify-content:center">
+            <button class="btn teal small-btn" id="playA" aria-pressed="false">&#9654; Play A</button>
+            <button class="btn secondary small-btn" id="pickA" aria-pressed="false">Keep A</button>
+          </div>
+          <p class="small muted" id="timeA">Not played yet</p>
+        </div>
+        <div class="ab-card" id="cardB">
+          <div class="letter">B</div>
+          <div class="actions" style="justify-content:center">
+            <button class="btn teal small-btn" id="playB" aria-pressed="false">&#9654; Play B</button>
+            <button class="btn secondary small-btn" id="pickB" aria-pressed="false">Keep B</button>
+          </div>
+          <p class="small muted" id="timeB">Not played yet</p>
+        </div>
+      </div>
+      <div class="slider-grid" style="grid-template-columns:1fr;max-width:560px">
+        <div class="slider-row required" id="choiceConfRow">
+          <label for="choiceConf">Confidence in this choice <span class="val" id="choiceConfVal">50</span></label>
+          <input type="range" id="choiceConf" min="0" max="100" value="50" aria-label="Confidence in this choice" />
+          <div class="ends"><span>Guessing</span><span>Certain</span></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="choiceNext" disabled>See my fit curve</button>
+        <span class="muted small" id="choiceHint">Pick A or B, and slide confidence.</span>
+      </div>
+    </section>
+
+    <!-- 6 RESULTS -->
+    <section id="screen-results" class="hidden" aria-labelledby="results-h">
+      <p class="kicker">Step 6 / Your fit curve</p>
+      <h2 id="results-h">Your pace, mapped for one session.</h2>
+      <p class="muted" id="resultsIntro"></p>
+
+      <div class="result-grid" id="statGrid"></div>
+
+      <div class="chart-box">
+        <h3 style="margin-top:0">Felt fit by tempo distance from your pace</h3>
+        <div id="chart"></div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#e4572e"></i>Warm pulse</span>
+          <span><i class="swatch" style="background:#b7791f"></i>Bright groove</span>
+          <span><i class="swatch" style="background:#6d5bd0"></i>Industrial texture</span>
+          <span>Line connects average fit at each tempo condition.</span>
+        </div>
+        <p class="small muted">Distance is on a doubling scale, so half tempo and double tempo sit at equal distances from your pace. The two inner gridlines mark 12 percent slow and 12 percent fast. That is how tempo perception roughly works, and why the harmonic condition is interesting: it is far in BPM but related in feel.</p>
+      </div>
+
+      <h3>What this session suggests</h3>
+      <div id="interpretation"></div>
+
+      <h3>Texture notes</h3>
+      <div class="table-scroll"><table id="textureTable" aria-label="Average ratings by texture"></table></div>
+
+      <h3>Condition reveal</h3>
+      <div class="table-scroll"><table id="conditionTable" aria-label="Average ratings by tempo condition"></table></div>
+
+      <div class="note" style="margin-top:20px">
+        <h3>Read this with care</h3>
+        <p>Demo only, one short session, twelve loops. A resonance profile is not a fixed frequency and this is not a diagnosis of anything. State, sleep, familiarity, volume, and the room you are in could all move these numbers tomorrow. The interesting question is whether the shape repeats.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="downloadJson">Download session JSON</button>
+        <button class="btn secondary" id="downloadCsv">Download trials CSV</button>
+        <button class="btn secondary" id="restartBtn">Restart demo</button>
+      </div>
+      <p class="small muted">Downloads are created locally in your browser. Nothing was uploaded at any point.</p>
+    </section>
+
+
+    <!-- STAGE 2 -->
+    <section id="screen-stage2" class="hidden" aria-labelledby="s2-h">
+      <p class="kicker">Stage 2 / State Shift</p>
+      <h2 id="s2-h">Does your pace move with your state?</h2>
+      <p class="muted">Baseline first, then two short loop sets: one after a settle prompt, one after an activate prompt. Tempo labels stay hidden while you rate. About 3 minutes. You can skip either breathing prompt.</p>
+      <details><summary>Methods, hypothesis, falsifier, burden</summary>
+        <div class="info-grid">
+          <div class="info"><strong>Hypothesis</strong>Preferred tempo and the fit peak shift toward slower under settle and faster under activate, and confidence tracks the shift.</div>
+          <div class="info"><strong>Falsifier</strong>If state prompts move self-reported calm and energy but preferred tempo and fit peak do not move at all, pace is trait-like, not state-like, and Stage 2 collapses into Stage 1.</div>
+          <div class="info"><strong>Burden</strong>Online, about 12 minutes in the full study. Imagined or lightly induced state only. No deception, no stressor task in version one.</div>
+          <div class="info"><strong>Feedback that helps</strong>Is a breathing and counting induction strong enough, or does the design need a validated mood induction? Within-person crossover order and washout length?</div>
+        </div>
+      </details>
+
+      <div class="panel" id="s2-baseline">
+        <h3>1. Baseline</h3>
+        <div class="slider-grid" id="s2StateSliders"></div>
+        <h3>Your baseline preferred pulse</h3>
+        <p class="small muted">Slide to a tempo that feels like yours right now, and test it with the loop. If you played Stage 1, this starts at your Stage 1 pace.</p>
+        <div class="bpm-big"><span id="s2BaseBpm">92</span> <small>BPM</small></div>
+        <input type="range" id="s2BaseSlider" min="50" max="160" step="1" value="92" aria-label="Baseline preferred pulse in BPM">
+        <div class="actions"><button class="btn teal small-btn" id="s2BasePlay" aria-pressed="false">&#9654; Play baseline loop</button></div>
+        <h3>Right now, time feels...</h3>
+        <div class="chips" id="s2Ftp" role="group" aria-label="Future time perspective">
+          <button class="chip" data-v="open-ended" aria-pressed="false">Open-ended</button>
+          <button class="chip" data-v="mixed" aria-pressed="false">Mixed</button>
+          <button class="chip" data-v="limited" aria-pressed="false">Limited</button>
+          <button class="chip" data-v="skip" aria-pressed="false">Skip</button>
+        </div>
+        <p class="small muted">Carstensen layer: socioemotional selectivity theory holds that when time feels limited, people invest more in emotionally meaningful goals. Here that predicts sharper selectivity for high-fit sound, independent of age. One item in the demo, a fuller future time perspective scale in the study.</p>
+        <h3>Which listener are you closest to?</h3>
+        <p class="small muted">Demo only. This picks which cohort module questions you see. It does not collect identity, and the full study would verify training history with screening items.</p>
+        <div class="chips" id="s2Cohort" role="group" aria-label="Expert cohort">
+          <button class="chip" data-v="general" aria-pressed="true">General listener</button>
+          <button class="chip" data-v="dancer" aria-pressed="false">Dancer</button>
+          <button class="chip" data-v="musician" aria-pressed="false">Musician</button>
+          <button class="chip" data-v="dj" aria-pressed="false">DJ / producer</button>
+          <button class="chip" data-v="opera" aria-pressed="false">Opera singer</button>
+        </div>
+        <div class="note teal" id="s2Module"></div>
+        <div class="actions"><button class="btn" id="s2Start">Start settle set</button></div>
+      </div>
+
+      <div class="panel hidden" id="s2-breathe">
+        <h3 id="s2BreatheTitle">Settle prompt</h3>
+        <p id="s2BreatheText" class="muted"></p>
+        <div class="breath-ring" id="s2Ring">Ready</div>
+        <p class="small muted" id="s2BreatheCount" aria-live="polite">About 16 seconds, or skip straight to the loops. The prompt is the point, not endurance.</p>
+        <div class="actions">
+          <button class="btn teal" id="s2BreatheGo">Begin prompt</button>
+          <button class="btn secondary" id="s2BreatheSkip">Skip to loops</button>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="s2-trial">
+        <div class="trial-head"><h3 id="s2TrialTitle" style="margin:0">Settle set, loop 1 of 2</h3><span class="texture-tag warm" id="s2Texture">Warm pulse</span></div>
+        <p class="muted small">Listen a few seconds. Rate felt fit and confidence. Exact tempo is revealed in your Stage 2 summary.</p>
+        <div class="player">
+          <button class="play-btn" id="s2Play" aria-label="Play this loop" aria-pressed="false">&#9654;</button>
+          <div class="track"><div class="time"><span id="s2Time">0.0</span> / 8.0 seconds</div>
+          <div class="meter" aria-hidden="true"><div id="s2Meter"></div></div></div>
+        </div>
+        <div class="slider-grid" id="s2TrialSliders"></div>
+        <div class="actions"><button class="btn" id="s2TrialNext" disabled>Next</button>
+        <span class="muted small" id="s2TrialHint">Slide felt fit and confidence to continue.</span></div>
+      </div>
+
+      <div class="panel hidden" id="s2-tune">
+        <h3 id="s2TuneTitle">Tune your pace in this state</h3>
+        <p class="muted small">Slide until the pulse feels like yours in this state. Test with the loop if you like.</p>
+        <div class="bpm-big"><span id="s2TuneBpm">92</span> <small>BPM</small></div>
+        <input type="range" id="s2TuneSlider" min="50" max="160" step="1" value="92" aria-label="Preferred pulse in this state">
+        <div class="actions">
+          <button class="btn teal small-btn" id="s2TunePlay" aria-pressed="false">&#9654; Play this tempo</button>
+          <button class="btn" id="s2TuneNext">Save this pace</button>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="s2-results">
+        <h3>Stage 2 summary: did the pace move?</h3>
+        <div id="s2Summary"></div>
+        <div class="note" style="margin-top:14px"><h3>Read with care</h3>
+        <p>Two loops per state and an imagined induction cannot prove a state effect. The study version repeats sets, counterbalances order, and checks that the induction actually moved calm and energy before interpreting any tempo shift.</p></div>
+        <div class="actions">
+          <button class="btn" data-nav="stage3">Continue to Stage 3</button>
+          <button class="btn secondary" id="s2Again">Run Stage 2 again</button>
+          <button class="btn secondary" data-nav="reviewer">Reviewer packet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section id="screen-stage3" class="hidden" aria-labelledby="s3-h">
+      <p class="kicker">Stage 3 / Body Layer</p>
+      <h2 id="s3-h">What does the body add, and at what burden?</h2>
+      <p class="muted">Manual and optional inputs only. This demo never accesses a watch, phone sensor, microphone, or health app. Type a number only if you already know it. Leave anything blank.</p>
+      <details><summary>Methods, hypothesis, falsifier, burden</summary>
+        <div class="info-grid">
+          <div class="info"><strong>Hypothesis</strong>Resting heart rate and breathing pace relate to preferred pulse, for example beats per breath clustering near simple ratios, without preferred pulse simply equaling heart rate.</div>
+          <div class="info"><strong>Falsifier</strong>If body numbers add no predictive value beyond tapping, state, and familiarity, the body layer is burden without signal and should stay optional or be dropped.</div>
+          <div class="info"><strong>Burden</strong>Tiered by design, from zero-burden self-report to lab validation. Nobody is excluded for lacking a wearable.</div>
+          <div class="info"><strong>Feedback that helps</strong>Which physiology, if any, is worth the burden and privacy cost at each stage? Is manual entry acceptable for an online first version?</div>
+        </div>
+      </details>
+
+      <div class="panel">
+        <h3>1. Pace numbers</h3>
+        <div class="field-grid">
+          <div class="field"><label for="s3Tap">Spontaneous tapping pace, BPM</label>
+            <input type="number" id="s3Tap" min="30" max="240" inputmode="numeric" placeholder="From Stage 1, or your best guess">
+            <div class="hint">Filled from Stage 1 if you played it.</div></div>
+          <div class="field"><label for="s3Pref">Preferred pulse, BPM</label>
+            <input type="number" id="s3Pref" min="30" max="240" inputmode="numeric" placeholder="Tempo that feels like yours">
+            <div class="hint">Filled from Stage 1 or Stage 2 if available.</div></div>
+          <div class="field"><label for="s3Hr">Resting heart rate, if known</label>
+            <input type="number" id="s3Hr" min="30" max="200" inputmode="numeric" placeholder="Optional, beats per minute">
+            <div class="hint">Only if you already know it. Do not go measure for the demo.</div></div>
+          <div class="field"><label for="s3Watch">Apple Watch or wearable heart rate, if known</label>
+            <input type="number" id="s3Watch" min="30" max="200" inputmode="numeric" placeholder="Optional, recent reading">
+            <div class="hint">Typed by hand here. A study version would need consent, data minimization, and a clear retention rule before any device connection.</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>2. Breathing pace, 30 second tap counter</h3>
+        <p class="muted small">Sit comfortably. Start the counter and tap once at the start of each inhale for up to 30 seconds. Finishing early gives a rougher estimate, which the summary labels as such. Breathe normally. Do not slow down to perform calm.</p>
+        <div class="big-count"><span id="s3BreathCount">0</span></div>
+        <p class="small muted" style="text-align:center" id="s3BreathStatus" aria-live="polite">Not started. Or type a known breathing rate below instead.</p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn teal" id="s3BreathStart">Start 30 seconds</button>
+          <button class="btn" id="s3BreathTap" disabled>Tap: inhale starts</button>
+          <button class="btn secondary" id="s3BreathDone" disabled>Finish early</button>
+        </div>
+        <div class="field" style="max-width:340px;margin-top:14px"><label for="s3BreathManual">Breaths per minute, if known</label>
+          <input type="number" id="s3BreathManual" min="3" max="40" inputmode="numeric" placeholder="Optional">
+          <div class="hint">The tap counter fills this in when it finishes.</div></div>
+      </div>
+
+      <div class="panel">
+        <h3>3. Hearing sensitivity, self-report</h3>
+        <p class="muted small">Inspired by Nura, which profiled listeners from otoacoustic emissions, faint sounds the cochlea itself produces, and adapted frequency response to the ear. Nura was acquired and its headsets discontinued, and this demo measures nothing in your ear. It only asks how sound feels, as a possible covariate for timbre fit in Stage 4.</p>
+        <div class="slider-grid" id="s3HearingSliders"></div>
+        <div class="chips" id="s3HearingChips" role="group" aria-label="Hearing sensitivity">
+          <button class="chip" data-v="less-sensitive" aria-pressed="false">Less sensitive than most</button>
+          <button class="chip" data-v="typical" aria-pressed="false">About typical</button>
+          <button class="chip" data-v="more-sensitive" aria-pressed="false">More sensitive than most</button>
+          <button class="chip" data-v="unknown" aria-pressed="false">Do not know</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>4. Burden ladder: tap a tier</h3>
+        <p class="muted small">The design question is not whether physiology is interesting. It is which tier earns its burden, cost, and privacy weight.</p>
+        <div class="ladder" id="s3Ladder">
+          <button data-tier="0" aria-pressed="true">Tier 0: No burden<small>Self-report only, everyone included</small></button>
+          <button data-tier="1" aria-pressed="false">Tier 1: Watch<small>Optional wearable numbers, typed or consented export</small></button>
+          <button data-tier="2" aria-pressed="false">Tier 2: Phone and breathing<small>Guided breathing, tap counters, session timing</small></button>
+          <button data-tier="3" aria-pressed="false">Tier 3: Lab validation<small>ECG, respiration belt, audiology partner subset</small></button>
+        </div>
+        <div class="note teal" id="s3TierDetail"></div>
+      </div>
+
+      <div class="actions"><button class="btn" id="s3Compare">Compare my numbers</button>
+      <span class="muted small">Blank fields are fine. Comparison uses only what you entered.</span></div>
+      <div class="panel hidden" id="s3-results">
+        <h3>Stage 3 summary</h3>
+        <div id="s3Summary"></div>
+        <div class="note coral" style="margin-top:14px"><h3>Caveats, plainly</h3>
+        <p>Similar numbers are not entrainment, causation, or a health finding. Heart rate moves with caffeine, stairs, and the act of checking it. Breathing changes when watched. This layer tests whether body numbers predict fit well enough to justify collecting them, nothing more.</p></div>
+        <div class="actions">
+          <button class="btn" data-nav="stage4">Continue to Stage 4</button>
+          <button class="btn secondary" data-nav="reviewer">Reviewer packet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section id="screen-stage4" class="hidden" aria-labelledby="s4-h">
+      <p class="kicker">Stage 4 / Voice Fit and Adaptive Fit</p>
+      <h2 id="s4-h">When a voice sets the pace</h2>
+      <p class="muted">Generated voice-like phrases, synthesized live. No recording, no microphone, no real speaker, no words to decode. Speech tempo, pitch register, pause pattern, and timbre roughness vary across four voices. Then two adaptive music strategies go head to head. About 3 minutes.</p>
+      <details><summary>Methods, hypothesis, falsifier, burden</summary>
+        <div class="info-grid">
+          <div class="info"><strong>Hypothesis</strong>Warmth, trust, and desire to continue peak at a personal voice pace, and adaptive music that starts at fit then shifts regulates better than starting calm and shifting to fit.</div>
+          <div class="info"><strong>Falsifier</strong>If voice ratings track only pitch or roughness with no tempo effect, Voice Fit is timbre preference. If both adaptive strategies regulate equally, starting point does not matter.</div>
+          <div class="info"><strong>Burden</strong>Online listening only. Synthetic voices avoid speaker identity, accent, and recording consent problems in version one. Opera singers are a planned outlier cohort for breath and phrase timing.</div>
+          <div class="info"><strong>Feedback that helps</strong>Synthetic voice-like tones first, or recorded voices with licensing and identity controls? Which regulation outcome matters most: calm, continue, or choice?</div>
+        </div>
+      </details>
+
+      <div class="panel" id="s4-voice">
+        <div class="trial-head"><h3 id="s4VoiceTitle" style="margin:0">Voice 1 of 4</h3><span class="texture-tag bright">Voice-like synth</span></div>
+        <p class="muted small">Listen to the whole phrase pattern, then rate. There are no words. Judge the feel of the pacing and tone.</p>
+        <div class="player">
+          <button class="play-btn" id="s4Play" aria-label="Play this voice" aria-pressed="false">&#9654;</button>
+          <div class="track"><div class="time"><span id="s4Time">0.0</span> / 7.0 seconds</div>
+          <div class="meter" aria-hidden="true"><div id="s4Meter"></div></div></div>
+        </div>
+        <div class="slider-grid" id="s4Sliders"></div>
+        <div class="actions"><button class="btn" id="s4Next" disabled>Next voice</button>
+        <span class="muted small" id="s4Hint">Slide warmth and confidence to continue.</span></div>
+      </div>
+
+      <div class="panel hidden" id="s4-adaptive">
+        <h3>Adaptive Fit: which strategy regulated better?</h3>
+        <p class="muted small">Both loops change tempo halfway. One starts at your pace and shifts calmer. One starts calmer and shifts to your pace. Order is hidden. Play both, pick the one that settled you better, then rate confidence.</p>
+        <p class="small muted">Your pace for this demo: <strong><span id="s4BaseBpm">92</span> BPM</strong>
+        <input type="range" id="s4BaseSlider" min="50" max="160" step="1" value="92" aria-label="Your pace for adaptive demo"></p>
+        <div class="ab-grid">
+          <div class="ab-card" id="s4CardA"><div class="letter">A</div>
+            <div class="actions" style="justify-content:center">
+              <button class="btn teal small-btn" id="s4PlayA" aria-pressed="false">&#9654; Play A</button>
+              <button class="btn secondary small-btn" id="s4PickA" aria-pressed="false">A regulated better</button>
+            </div><p class="small muted" id="s4TimeA">10 seconds, tempo shifts halfway</p></div>
+          <div class="ab-card" id="s4CardB"><div class="letter">B</div>
+            <div class="actions" style="justify-content:center">
+              <button class="btn teal small-btn" id="s4PlayB" aria-pressed="false">&#9654; Play B</button>
+              <button class="btn secondary small-btn" id="s4PickB" aria-pressed="false">B regulated better</button>
+            </div><p class="small muted" id="s4TimeB">10 seconds, tempo shifts halfway</p></div>
+        </div>
+        <div class="slider-grid" style="grid-template-columns:1fr;max-width:560px">
+          <div class="slider-row required" id="s4ConfRow">
+            <label for="s4Conf">Confidence in this choice <span class="val" id="s4ConfVal">50</span></label>
+            <input type="range" id="s4Conf" min="0" max="100" value="50" aria-label="Confidence in adaptive choice">
+            <div class="ends"><span>Guessing</span><span>Certain</span></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn" id="s4Finish" disabled>See Stage 4 summary</button>
+        <span class="muted small" id="s4AdaptiveHint">Pick A or B, and slide confidence.</span></div>
+      </div>
+
+      <div class="panel hidden" id="s4-results">
+        <h3>Stage 4 summary</h3>
+        <div id="s4Summary"></div>
+        <div class="note" style="margin-top:14px"><h3>Read with care</h3>
+        <p>Synthetic phrases strip out words, identity, and accent on purpose. That is a control strength and an ecological weakness. A later version has to decide whether real voices are worth the licensing and confound cost.</p></div>
+        <div class="actions">
+          <button class="btn" data-nav="reviewer">Open reviewer packet</button>
+          <button class="btn secondary" id="s4Again">Run Stage 4 again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWER -->
+    <section id="screen-reviewer" class="hidden" aria-labelledby="rev-h">
+      <p class="kicker">Reviewer packet</p>
+      <h2 id="rev-h">Tempo Fit: the arc on one screen</h2>
+      <p class="lede">Cue Lens asks how accurately and confidently we read expression in others. Tempo Fit asks how accurately and confidently we read fit in ourselves. The shared thread is confidence calibration: when a tempo, state, body signal, or voice feels right, do we know it, and does that knowing predict choice and regulation?</p>
+      <div class="contrast">
+        <div class="note teal"><h3>Status</h3><p>Working demo of all four stages. Demo only. Not research participation. Not recruiting. No data leaves the browser, and downloads are generated locally.</p></div>
+        <div class="note coral"><h3>Decision horizon</h3><p>Professor feedback now, IRB submission possibly in February. Nothing in this demo needs to wait for approval to be criticized, which is the point of sharing it early.</p></div>
+      </div>
+      <h3>Stage table</h3>
+      <div class="table-scroll"><table aria-label="Tempo Fit stage table">
+        <tr><th>Stage</th><th>Question</th><th>Core task</th><th>Primary outcome</th><th>Burden</th></tr>
+        <tr><td>1 Find My Pace</td><td>Is there a personal fit curve?</td><td>Tap, tune, rate matched and mismatched loops</td><td>Fit peak, width, confidence calibration</td><td>Online, 10 to 12 min</td></tr>
+        <tr><td>2 State Shift</td><td>Does fit move with state and expertise?</td><td>Settle versus activate loop sets, cohort modules</td><td>Preferred tempo shift, peak shift</td><td>Online, about 12 min</td></tr>
+        <tr><td>3 Body Layer</td><td>Do body rhythms add signal?</td><td>Optional heart rate, breathing, hearing self-report</td><td>Incremental prediction beyond tapping</td><td>Tiered, zero to lab</td></tr>
+        <tr><td>4 Voice and Adaptive Fit</td><td>Does pace generalize to voice and regulation?</td><td>Voice-like phrases, adaptive strategy choice</td><td>Warmth, trust, continue, regulation choice</td><td>Online, about 12 min</td></tr>
+      </table></div>
+      <h3>Theory thread</h3>
+      <p>Resonance Fit proposes a personal resonance profile: not a fixed frequency, but a repeatable shape linking tempo distance, felt fit, confidence, and choice, moderated by state, training, body rhythms, and lifespan selectivity. Expert cohorts test whether the shape is trainable and embodied differently: dancers through whole-body groove, musicians through precision, DJs and producers through trained tempo bands, opera singers through breath and phrase. Carstensen adds the lifespan mechanism: limited future time perspective may sharpen selectivity for emotionally meaningful sound. Nura is the applied precedent that consumers accept a listener profile built from body measurement, while profiling the ear rather than the person in time.</p>
+      <h3>IRB and design questions for professor feedback</h3>
+      <ol class="q-list">
+        <li><strong>Standalone or sister?</strong> Tempo Fit as a standalone study that is a sister to Cue Lens, sharing the confidence calibration thread, or folded into Cue Lens as a later stage? Current lean: standalone sister, staged like Cue Lens, smaller and shorter participant studies to lift completion.</li>
+        <li><strong>Online first?</strong> Online only for Stages 1, 2, and 4, with in-person only if a lab, spa, or industry partner makes Stage 3 validation feasible. What would make online data unconvincing here?</li>
+        <li><strong>Stimulus licensing route?</strong> Generated loops avoid copyright entirely but limit ecological validity. Alternatives: licensed library tracks, a generalized online content or DJ-style playability license, or commissioned stems tempo-shifted under agreement. Which route survives IRB and publication?</li>
+        <li><strong>Physiology burden?</strong> Which tier earns its cost: no-burden self-report, optional watch numbers, phone and breathing tasks, or lab validation on a subset? Privacy, retention, and exclusion risks at each tier?</li>
+        <li><strong>February submission timing?</strong> What must be locked before a February IRB submission, and what can remain staged amendments? Is one protocol with four stages cleaner than sequential protocols?</li>
+        <li><strong>Expert cohorts?</strong> Dancers, musicians, DJs and producers as powered contrast cohorts, opera singers as a small qualitative plus quantitative outlier cohort. Screening and verification standards for each?</li>
+        <li><strong>Carstensen layer?</strong> Future time perspective as a moderator across stages, measured properly rather than by age proxy. Worth the item burden in every stage, or Stage 2 only?</li>
+        <li><strong>Confidence as the bridge?</strong> Is calibration analysis, confidence against fit peak and revealed choice, strong enough to carry the Cue Lens connection, or does the dissertation need a shared task?</li>
+      </ol>
+      <h3>Falsifiers, collected</h3>
+      <p class="muted">If tempo distance does not predict felt fit after familiarity, liking, and texture controls, Resonance Fit is taste in a lab coat. If state moves mood but not pace, Stage 2 collapses. If body numbers add no prediction, Stage 3 stays optional. If voice effects are timbre only and adaptive starting point does not matter, Stage 4 narrows. Each stage can fail cleanly without taking the others down.</p>
+      <div class="actions">
+        <button class="btn" id="revDownloadTxt">Download reviewer summary (text)</button>
+        <button class="btn secondary" id="revDownloadJson">Download reviewer summary (JSON)</button>
+        <button class="btn secondary" data-nav="welcome">Back to stages hub</button>
+      </div>
+      <p class="small muted">Downloads include any stage summaries from this browser session. Generated locally. Nothing is uploaded.</p>
+    </section>
+
+    <div class="methods">
+      <h3>Methods note, for the curious</h3>
+      <p class="small muted">Stages 2 to 4 above are compressed reviewer demos of proposed studies. In the real Stage 1 study this runs 10 to 12 minutes online, with more trials, familiarity and genre-identity controls, loudness matching, and hearing-safe volume caps. This prototype compresses it to about 3 minutes and 12 trials so the flow can be felt end to end. Conditions per texture: matched tempo, 12 percent slow, 12 percent fast, and a harmonic double or half tempo, in randomized order with condition labels hidden during rating. The falsifier is plain: if tempo distance from a person's profile does not predict felt fit after controls for familiarity, liking, and texture, then resonance fit is just taste wearing a lab coat, and the theory has to change.</p>
+    </div>
+  </main>
+
+  <footer>
+    Tempo Fit stages demo for Research4Humans, a sister study to Cue Lens. Stage 1 Find My Pace, Stage 2 State Shift, Stage 3 Body Layer, Stage 4 Voice Fit and Adaptive Fit. Demo prototype. Not research participation. Not recruiting. No data leaves the browser.
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+function median(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y});var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function mean(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+function sd(a){if(a.length<2)return 0;var m=mean(a);return Math.sqrt(mean(a.map(function(x){return (x-m)*(x-m)})))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function round1(v){return Math.round(v*10)/10}
+
+/* ---------- session state (memory only, nothing stored) ---------- */
+var session={
+  startedAt:new Date().toISOString(),
+  state:{calm:50,activated:50,tired:50,focused:50},
+  futureTimePerspective:null,
+  tapping:null, preferredBpm:null,
+  trials:[], choice:null
+};
+
+/* ---------- screens ---------- */
+var screens=["welcome","state","tap","preferred","trials","choice","results","stage2","stage3","stage4","reviewer"];
+var chipFor={welcome:"welcome",state:"state",tap:"tap",preferred:"tap",trials:"trials",choice:"choice",results:"results",stage2:null,stage3:null,stage4:null,reviewer:null};
+function show(name){
+  stopPlayback(); stopMetronome();
+  screens.forEach(function(s){$("screen-"+s).classList.toggle("hidden",s!==name)});
+  var order=["welcome","state","tap","trials","choice","results"];
+  var cur=order.indexOf(chipFor[name]);
+  document.querySelectorAll("#stepChips .step-chip").forEach(function(chip){
+    var i=order.indexOf(chip.getAttribute("data-step"));
+    chip.classList.toggle("on",i===cur);
+    chip.classList.toggle("done",cur>=0&&i<cur);
+  });
+  $("stepChips").classList.toggle("hidden",cur<0||name==="welcome");
+  document.querySelectorAll(".stage-nav button").forEach(function(b){
+    var target=b.getAttribute("data-nav");
+    var active=target===name||(target==="state"&&["state","tap","preferred","trials","choice","results"].indexOf(name)>=0);
+    b.classList.toggle("on",active);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  var h=document.querySelector("#screen-"+name+" h1, #screen-"+name+" h2");
+  if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}
+}
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click",function(){show(b.getAttribute("data-back"))});
+});
+$("startBtn").addEventListener("click",function(){ensureAudio();show("state")});
+
+/* ---------- sliders builder ---------- */
+function buildSliders(container,defs,values,onChange){
+  container.innerHTML="";
+  defs.forEach(function(d){
+    var row=document.createElement("div");
+    row.className="slider-row"+(d.required?" required":"");
+    row.id="row-"+d.key;
+    row.innerHTML='<label for="sl-'+d.key+'">'+d.label+' <span class="val" id="val-'+d.key+'">'+values[d.key]+'</span></label>'+
+      '<input type="range" id="sl-'+d.key+'" min="0" max="100" step="1" value="'+values[d.key]+'" aria-label="'+d.label+'">'+
+      '<div class="ends"><span>'+d.lo+'</span><span>'+d.hi+'</span></div>';
+    container.appendChild(row);
+    var input=row.querySelector("input");
+    input.addEventListener("input",function(){
+      values[d.key]=Number(input.value);
+      $("val-"+d.key).textContent=input.value;
+      row.classList.add("touched");
+      if(onChange)onChange(d.key);
+    });
+  });
+}
+
+/* ---------- state check ---------- */
+buildSliders($("stateSliders"),[
+  {key:"calm",label:"Calm",lo:"Not at all",hi:"Very calm"},
+  {key:"activated",label:"Activated or wired",lo:"Flat",hi:"Buzzing"},
+  {key:"tired",label:"Tired",lo:"Rested",hi:"Wiped out"},
+  {key:"focused",label:"Focused",lo:"Scattered",hi:"Locked in"}
+],session.state,null);
+document.querySelectorAll("#ftpChips .chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    document.querySelectorAll("#ftpChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    chip.setAttribute("aria-pressed","true");
+    session.futureTimePerspective=chip.getAttribute("data-ftp");
+  });
+});
+$("stateNext").addEventListener("click",function(){show("tap")});
+
+/* ---------- audio engine ---------- */
+var actx=null,master=null,noiseBuf=null;
+function ensureAudio(){
+  if(actx){if(actx.state==="suspended")actx.resume();return actx}
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  actx=new AC();
+  var comp=actx.createDynamicsCompressor();
+  comp.threshold.value=-24;comp.ratio.value=8;
+  master=actx.createGain();master.gain.value=0.14; /* hard volume cap */
+  master.connect(comp);comp.connect(actx.destination);
+  noiseBuf=actx.createBuffer(1,actx.sampleRate*1,actx.sampleRate);
+  var data=noiseBuf.getChannelData(0);
+  for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  return actx;
+}
+function tone(freq,time,dur,type,gain,filterFreq){
+  var o=actx.createOscillator(),g=actx.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,time);
+  g.gain.setValueAtTime(0,time);
+  g.gain.linearRampToValueAtTime(gain,time+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0008,time+dur);
+  var node=g;
+  if(filterFreq){var f=actx.createBiquadFilter();f.type="lowpass";f.frequency.value=filterFreq;g.connect(f);node=f}
+  o.connect(g);node.connect(master);
+  o.start(time);o.stop(time+dur+0.05);
+}
+function noiseHit(time,dur,gain,filterType,filterFreq){
+  var src=actx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+  var f=actx.createBiquadFilter();f.type=filterType;f.frequency.value=filterFreq;
+  var g=actx.createGain();
+  g.gain.setValueAtTime(gain,time);
+  g.gain.exponentialRampToValueAtTime(0.0008,time+dur);
+  src.connect(f);f.connect(g);g.connect(master);
+  src.start(time);src.stop(time+dur+0.05);
+}
+
+/* Step sequencer: eighth notes scheduled on the audio clock with lookahead,
+   so tempo stays exact even if the UI thread stutters. */
+function startSequencer(bpm,onStep,durationSec,onDone){
+  ensureAudio();if(!actx)return null;
+  var eighth=60/bpm/2;
+  var step=0,nextTime=actx.currentTime+0.08,startTime=nextTime;
+  var timer=setInterval(function(){
+    while(nextTime<actx.currentTime+0.14){
+      onStep(step,nextTime);
+      step++;nextTime+=eighth;
+    }
+    if(durationSec&&actx.currentTime-startTime>=durationSec)stop();
+  },25);
+  var stopped=false;
+  function stop(){
+    if(stopped)return;stopped=true;clearInterval(timer);
+    if(onDone)onDone();
+  }
+  return{stop:stop,elapsed:function(){return actx.currentTime-startTime},bpm:bpm};
+}
+
+/* Three synthesized textures. Pitch is fixed by synthesis, so tempo
+   changes never shift pitch. */
+var TEXTURES=[
+  {id:"warm",name:"Warm pulse",color:"#e4572e"},
+  {id:"bright",name:"Bright groove",color:"#b7791f"},
+  {id:"industrial",name:"Industrial texture",color:"#6d5bd0"}
+];
+function textureStep(id,step,time){
+  var bar=Math.floor(step/8)%4, s=step%8;
+  if(id==="warm"){
+    var roots=[130.81,110.00,98.00,110.00];
+    if(s===0){tone(roots[bar],time,0.9,"sine",0.55);tone(roots[bar]*2,time,1.4,"sine",0.10);tone(roots[bar]*3,time,1.4,"sine",0.05)}
+    if(s===4)tone(roots[bar]*1.5,time,0.7,"sine",0.34);
+    if(s===6)tone(roots[bar]*2,time,0.5,"triangle",0.12);
+    if(s%2===0)noiseHit(time,0.05,0.035,"lowpass",900);
+  }else if(id==="bright"){
+    var bass=[110.00,110.00,130.81,98.00];
+    var arp=[523.25,587.33,659.25,783.99,659.25,587.33,783.99,880.00];
+    if(s===0||s===4)tone(bass[bar],time,0.32,"triangle",0.42);
+    if(s===6)tone(bass[bar]*1.5,time,0.25,"triangle",0.26);
+    tone(arp[(s+bar)%8],time,0.22,"triangle",0.16);
+    if(s%2===1)noiseHit(time,0.04,0.05,"highpass",6000);
+    if(s===2||s===6)noiseHit(time,0.09,0.09,"bandpass",1800);
+  }else{
+    var line=[110.00,110.00,110.00,130.81,110.00,110.00,98.00,146.83];
+    tone(line[s],time,0.20,"sawtooth",0.20,520);
+    if(s===0)tone(55.00,time,0.5,"square",0.30,300);
+    if(s===3||s===7){tone(1567.98,time,0.10,"square",0.045);noiseHit(time,0.07,0.07,"bandpass",3200)}
+    if(s%2===0)noiseHit(time,0.03,0.045,"highpass",8000);
+  }
+}
+
+/* One playback at a time across the whole page. */
+var playback=null,adaptiveTimer=null;
+function stopPlayback(){
+  if(adaptiveTimer){clearTimeout(adaptiveTimer);adaptiveTimer=null}
+  if(playback){var p=playback;playback=null;p.seq.stop();if(p.ui)p.ui(false)}
+}
+function playLoop(textureId,bpm,durationSec,ui){
+  stopPlayback();stopMetronome();
+  var seq=startSequencer(bpm,function(step,time){textureStep(textureId,step,time)},durationSec,function(){
+    if(playback&&playback.seq===seq){playback=null;if(ui)ui(false)}
+  });
+  if(seq)playback={seq:seq,ui:ui};
+  if(ui)ui(true);
+  return seq;
+}
+
+/* ---------- tapping ---------- */
+var taps=[],tapTimer=null,tapStart=null;
+function tapStats(){
+  if(taps.length<2)return null;
+  var iv=[];for(var i=1;i<taps.length;i++)iv.push(taps[i]-taps[i-1]);
+  var med=median(iv),bpm=60000/med,cv=sd(iv)/mean(iv);
+  return{intervals:iv,medianIntervalMs:med,bpm:bpm,cv:cv,count:taps.length};
+}
+function renderTap(){
+  var st=tapStats();
+  $("tapCount").textContent=taps.length;
+  $("tapMeter").style.width=clamp(taps.length/16*100,0,100)+"%";
+  if(st){
+    $("tapBpm").textContent=Math.round(st.bpm);
+    $("tapStability").textContent=st.cv<0.05?"Steady":(st.cv<0.10?"Fairly steady":"Variable");
+  }else{$("tapBpm").textContent="--";$("tapStability").textContent="--"}
+  var enough=taps.length>=16;
+  $("tapNext").disabled=!enough;
+  $("tapHint").textContent=taps.length===0?"Your first tap starts the clock.":
+    enough?"That is enough to read a pace. Keep tapping if it still feels good, or use this pace.":
+    (16-taps.length)+" more taps and this pace can be read.";
+}
+function resetTap(){
+  taps=[];tapStart=null;
+  if(tapTimer){clearInterval(tapTimer);tapTimer=null}
+  $("tapTime").textContent="20.0";$("tapPadMain").textContent="Tap here";
+  
+  renderTap();
+}
+function doTap(){
+  var now=performance.now();
+  if(taps.length&&now-taps[taps.length-1]<180)return; /* ignore double fires */
+  if(!taps.length){
+    tapStart=now;
+    tapTimer=setInterval(function(){
+      var left=20-(performance.now()-tapStart)/1000;
+      $("tapTime").textContent=Math.max(0,left).toFixed(1);
+      if(left<=0){clearInterval(tapTimer);tapTimer=null;
+        $("tapPadMain").textContent=taps.length>=16?"Time. Nice pace.":"Keep going to 16 taps";}
+    },100);
+  }
+  taps.push(now);
+  var pad=$("tapPad");
+  pad.classList.remove("pulse");void pad.offsetWidth;pad.classList.add("pulse");
+  if(taps.length>1)$("tapPadMain").textContent=Math.round(tapStats().bpm)+" BPM";
+  renderTap();
+}
+$("tapPad").addEventListener("pointerdown",function(e){e.preventDefault();ensureAudio();doTap()});
+document.addEventListener("keydown",function(e){
+  if(e.code!=="Space"||e.repeat)return;
+  if($("screen-tap").classList.contains("hidden"))return;
+  var tag=(document.activeElement&&document.activeElement.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  e.preventDefault();ensureAudio();doTap();
+});
+$("tapRedo").addEventListener("click",resetTap);
+$("tapNext").addEventListener("click",function(){
+  var st=tapStats();if(!st)return;
+  session.tapping={tapCount:st.count,medianBpm:round1(st.bpm),variabilityCv:Math.round(st.cv*1000)/1000,
+    intervalsMs:st.intervals.map(function(v){return Math.round(v)})};
+  session.preferredBpm=clamp(Math.round(st.bpm),40,240);
+  syncPreferred();
+  show("preferred");
+});
+
+/* ---------- preferred pulse ---------- */
+var metro=null;
+function stopMetronome(){
+  if(metro){var m=metro;metro=null;m.stop()}
+  var b=$("metroBtn");if(b){b.innerHTML="&#9654; Play pulse";b.setAttribute("aria-pressed","false")}
+  var d=$("beatDot");if(d)d.classList.remove("on");
+}
+function startMetronome(){
+  stopPlayback();
+  metro=startSequencer(session.preferredBpm,function(step,time){
+    if(step%2!==0)return;
+    tone(step%8===0?880:660,time,0.09,"sine",0.22);
+    var delay=Math.max(0,(time-actx.currentTime)*1000);
+    setTimeout(function(){
+      var d=$("beatDot");d.classList.add("on");
+      setTimeout(function(){d.classList.remove("on")},110);
+    },delay);
+  },0,null);
+  $("metroBtn").innerHTML="&#10073;&#10073; Stop pulse";
+  $("metroBtn").setAttribute("aria-pressed","true");
+}
+function syncPreferred(){
+  $("prefBpm").textContent=session.preferredBpm;
+  $("prefSlider").value=session.preferredBpm;
+  if(session.tapping){
+    var diff=session.preferredBpm-Math.round(session.tapping.medianBpm);
+    $("prefCompare").textContent="Tapping pace was "+Math.round(session.tapping.medianBpm)+" BPM. Preferred pulse is "+
+      (diff===0?"the same":Math.abs(diff)+" BPM "+(diff>0?"faster":"slower"))+".";
+  }
+}
+function setPreferred(v,restart){
+  session.preferredBpm=clamp(Math.round(v),40,240);
+  syncPreferred();
+  if(restart&&metro){stopMetronome();startMetronome()}
+}
+$("metroBtn").addEventListener("click",function(){ensureAudio();if(metro)stopMetronome();else startMetronome()});
+document.querySelectorAll("[data-nudge]").forEach(function(b){
+  b.addEventListener("click",function(){setPreferred(session.preferredBpm+Number(b.getAttribute("data-nudge")),true)});
+});
+$("prefSlider").addEventListener("input",function(){setPreferred(Number(this.value),false)});
+$("prefSlider").addEventListener("change",function(){if(metro){stopMetronome();startMetronome()}});
+$("prefNext").addEventListener("click",function(){buildTrials();show("trials");renderTrial()});
+
+/* ---------- listening trials ---------- */
+var RATING_DEFS=[
+  {key:"feltFit",label:"Felt fit: this feels like my pace",lo:"Not my pace at all",hi:"Exactly my pace",required:true},
+  {key:"confidence",label:"Confidence this tempo is right for me",lo:"Guessing",hi:"Certain",required:true},
+  {key:"liking",label:"Liking",lo:"Dislike",hi:"Love it"},
+  {key:"continue",label:"Desire to continue",lo:"Turn it off",hi:"Keep it playing"},
+  {key:"calm",label:"Calm",lo:"Not calm",hi:"Very calm"},
+  {key:"energy",label:"Energy",lo:"Flat",hi:"Charged"},
+  {key:"tension",label:"Tension",lo:"None",hi:"A lot"},
+  {key:"movement",label:"Movement urge",lo:"Sit still",hi:"Have to move"}
+];
+var trialPlan=[],trialIndex=0,trialTouched={};
+function buildTrials(){
+  var base=session.preferredBpm;
+  var harmonic=base<=90?{factor:2,label:"Harmonic double"}:{factor:0.5,label:"Harmonic half"};
+  var conditions=[
+    {factor:1,label:"Matched"},
+    {factor:0.88,label:"12 percent slow"},
+    {factor:1.12,label:"12 percent fast"},
+    harmonic
+  ];
+  trialPlan=[];
+  TEXTURES.forEach(function(t){
+    conditions.forEach(function(c){
+      trialPlan.push({texture:t.id,textureName:t.name,condition:c.label,factor:c.factor,
+        bpm:Math.round(base*c.factor*10)/10,ratings:null});
+    });
+  });
+  shuffle(trialPlan);
+  trialIndex=0;
+}
+function blankRatings(){var r={};RATING_DEFS.forEach(function(d){r[d.key]=50});return r}
+var currentRatings=blankRatings();
+function renderTrial(){
+  stopPlayback();
+  var t=trialPlan[trialIndex];
+  $("trialNum").textContent=trialIndex+1;
+  var tag=$("trialTexture");tag.textContent=t.textureName;tag.className="texture-tag "+t.texture;
+  currentRatings=t.ratings?Object.assign({},t.ratings):blankRatings();
+  trialTouched=t.ratings?{feltFit:true,confidence:true}:{};
+  buildSliders($("trialSliders"),RATING_DEFS,currentRatings,function(key){
+    trialTouched[key]=true;updateTrialGate();
+  });
+  RATING_DEFS.forEach(function(d){
+    if(trialTouched[d.key])$("row-"+d.key).classList.add("touched");
+  });
+  $("trialNext").textContent=trialIndex===trialPlan.length-1?"Finish trials":"Next trial";
+  $("trialBack").disabled=trialIndex===0;
+  $("trialTime").textContent="0.0";$("trialMeter").style.width="0%";
+  updateTrialGate();
+}
+function updateTrialGate(){
+  var ok=trialTouched.feltFit&&trialTouched.confidence;
+  $("trialNext").disabled=!ok;
+  $("trialHint").textContent=ok?"Ready when you are.":
+    "Slide "+(!trialTouched.feltFit&&!trialTouched.confidence?"felt fit and confidence":
+      !trialTouched.feltFit?"felt fit":"confidence")+" to continue.";
+}
+/* equalizer bars */
+(function(){var bars=$("trialBars");for(var i=0;i<24;i++){var b=document.createElement("i");
+  b.style.height=(6+Math.round(Math.abs(Math.sin(i*1.7))*18))+"px";
+  b.style.animationDelay=(i*0.05)+"s";bars.appendChild(b)}})();
+var trialProgressTimer=null;
+$("trialPlay").addEventListener("click",function(){
+  ensureAudio();
+  if(playback){stopPlayback();return}
+  var t=trialPlan[trialIndex];
+  var seq=playLoop(t.texture,t.bpm,12,function(playing){
+    var btn=$("trialPlay");
+    btn.innerHTML=playing?"&#10073;&#10073;":"&#9654;";
+    btn.setAttribute("aria-pressed",playing?"true":"false");
+    btn.setAttribute("aria-label",playing?"Stop this loop":"Play this loop");
+    $("trialBars").classList.toggle("playing",playing);
+    if(trialProgressTimer){clearInterval(trialProgressTimer);trialProgressTimer=null}
+    if(playing){
+      trialProgressTimer=setInterval(function(){
+        if(!playback)return;
+        var e=clamp(playback.seq.elapsed(),0,12);
+        $("trialTime").textContent=e.toFixed(1);
+        $("trialMeter").style.width=(e/12*100)+"%";
+      },100);
+    }
+  });
+});
+$("trialNext").addEventListener("click",function(){
+  trialPlan[trialIndex].ratings=Object.assign({},currentRatings);
+  if(trialIndex<trialPlan.length-1){trialIndex++;renderTrial()}
+  else{session.trials=trialPlan;setupChoice();show("choice")}
+});
+$("trialBack").addEventListener("click",function(){
+  trialPlan[trialIndex].ratings=Object.assign({},currentRatings);
+  if(trialIndex>0){trialIndex--;renderTrial()}
+});
+
+/* ---------- choice task ---------- */
+var choicePlan=null,choicePick=null,choiceConfTouched=false;
+function setupChoice(){
+  var base=session.preferredBpm;
+  var mismatch=Math.random()<0.5?0.88:1.12;
+  var options=shuffle([
+    {kind:"matched",bpm:base},
+    {kind:"mismatched",bpm:Math.round(base*mismatch*10)/10,factor:mismatch}
+  ]);
+  choicePlan={texture:"warm",textureName:"Warm pulse",A:options[0],B:options[1]};
+  choicePick=null;choiceConfTouched=false;
+  $("cardA").classList.remove("picked");$("cardB").classList.remove("picked");
+  $("pickA").setAttribute("aria-pressed","false");$("pickB").setAttribute("aria-pressed","false");
+  $("timeA").textContent="Not played yet";$("timeB").textContent="Not played yet";
+  $("choiceConf").value=50;$("choiceConfVal").textContent=50;
+  $("choiceConfRow").classList.remove("touched");
+  updateChoiceGate();
+}
+function updateChoiceGate(){
+  var ok=choicePick&&choiceConfTouched;
+  $("choiceNext").disabled=!ok;
+  $("choiceHint").textContent=ok?"Ready.":(!choicePick?"Pick A or B, and slide confidence.":"Now slide confidence.");
+}
+function playChoice(letter){
+  ensureAudio();
+  var btn=$("play"+letter),timeEl=$("time"+letter);
+  if(playback){stopPlayback();return}
+  playLoop(choicePlan.texture,choicePlan[letter].bpm,8,function(playing){
+    btn.innerHTML=playing?"&#10073;&#10073; Stop "+letter:"&#9654; Play "+letter;
+    btn.setAttribute("aria-pressed",playing?"true":"false");
+    timeEl.textContent=playing?"Playing, 8 seconds...":"Played. Play again any time.";
+  });
+}
+$("playA").addEventListener("click",function(){playChoice("A")});
+$("playB").addEventListener("click",function(){playChoice("B")});
+function pick(letter){
+  choicePick=letter;
+  $("cardA").classList.toggle("picked",letter==="A");
+  $("cardB").classList.toggle("picked",letter==="B");
+  $("pickA").setAttribute("aria-pressed",letter==="A"?"true":"false");
+  $("pickB").setAttribute("aria-pressed",letter==="B"?"true":"false");
+  updateChoiceGate();
+}
+$("pickA").addEventListener("click",function(){pick("A")});
+$("pickB").addEventListener("click",function(){pick("B")});
+$("choiceConf").addEventListener("input",function(){
+  choiceConfTouched=true;
+  $("choiceConfVal").textContent=this.value;
+  $("choiceConfRow").classList.add("touched");
+  updateChoiceGate();
+});
+$("choiceNext").addEventListener("click",function(){
+  session.choice={
+    texture:choicePlan.textureName,
+    optionA:{kind:choicePlan.A.kind,bpm:choicePlan.A.bpm},
+    optionB:{kind:choicePlan.B.kind,bpm:choicePlan.B.bpm},
+    picked:choicePick,
+    pickedMatched:choicePlan[choicePick].kind==="matched",
+    confidence:Number($("choiceConf").value)
+  };
+  show("results");renderResults();
+});
+
+/* ---------- results ---------- */
+function groupMean(trials,keyOf,valueOf){
+  var groups={};
+  trials.forEach(function(t){var k=keyOf(t);(groups[k]=groups[k]||[]).push(valueOf(t))});
+  var out={};Object.keys(groups).forEach(function(k){out[k]=mean(groups[k])});
+  return out;
+}
+function pearson(xs,ys){
+  if(xs.length<3)return null;
+  var mx=mean(xs),my=mean(ys),num=0,dx=0,dy=0;
+  xs.forEach(function(x,i){num+=(x-mx)*(ys[i]-my);dx+=(x-mx)*(x-mx);dy+=(ys[i]-my)*(ys[i]-my)});
+  if(!dx||!dy)return null;
+  return num/Math.sqrt(dx*dy);
+}
+function statCard(num,lab,text){
+  return '<div class="stat"><div class="num">'+num+'</div><div class="lab">'+lab+'</div><p>'+text+'</p></div>';
+}
+function renderResults(){
+  var trials=session.trials,base=session.preferredBpm;
+  var condFit=groupMean(trials,function(t){return t.condition},function(t){return t.ratings.feltFit});
+  var condConf=groupMean(trials,function(t){return t.condition},function(t){return t.ratings.confidence});
+  var condOrder=["Harmonic half","12 percent slow","Matched","12 percent fast","Harmonic double"]
+    .filter(function(c){return condFit[c]!==undefined});
+  var peakCond=condOrder.slice().sort(function(a,b){return condFit[b]-condFit[a]})[0];
+  /* width: tempo span (in doubling units) where mean fit stays within 12 points of peak */
+  var factorOf={};trials.forEach(function(t){factorOf[t.condition]=t.factor});
+  var nearPeak=condOrder.filter(function(c){return condFit[c]>=condFit[peakCond]-12})
+    .map(function(c){return Math.log2(factorOf[c])});
+  var width=nearPeak.length>1?Math.max.apply(null,nearPeak)-Math.min.apply(null,nearPeak):0;
+  var widthLabel=width===0?"Narrow":width<=0.35?"Moderate":"Wide";
+  var matchedConf=condConf["Matched"];
+  var mismatchConf=mean(condOrder.filter(function(c){return c!=="Matched"}).map(function(c){return condConf[c]}));
+  var r=pearson(trials.map(function(t){return t.ratings.confidence}),
+                trials.map(function(t){return t.ratings.feltFit}));
+  var tapBpm=Math.round(session.tapping.medianBpm);
+  var stability=session.tapping.variabilityCv<0.05?"steady":session.tapping.variabilityCv<0.10?"fairly steady":"variable";
+
+  $("resultsIntro").textContent="You arrived calm "+session.state.calm+", activated "+session.state.activated+
+    ", tired "+session.state.tired+", focused "+session.state.focused+" (all 0 to 100)"+
+    (session.futureTimePerspective&&session.futureTimePerspective!=="skip"?
+      ", with time feeling "+session.futureTimePerspective:"")+
+    ". Everything below is this one session, in this state.";
+
+  $("statGrid").innerHTML=
+    statCard(tapBpm+" BPM","Spontaneous tapping","Median tap pace, "+stability+" intervals (variability "+Math.round(session.tapping.variabilityCv*100)+" percent).")+
+    statCard(base+" BPM","Preferred pulse","The pace you tuned by ear. "+(base===tapBpm?"It matched your tapping exactly.":"That is "+Math.abs(base-tapBpm)+" BPM "+(base>tapBpm?"faster":"slower")+" than your tapping."))+
+    statCard(peakCond,"Fit peak","Highest average felt fit ("+Math.round(condFit[peakCond])+" of 100) landed here, not assumed in advance.")+
+    statCard(widthLabel,"Fit width estimate","Fit stayed within 12 points of its peak across "+(width===0?"only the peak condition":"a span of "+round1(width)+" doubling units")+". A rough shape note, not a measurement.")+
+    statCard(Math.round(matchedConf)+" vs "+Math.round(mismatchConf),"Confidence, matched vs other tempos","Average confidence that the tempo was right for you, matched condition first.")+
+    statCard(session.choice.pickedMatched?"Matched":"Mismatched","Choice task pick","You kept option "+session.choice.picked+" at "+session.choice.confidence+" percent confidence. It was the "+(session.choice.pickedMatched?"matched":"mismatched")+" tempo.");
+
+  drawChart(trials,base);
+
+  /* interpretation */
+  var lines=[];
+  if(peakCond==="Matched"){
+    lines.push("Your felt fit peaked at your own tuned pace. That is the pattern Resonance Fit predicts: fit is highest near the profile and falls as tempo moves away. One session cannot confirm it, but your curve points the predicted way.");
+  }else if(peakCond.indexOf("Harmonic")===0){
+    lines.push("Your felt fit peaked at the harmonic condition, "+peakCond.toLowerCase()+" tempo. That is one of the most interesting outcomes in this design: a tempo far away in BPM can still feel related, because doubling and halving preserve the pulse relationship. In the full study this is where profile matching gets tested hardest.");
+  }else{
+    lines.push("Your felt fit peaked at "+peakCond.toLowerCase()+", a little away from the pace you tuned. That can happen for real reasons: state, texture, or a preferred pulse set by ear that differs from the pace your body settles into while listening. The full study repeats sessions to see whether the offset is stable.");
+  }
+  if(r!==null){
+    lines.push("Confidence and felt fit moved together with a correlation of "+round1(r)+
+      (r>=0.5?", fairly strongly. When a tempo felt right, you tended to know it, which is the calibration thread Cue Lens and Tempo Fit share.":
+       r>=0.2?", modestly. Some self-knowledge signal, with room for familiarity and liking to be doing part of the work.":
+       ", weakly or not at all in this session. Confidence may have been tracking something else, like liking or texture. That gap is exactly what the calibration analysis is for."));
+  }
+  lines.push(session.choice.pickedMatched?
+    "In the choice task you kept the matched tempo. Stated fit and revealed choice agreed this time.":
+    "In the choice task you kept the mismatched tempo. Stated fit and revealed choice can disagree, and that disagreement is data, not failure. Energy, novelty, or texture may have outvoted pace.");
+  if(session.futureTimePerspective==="limited"){
+    lines.push("Time felt limited today. The Carstensen layer predicts that a limited time horizon sharpens selectivity for sound that feels emotionally meaningful. Whether that also narrows the fit curve is a Stage 1 question your single item only hints at.");
+  }else if(session.futureTimePerspective==="open-ended"){
+    lines.push("Time felt open-ended today. The Carstensen layer predicts more appetite for novelty and exploration in that state, which might widen tolerance for tempo clash. One item, one session: a hint, not a finding.");
+  }
+  $("interpretation").innerHTML=lines.map(function(l){return "<p>"+l+"</p>"}).join("");
+
+  /* texture table */
+  var texFit=groupMean(trials,function(t){return t.textureName},function(t){return t.ratings.feltFit});
+  var texLike=groupMean(trials,function(t){return t.textureName},function(t){return t.ratings.liking});
+  var texMove=groupMean(trials,function(t){return t.textureName},function(t){return t.ratings.movement});
+  var texTension=groupMean(trials,function(t){return t.textureName},function(t){return t.ratings.tension});
+  $("textureTable").innerHTML="<tr><th>Texture</th><th>Felt fit</th><th>Liking</th><th>Movement urge</th><th>Tension</th></tr>"+
+    TEXTURES.map(function(t){
+      return "<tr><td>"+t.name+"</td><td>"+Math.round(texFit[t.name])+"</td><td>"+Math.round(texLike[t.name])+
+        "</td><td>"+Math.round(texMove[t.name])+"</td><td>"+Math.round(texTension[t.name])+"</td></tr>";
+    }).join("");
+
+  /* condition table */
+  var condLike=groupMean(trials,function(t){return t.condition},function(t){return t.ratings.liking});
+  $("conditionTable").innerHTML="<tr><th>Condition</th><th>Tempo</th><th>Felt fit</th><th>Liking</th><th>Confidence</th></tr>"+
+    condOrder.map(function(c){
+      var bpm=Math.round(base*factorOf[c]);
+      return "<tr><td>"+c+"</td><td>"+bpm+" BPM</td><td>"+Math.round(condFit[c])+"</td><td>"+
+        Math.round(condLike[c])+"</td><td>"+Math.round(condConf[c])+"</td></tr>";
+    }).join("");
+}
+function drawChart(trials,base){
+  var boxW=$("chart").clientWidth||760;
+  var W=clamp(boxW,300,820),narrow=W<520;
+  var H=narrow?330:380,padL=narrow?38:56,padR=16,padT=26,padB=58;
+  var xMin=-1.15,xMax=1.15;
+  function X(v){return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR)}
+  function Y(v){return padT+(1-v/100)*(H-padT-padB)}
+  var colorOf={};TEXTURES.forEach(function(t){colorOf[t.id]=t.color});
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scatter chart of felt fit against tempo distance from your pace, with average fit line per tempo condition">';
+  [0,25,50,75,100].forEach(function(v){
+    svg+='<line x1="'+padL+'" y1="'+Y(v)+'" x2="'+(W-padR)+'" y2="'+Y(v)+'" stroke="currentColor" opacity="0.14"/>';
+    svg+='<text x="'+(padL-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="currentColor" opacity="0.65">'+v+'</text>';
+  });
+  var ticks=narrow?[[-1,"Half"],[-0.184,null],[0,"Your pace"],[0.163,null],[1,"Double"]]
+    :[[-1,"Half tempo"],[-0.184,"12% slow"],[0,"Your pace"],[0.163,"12% fast"],[1,"Double tempo"]];
+  ticks.forEach(function(tk){
+    svg+='<line x1="'+X(tk[0])+'" y1="'+padT+'" x2="'+X(tk[0])+'" y2="'+(H-padB)+'" stroke="currentColor" opacity="'+(tk[0]===0?0.4:0.12)+'" '+(tk[0]===0?'stroke-dasharray="5 4"':'')+'/>';
+    if(!tk[1])return;
+    svg+='<text x="'+X(tk[0])+'" y="'+(H-padB+20)+'" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">'+tk[1]+'</text>';
+    var bpm=Math.round(base*Math.pow(2,tk[0]));
+    svg+='<text x="'+X(tk[0])+'" y="'+(H-padB+38)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.5">'+bpm+' BPM</text>';
+  });
+  svg+='<text x="'+padL+'" y="'+(padT-10)+'" font-size="12" fill="currentColor" opacity="0.65">Felt fit, 0 to 100</text>';
+  /* mean line per condition, sorted by distance */
+  var condFit=groupMean(trials,function(t){return t.condition},function(t){return t.ratings.feltFit});
+  var factorOf={};trials.forEach(function(t){factorOf[t.condition]=t.factor});
+  var pts=Object.keys(condFit).map(function(c){return{x:Math.log2(factorOf[c]),y:condFit[c]}})
+    .sort(function(a,b){return a.x-b.x});
+  svg+='<polyline fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.75" points="'+
+    pts.map(function(p){return X(p.x)+","+Y(p.y)}).join(" ")+'"/>';
+  pts.forEach(function(p){
+    svg+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>';
+  });
+  /* jittered trial points */
+  trials.forEach(function(t,i){
+    var jx=Math.log2(t.factor)+((i%3)-1)*0.035;
+    svg+='<circle cx="'+X(jx)+'" cy="'+Y(t.ratings.feltFit)+'" r="7" fill="'+colorOf[t.texture]+'" fill-opacity="0.82" stroke="#fff" stroke-width="1.5">'+
+      '<title>'+t.textureName+', '+t.condition+', '+Math.round(t.bpm)+' BPM, felt fit '+t.ratings.feltFit+'</title></circle>';
+  });
+  svg+="</svg>";
+  $("chart").innerHTML=svg;
+}
+
+/* ---------- downloads (local only) ---------- */
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},1500);
+}
+$("downloadJson").addEventListener("click",function(){
+  var out=Object.assign({prototype:"Find My Pace, Tempo Fit Stage 1 demo",
+    note:"Demo prototype. Not research participation. Generated locally in the browser."},session);
+  download("find-my-pace-session.json",JSON.stringify(out,null,2),"application/json");
+});
+$("downloadCsv").addEventListener("click",function(){
+  var head=["trial","texture","condition","factor","bpm","feltFit","confidence","liking","continue","calm","energy","tension","movement"];
+  var rows=session.trials.map(function(t,i){
+    return [i+1,t.textureName,t.condition,t.factor,t.bpm,t.ratings.feltFit,t.ratings.confidence,
+      t.ratings.liking,t.ratings.continue,t.ratings.calm,t.ratings.energy,t.ratings.tension,t.ratings.movement].join(",");
+  });
+  download("find-my-pace-trials.csv",head.join(",")+"\n"+rows.join("\n"),"text/csv");
+});
+$("restartBtn").addEventListener("click",function(){
+  session={startedAt:new Date().toISOString(),state:{calm:50,activated:50,tired:50,focused:50},
+    futureTimePerspective:null,tapping:null,preferredBpm:null,trials:[],choice:null};
+  buildSliders($("stateSliders"),[
+    {key:"calm",label:"Calm",lo:"Not at all",hi:"Very calm"},
+    {key:"activated",label:"Activated or wired",lo:"Flat",hi:"Buzzing"},
+    {key:"tired",label:"Tired",lo:"Rested",hi:"Wiped out"},
+    {key:"focused",label:"Focused",lo:"Scattered",hi:"Locked in"}
+  ],session.state,null);
+  document.querySelectorAll("#ftpChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+  resetTap();
+  show("welcome");
+});
+/* ---------- stages hub navigation ---------- */
+var stageSummaries={};
+document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.addEventListener("click",function(){
+    ensureAudio();
+    if(typeof s2BreathTimer!=="undefined"&&s2BreathTimer){clearInterval(s2BreathTimer);s2BreathTimer=null}
+    if(typeof s3Timer!=="undefined"&&s3Timer){clearInterval(s3Timer);s3Timer=null;$("s3BreathTap").disabled=true;$("s3BreathDone").disabled=true;$("s3BreathStart").disabled=false}
+    var target=b.getAttribute("data-nav");
+    if(target==="stage3")prefillStage3();
+    if(target==="stage2")prefillStage2();
+    if(target==="stage4")prefillStage4();
+    show(target);
+  });
+});
+function knownPace(){
+  if(session.preferredBpm)return session.preferredBpm;
+  if(stageSummaries.stage2&&stageSummaries.stage2.baselineBpm)return stageSummaries.stage2.baselineBpm;
+  return 92;
+}
+function progressUi(btnId,timeId,meterId,total){
+  return function(playing){
+    var btn=$(btnId);
+    btn.innerHTML=playing?"&#10073;&#10073;":"&#9654;";
+    btn.setAttribute("aria-pressed",playing?"true":"false");
+    if(window.__progTimer){clearInterval(window.__progTimer);window.__progTimer=null}
+    if(playing){
+      window.__progTimer=setInterval(function(){
+        if(!playback)return;
+        var e=clamp(playback.seq.elapsed(),0,total);
+        if(timeId)$(timeId).textContent=e.toFixed(1);
+        if(meterId)$(meterId).style.width=(e/total*100)+"%";
+      },100);
+    }
+  };
+}
+
+/* ---------- Stage 2 State Shift ---------- */
+var S2_MODULES={
+  general:"<h3>General listener module</h3><p>Same core ratings, no specialist task, so burden stays comparable. Study items: music identity, listening hours, familiarity controls.</p>",
+  dancer:"<h3>Dancer module</h3><p>Bounce or step-along option, movement urge, and: could you dance to this for 3 minutes? Prediction: whole-body pulse predicts fit better than finger tapping, and the fit curve widens when movement is allowed.</p>",
+  musician:"<h3>Musician module</h3><p>Tempo discrimination, complexity tolerance, and: what feels off? Prediction: narrower fit curve, sharper mismatch detection, better calibrated confidence.</p>",
+  dj:"<h3>DJ / producer module</h3><p>BPM estimation, transition fit, energy management, and: would you mix into this? Prediction: a second fit bump in trained genre tempo bands, for example 120 to 139 BPM.</p>",
+  opera:"<h3>Opera singer module</h3><p>Breath and phrase comfort, vocal resonance, sustained tone preference, short interview on body cues. Prediction: fit tracks breath and phrase more than tapping tempo. Small rich cohort, not powered like the others.</p>"
+};
+var s2={baseline:92,cohort:"general",ftp:null,state:{s2Calm:50,s2Activated:50,s2Tired:50},
+  phase:0,trial:0,ratings:{},touched:{},plan:[],prefs:{},results:[]};
+var S2_PHASES=[
+  {id:"settle",label:"Settle",dir:0.88,texture:"warm",textureName:"Warm pulse",
+   prompt:"Breathe in slowly as the ring grows, out as it shrinks. Imagine the end of a long day, lights low, nowhere to be. Count each out-breath down from 8."},
+  {id:"activate",label:"Activate",dir:1.12,texture:"bright",textureName:"Bright groove",
+   prompt:"Breathe a little quicker and count up with each breath. Imagine you are about to move: a walk, a workout, a room coming alive. Feel energy gather, do not force it."}
+];
+var s2BreathTimer=null;
+buildSliders($("s2StateSliders"),[
+  {key:"s2Calm",label:"Calm",lo:"Not at all",hi:"Very calm"},
+  {key:"s2Activated",label:"Activated or wired",lo:"Flat",hi:"Buzzing"},
+  {key:"s2Tired",label:"Tired",lo:"Rested",hi:"Wiped out"}
+],s2.state,null);
+function renderS2Module(){$("s2Module").innerHTML=S2_MODULES[s2.cohort]}
+renderS2Module();
+document.querySelectorAll("#s2Cohort .chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    document.querySelectorAll("#s2Cohort .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    chip.setAttribute("aria-pressed","true");s2.cohort=chip.getAttribute("data-v");renderS2Module();
+  });
+});
+document.querySelectorAll("#s2Ftp .chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    document.querySelectorAll("#s2Ftp .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    chip.setAttribute("aria-pressed","true");s2.ftp=chip.getAttribute("data-v");
+  });
+});
+function prefillStage2(){
+  var pace=knownPace();s2.baseline=pace;
+  $("s2BaseSlider").value=pace;$("s2BaseBpm").textContent=pace;
+}
+$("s2BaseSlider").addEventListener("input",function(){s2.baseline=Number(this.value);$("s2BaseBpm").textContent=this.value});
+$("s2BasePlay").addEventListener("click",function(){
+  ensureAudio();if(playback){stopPlayback();return}
+  playLoop("warm",s2.baseline,8,function(playing){
+    var b=$("s2BasePlay");b.innerHTML=playing?"&#10073;&#10073; Stop loop":"&#9654; Play baseline loop";
+    b.setAttribute("aria-pressed",playing?"true":"false");
+  });
+});
+function s2Panel(id){
+  ["s2-baseline","s2-breathe","s2-trial","s2-tune","s2-results"].forEach(function(x){
+    $(x).classList.toggle("hidden",x!==id);
+  });
+  stopPlayback();
+  $(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("s2Start").addEventListener("click",function(){
+  s2.phase=0;s2.results=[];s2.prefs={};s2StartPhase();
+});
+function s2StartPhase(){
+  var ph=S2_PHASES[s2.phase];
+  s2.plan=shuffle([{factor:1},{factor:ph.dir}]);
+  s2.trial=0;
+  $("s2BreatheTitle").textContent=ph.label+" prompt";
+  $("s2BreatheText").textContent=ph.prompt;
+  $("s2Ring").textContent="Ready";$("s2Ring").classList.remove("grow");
+  $("s2BreatheCount").textContent="About 16 seconds, or skip straight to the loops.";
+  $("s2BreatheGo").disabled=false;
+  s2Panel("s2-breathe");
+}
+$("s2BreatheGo").addEventListener("click",function(){
+  ensureAudio();this.disabled=true;
+  var ph=S2_PHASES[s2.phase],left=16,cycle=0;
+  var ring=$("s2Ring");
+  function beat(){
+    ring.textContent=ph.id==="settle"?(cycle%2===0?"Breathe in":"Breathe out"):"Count "+(Math.floor(cycle/2)+1);
+    ring.classList.toggle("grow",cycle%2===0);cycle++;
+  }
+  beat();
+  s2BreathTimer=setInterval(function(){
+    left--;
+    $("s2BreatheCount").textContent=left+" seconds left. "+(ph.id==="settle"?"Slow and easy.":"Bright and gathering.");
+    if(left%4===0&&left>0)beat();
+    if(left<=0){clearInterval(s2BreathTimer);s2BreathTimer=null;s2RenderTrial()}
+  },1000);
+});
+$("s2BreatheSkip").addEventListener("click",function(){
+  if(s2BreathTimer){clearInterval(s2BreathTimer);s2BreathTimer=null}
+  s2RenderTrial();
+});
+function s2RenderTrial(){
+  var ph=S2_PHASES[s2.phase];
+  s2.ratings={s2Fit:50,s2Conf:50,s2CalmNow:50,s2EnergyNow:50};s2.touched={};
+  $("s2TrialTitle").textContent=ph.label+" set, loop "+(s2.trial+1)+" of 2";
+  var tag=$("s2Texture");tag.textContent=ph.textureName;tag.className="texture-tag "+ph.texture;
+  $("s2Time").textContent="0.0";$("s2Meter").style.width="0%";
+  buildSliders($("s2TrialSliders"),[
+    {key:"s2Fit",label:"Felt fit: this feels like my pace now",lo:"Not my pace",hi:"Exactly my pace",required:true},
+    {key:"s2Conf",label:"Confidence this tempo is right for me now",lo:"Guessing",hi:"Certain",required:true},
+    {key:"s2CalmNow",label:"Calm right now",lo:"Not calm",hi:"Very calm"},
+    {key:"s2EnergyNow",label:"Energy right now",lo:"Flat",hi:"Charged"}
+  ],s2.ratings,function(k){s2.touched[k]=true;s2Gate()});
+  $("s2TrialNext").textContent=s2.trial===0?"Next loop":"Tune my pace in this state";
+  s2Gate();s2Panel("s2-trial");
+}
+function s2Gate(){
+  var ok=s2.touched.s2Fit&&s2.touched.s2Conf;
+  $("s2TrialNext").disabled=!ok;
+  $("s2TrialHint").textContent=ok?"Ready when you are.":"Slide felt fit and confidence to continue.";
+}
+$("s2Play").addEventListener("click",function(){
+  ensureAudio();if(playback){stopPlayback();return}
+  var ph=S2_PHASES[s2.phase],bpm=Math.round(s2.baseline*s2.plan[s2.trial].factor*10)/10;
+  playLoop(ph.texture,bpm,8,progressUi("s2Play","s2Time","s2Meter",8));
+});
+$("s2TrialNext").addEventListener("click",function(){
+  var ph=S2_PHASES[s2.phase];
+  s2.results.push({phase:ph.id,factor:s2.plan[s2.trial].factor,
+    bpm:Math.round(s2.baseline*s2.plan[s2.trial].factor),
+    feltFit:s2.ratings.s2Fit,confidence:s2.ratings.s2Conf,
+    calm:s2.ratings.s2CalmNow,energy:s2.ratings.s2EnergyNow});
+  if(s2.trial===0){s2.trial=1;s2RenderTrial()}
+  else{
+    $("s2TuneTitle").textContent="Tune your pace: "+ph.label.toLowerCase()+" state";
+    $("s2TuneSlider").value=s2.baseline;$("s2TuneBpm").textContent=s2.baseline;
+    s2Panel("s2-tune");
+  }
+});
+$("s2TuneSlider").addEventListener("input",function(){$("s2TuneBpm").textContent=this.value});
+$("s2TunePlay").addEventListener("click",function(){
+  ensureAudio();if(playback){stopPlayback();return}
+  playLoop(S2_PHASES[s2.phase].texture,Number($("s2TuneSlider").value),8,function(playing){
+    var b=$("s2TunePlay");b.innerHTML=playing?"&#10073;&#10073; Stop":"&#9654; Play this tempo";
+    b.setAttribute("aria-pressed",playing?"true":"false");
+  });
+});
+$("s2TuneNext").addEventListener("click",function(){
+  s2.prefs[S2_PHASES[s2.phase].id]=Number($("s2TuneSlider").value);
+  if(s2.phase===0){s2.phase=1;s2StartPhase()}
+  else s2Finish();
+});
+function s2Finish(){
+  var settleShift=s2.prefs.settle-s2.baseline,actShift=s2.prefs.activate-s2.baseline;
+  function peak(phase){
+    var rows=s2.results.filter(function(r){return r.phase===phase});
+    return rows.slice().sort(function(a,b){return b.feltFit-a.feltFit})[0];
+  }
+  var sp=peak("settle"),ap=peak("activate");
+  var rows=s2.results.map(function(r){
+    return "<tr><td>"+r.phase+"</td><td>"+r.bpm+" BPM ("+(r.factor===1?"matched":Math.round((r.factor-1)*100)+"%")+")</td><td>"+r.feltFit+"</td><td>"+r.confidence+"</td><td>"+r.calm+"</td><td>"+r.energy+"</td></tr>";
+  }).join("");
+  var verdict=(settleShift<0&&actShift>0)?
+    "Your tuned pace moved the predicted way: slower to settle, faster to activate. That is the State Shift pattern in miniature.":
+    (settleShift===0&&actShift===0)?
+    "Your tuned pace did not move in either state. Pace may be trait-like for you today, or the prompts were too light. Both readings matter for the design.":
+    "Your pace moved, but not in the simple predicted pattern. State effects may be personal, texture-bound, or driven by something the prompts did not touch. The study version exists to sort that out.";
+  $("s2Summary").innerHTML=
+    '<div class="result-grid">'+
+    statCard(s2.baseline+" BPM","Baseline pace","Cohort lens: "+s2.cohort+(s2.ftp&&s2.ftp!=="skip"?". Time felt "+s2.ftp+".":"."))+
+    statCard(s2.prefs.settle+" BPM","Settle pace",(settleShift===0?"No shift":Math.abs(settleShift)+" BPM "+(settleShift>0?"faster":"slower"))+" than baseline. Best fit loop: "+sp.bpm+" BPM.")+
+    statCard(s2.prefs.activate+" BPM","Activate pace",(actShift===0?"No shift":Math.abs(actShift)+" BPM "+(actShift>0?"faster":"slower"))+" than baseline. Best fit loop: "+ap.bpm+" BPM.")+
+    "</div><p>"+verdict+"</p>"+
+    '<div class="table-scroll"><table aria-label="Stage 2 trials"><tr><th>State</th><th>Tempo reveal</th><th>Felt fit</th><th>Confidence</th><th>Calm</th><th>Energy</th></tr>'+rows+"</table></div>"+
+    (s2.ftp==="limited"?"<p>Time felt limited. The Carstensen layer predicts sharper selectivity for high-fit, emotionally meaningful sound in that horizon. Whether your fit gap between matched and shifted loops was wide is the kind of signal Stage 2 would test properly.</p>":"");
+  stageSummaries.stage2={baselineBpm:s2.baseline,cohort:s2.cohort,futureTimePerspective:s2.ftp,
+    state:s2.state,preferredByState:s2.prefs,trials:s2.results};
+  s2Panel("s2-results");
+}
+$("s2Again").addEventListener("click",function(){s2Panel("s2-baseline")});
+
+/* ---------- Stage 3 Body Layer ---------- */
+var s3={hearing:{s3Bright:50,s3Loud:50},hearingChip:null,tier:0,breathEstimate:null};
+var s3Timer=null,s3Start=null,s3Count=0;
+buildSliders($("s3HearingSliders"),[
+  {key:"s3Bright",label:"Bright or high sounds feel intense",lo:"Not at all",hi:"Very intense"},
+  {key:"s3Loud",label:"I prefer lower volume than people around me",lo:"Not at all",hi:"Strongly"}
+],s3.hearing,null);
+document.querySelectorAll("#s3HearingChips .chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    document.querySelectorAll("#s3HearingChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    chip.setAttribute("aria-pressed","true");s3.hearingChip=chip.getAttribute("data-v");
+  });
+});
+var S3_TIERS=[
+  "<h3>Tier 0: No burden</h3><p>Self-report state, tapping, preferred pulse, hearing sensitivity items. Everyone can take part. Weakest body signal, strongest inclusion. This is the online default.</p>",
+  "<h3>Tier 1: Watch</h3><p>Optional wearable heart rate and sleep, typed in or shared by consented export. Better signal, real exclusion and privacy costs. Never required, never a condition of participation.</p>",
+  "<h3>Tier 2: Phone and breathing</h3><p>Guided breathing, tap counters, session timing on the participant device. No new hardware. Breathing is reactive to attention, so protocol wording matters.</p>",
+  "<h3>Tier 3: Lab validation</h3><p>ECG, respiration belt, and an audiology partner subset, possibly otoacoustic emission profiling in the Nura tradition. Ground truth for calibrating the cheaper tiers, at lab cost and burden.</p>"
+];
+function renderTier(){$("s3TierDetail").innerHTML=S3_TIERS[s3.tier]}
+renderTier();
+document.querySelectorAll("#s3Ladder button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#s3Ladder button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");s3.tier=Number(b.getAttribute("data-tier"));renderTier();
+  });
+});
+function prefillStage3(){
+  if(session.tapping&&!$("s3Tap").value)$("s3Tap").value=Math.round(session.tapping.medianBpm);
+  if(!$("s3Pref").value)$("s3Pref").value=knownPace();
+}
+function s3BreathFinish(complete){
+  if(s3Timer){clearInterval(s3Timer);s3Timer=null}
+  var elapsed=(performance.now()-s3Start)/1000;
+  $("s3BreathTap").disabled=true;$("s3BreathDone").disabled=true;$("s3BreathStart").disabled=false;
+  if(s3Count>=2&&elapsed>=5){
+    var bpm=Math.round(s3Count/elapsed*60*10)/10;
+    s3.breathEstimate={breathsPerMinute:bpm,taps:s3Count,seconds:Math.round(elapsed),complete:complete};
+    $("s3BreathManual").value=Math.round(bpm);
+    $("s3BreathStatus").textContent="Estimate: "+bpm+" breaths per minute from "+s3Count+" taps over "+Math.round(elapsed)+" seconds"+(complete?".":". Early finish, so treat this as rough.");
+  }else{
+    $("s3BreathStatus").textContent="Too few taps to estimate. Try again, or type a known rate. Blank is also fine.";
+  }
+}
+$("s3BreathStart").addEventListener("click",function(){
+  s3Count=0;s3Start=performance.now();
+  $("s3BreathCount").textContent="0";
+  this.disabled=true;$("s3BreathTap").disabled=false;$("s3BreathDone").disabled=false;
+  $("s3BreathStatus").textContent="30.0 seconds left. Tap at the start of each inhale.";
+  s3Timer=setInterval(function(){
+    var left=30-(performance.now()-s3Start)/1000;
+    $("s3BreathStatus").textContent=Math.max(0,left).toFixed(1)+" seconds left. "+s3Count+" breaths tapped.";
+    if(left<=0)s3BreathFinish(true);
+  },100);
+});
+$("s3BreathTap").addEventListener("click",function(){
+  s3Count++;$("s3BreathCount").textContent=s3Count;
+});
+$("s3BreathDone").addEventListener("click",function(){s3BreathFinish(false)});
+function numOrNull(id){var v=$(id).value;return v===""?null:Number(v)}
+$("s3Compare").addEventListener("click",function(){
+  var tap=numOrNull("s3Tap"),pref=numOrNull("s3Pref"),hr=numOrNull("s3Hr"),
+      watch=numOrNull("s3Watch"),breath=numOrNull("s3BreathManual");
+  var heart=watch||hr;
+  var items=[];
+  if(tap)items.push({label:"Tapping pace",value:tap,unit:"BPM",cls:""});
+  if(pref)items.push({label:"Preferred pulse",value:pref,unit:"BPM",cls:"coral"});
+  if(hr)items.push({label:"Resting heart rate",value:hr,unit:"BPM",cls:"violet"});
+  if(watch)items.push({label:"Wearable heart rate",value:watch,unit:"BPM",cls:"mustard"});
+  var maxV=Math.max.apply(null,items.map(function(i){return i.value}).concat([100]));
+  var bars=items.map(function(i){
+    return '<div class="bar-row"><span>'+i.label+'</span><div class="bar-track"><div class="bar-fill '+i.cls+'" style="width:'+Math.round(i.value/maxV*100)+'%"></div></div><strong>'+i.value+' '+i.unit+'</strong></div>';
+  }).join("");
+  var notes=[];
+  if(pref&&heart){
+    var ratio=Math.round(pref/heart*100)/100;
+    notes.push("Preferred pulse is "+ratio+" times the heart rate you entered ("+pref+" vs "+heart+" BPM). Near 1.0 would suggest pace tracks heart rate. Near 1.5 or 2.0 would suggest a harmonic relationship. Far from simple ratios is also a finding: pace may be its own thing.");
+  }
+  if(pref&&breath){
+    var beats=Math.round(pref/breath*10)/10;
+    notes.push("At "+breath+" breaths per minute, one breath spans about "+beats+" beats of your preferred pulse. Stage 3 asks whether beats per breath clusters near simple numbers across people, and whether that predicts fit.");
+  }
+  if(tap&&pref&&tap!==pref){
+    notes.push("Tapping and preferred pulse differ by "+Math.abs(pref-tap)+" BPM. The gap between what the hand does and what the ear wants is itself a profile feature.");
+  }
+  if(!items.length&&!breath){
+    notes.push("Nothing entered yet, which is a valid Tier 0 position. Add a tapping or preferred pace, from Stage 1 or by feel, to see the comparison.");
+  }
+  notes.push("Hearing self-report: bright intensity "+s3.hearing.s3Bright+", lower-volume preference "+s3.hearing.s3Loud+(s3.hearingChip?", sensitivity "+s3.hearingChip:"")+". In the study this is a covariate for timbre fit, not a hearing test.");
+  notes.push("Burden tier you explored last: Tier "+s3.tier+". The reviewer question is whether that tier earns its burden.");
+  $("s3Summary").innerHTML=(bars||"")+
+    (breath?'<div class="bar-row"><span>Breathing pace</span><div class="bar-track"><div class="bar-fill" style="width:'+clamp(breath/30*100,4,100)+'%"></div></div><strong>'+breath+' /min</strong></div>':"")+
+    notes.map(function(n){return "<p>"+n+"</p>"}).join("");
+  stageSummaries.stage3={tappingBpm:tap,preferredBpm:pref,restingHeartRate:hr,wearableHeartRate:watch,
+    breathsPerMinute:breath,breathEstimate:s3.breathEstimate,hearing:s3.hearing,
+    hearingSensitivity:s3.hearingChip,burdenTierExplored:s3.tier};
+  $("s3-results").classList.remove("hidden");
+  $("s3-results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- Stage 4 Voice Fit / Adaptive Fit ---------- */
+var VOICES=[
+  {id:"slow-low",label:"Slow, low, smooth, long pauses",syllBpm:150,base:110,pauseEvery:4,rough:0,bright:700},
+  {id:"mid-even",label:"Moderate, mid, smooth, even pauses",syllBpm:210,base:150,pauseEvery:6,rough:0,bright:1100},
+  {id:"fast-high",label:"Fast, high, bright, short pauses",syllBpm:300,base:210,pauseEvery:8,rough:0,bright:1800},
+  {id:"rough-low",label:"Moderate, low, rough, uneven pauses",syllBpm:195,base:100,pauseEvery:3,rough:1,bright:600}
+];
+var s4={order:[],idx:0,ratings:{},touched:{},results:[],base:92,pick:null,confTouched:false,plan:null};
+function prefillStage4(){
+  s4.base=knownPace();$("s4BaseSlider").value=s4.base;$("s4BaseBpm").textContent=s4.base;
+}
+$("s4BaseSlider").addEventListener("input",function(){s4.base=Number(this.value);$("s4BaseBpm").textContent=this.value});
+function playVoice(v,ui){
+  stopPlayback();stopMetronome();
+  var contour=[1,1.12,0.94,1.05,1.18,0.9,1.0,1.08];
+  var seq=startSequencer(v.syllBpm,function(step,time){
+    if(step%v.pauseEvery===v.pauseEvery-1)return; /* pause */
+    var f=v.base*contour[step%contour.length];
+    tone(f,time,0.24,"sawtooth",0.16,v.bright);
+    tone(f*2.7,time,0.20,"sine",0.05,v.bright*2);
+    tone(f*1.5,time,0.18,"triangle",0.05,v.bright);
+    if(v.rough){tone(f*1.013,time,0.22,"square",0.045,900);noiseHit(time,0.12,0.03,"bandpass",1400)}
+  },7,function(){
+    if(playback&&playback.seq===seq){playback=null;if(ui)ui(false)}
+  });
+  if(seq)playback={seq:seq,ui:ui};
+  if(ui)ui(true);
+}
+function s4RenderVoice(){
+  s4.ratings={vWarmth:50,vClarity:50,vTrust:50,vContinue:50,vConf:50};s4.touched={};
+  $("s4VoiceTitle").textContent="Voice "+(s4.idx+1)+" of 4";
+  $("s4Time").textContent="0.0";$("s4Meter").style.width="0%";
+  buildSliders($("s4Sliders"),[
+    {key:"vWarmth",label:"Warmth",lo:"Cold",hi:"Warm",required:true},
+    {key:"vClarity",label:"Clarity of pacing",lo:"Muddled",hi:"Clear"},
+    {key:"vTrust",label:"Trust: I would keep listening to this guide",lo:"No trust",hi:"Full trust"},
+    {key:"vContinue",label:"Desire to continue",lo:"Turn it off",hi:"Keep going"},
+    {key:"vConf",label:"Confidence this voice pace is right for me",lo:"Guessing",hi:"Certain",required:true}
+  ],s4.ratings,function(k){s4.touched[k]=true;s4Gate()});
+  $("s4Next").textContent=s4.idx===3?"Continue to Adaptive Fit":"Next voice";
+  s4Gate();
+}
+function s4Gate(){
+  var ok=s4.touched.vWarmth&&s4.touched.vConf;
+  $("s4Next").disabled=!ok;
+  $("s4Hint").textContent=ok?"Ready when you are.":"Slide warmth and confidence to continue.";
+}
+function s4Reset(){
+  s4.order=shuffle(VOICES.slice());s4.idx=0;s4.results=[];s4.pick=null;s4.confTouched=false;
+  $("s4-voice").classList.remove("hidden");
+  $("s4-adaptive").classList.add("hidden");
+  $("s4-results").classList.add("hidden");
+  s4RenderVoice();
+}
+s4Reset();
+$("s4Play").addEventListener("click",function(){
+  ensureAudio();if(playback){stopPlayback();return}
+  playVoice(s4.order[s4.idx],progressUi("s4Play","s4Time","s4Meter",7));
+});
+$("s4Next").addEventListener("click",function(){
+  stopPlayback();
+  var v=s4.order[s4.idx];
+  s4.results.push({voice:v.id,label:v.label,warmth:s4.ratings.vWarmth,clarity:s4.ratings.vClarity,
+    trust:s4.ratings.vTrust,desireToContinue:s4.ratings.vContinue,confidence:s4.ratings.vConf});
+  if(s4.idx<3){s4.idx++;s4RenderVoice()}
+  else{
+    s4.plan=shuffle([{kind:"match-first"},{kind:"calm-first"}]);
+    s4.pick=null;s4.confTouched=false;
+    $("s4CardA").classList.remove("picked");$("s4CardB").classList.remove("picked");
+    $("s4PickA").setAttribute("aria-pressed","false");$("s4PickB").setAttribute("aria-pressed","false");
+    $("s4Conf").value=50;$("s4ConfVal").textContent=50;$("s4ConfRow").classList.remove("touched");
+    s4AdaptiveGate();
+    $("s4-voice").classList.add("hidden");
+    $("s4-adaptive").classList.remove("hidden");
+    $("s4-adaptive").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+function s4AdaptiveGate(){
+  var ok=s4.pick&&s4.confTouched;
+  $("s4Finish").disabled=!ok;
+  $("s4AdaptiveHint").textContent=ok?"Ready.":(!s4.pick?"Pick A or B, and slide confidence.":"Now slide confidence.");
+}
+function playAdaptive(letter){
+  ensureAudio();
+  var btn=$("s4Play"+letter),timeEl=$("s4Time"+letter);
+  if(playback){stopPlayback();btn.innerHTML="&#9654; Play "+letter;timeEl.textContent="Stopped. Play again any time.";return}
+  var kind=s4.plan[letter==="A"?0:1].kind;
+  var first=kind==="match-first"?s4.base:Math.round(s4.base*0.88);
+  var second=kind==="match-first"?Math.round(s4.base*0.88):s4.base;
+  btn.innerHTML="&#10073;&#10073; Stop "+letter;btn.setAttribute("aria-pressed","true");
+  timeEl.textContent="Playing first half...";
+  playLoop("warm",first,5,function(playing){
+    if(!playing&&adaptiveTimer===null){btn.innerHTML="&#9654; Play "+letter;btn.setAttribute("aria-pressed","false")}
+  });
+  adaptiveTimer=setTimeout(function(){
+    adaptiveTimer=null;
+    timeEl.textContent="Tempo shifting... second half.";
+    playLoop("warm",second,5,function(playing){
+      if(!playing){btn.innerHTML="&#9654; Play "+letter;btn.setAttribute("aria-pressed","false");
+        timeEl.textContent="Played. Play again any time."}
+    });
+  },5000);
+}
+$("s4PlayA").addEventListener("click",function(){playAdaptive("A")});
+$("s4PlayB").addEventListener("click",function(){playAdaptive("B")});
+function s4Pick(letter){
+  s4.pick=letter;
+  $("s4CardA").classList.toggle("picked",letter==="A");
+  $("s4CardB").classList.toggle("picked",letter==="B");
+  $("s4PickA").setAttribute("aria-pressed",letter==="A"?"true":"false");
+  $("s4PickB").setAttribute("aria-pressed",letter==="B"?"true":"false");
+  s4AdaptiveGate();
+}
+$("s4PickA").addEventListener("click",function(){s4Pick("A")});
+$("s4PickB").addEventListener("click",function(){s4Pick("B")});
+$("s4Conf").addEventListener("input",function(){
+  s4.confTouched=true;$("s4ConfVal").textContent=this.value;
+  $("s4ConfRow").classList.add("touched");s4AdaptiveGate();
+});
+$("s4Finish").addEventListener("click",function(){
+  stopPlayback();
+  var best=s4.results.slice().sort(function(a,b){return (b.warmth+b.trust)-(a.warmth+a.trust)})[0];
+  var pickedKind=s4.plan[s4.pick==="A"?0:1].kind;
+  var rows=s4.results.map(function(r){
+    return "<tr><td>"+r.label+"</td><td>"+r.warmth+"</td><td>"+r.clarity+"</td><td>"+r.trust+"</td><td>"+r.desireToContinue+"</td><td>"+r.confidence+"</td></tr>";
+  }).join("");
+  $("s4Summary").innerHTML=
+    '<div class="result-grid">'+
+    statCard(best.label.split(",")[0]+", "+best.label.split(",")[1],"Warmest, most trusted voice",best.label+". Warmth "+best.warmth+", trust "+best.trust+", confidence "+best.confidence+".")+
+    statCard(pickedKind==="match-first"?"Match first":"Calm first","Adaptive strategy you picked","Option "+s4.pick+" at "+$("s4Conf").value+" percent confidence. "+
+      (pickedKind==="match-first"?"Starting at your pace, then shifting calmer, regulated better for you. That supports the fit-first design.":
+       "Starting calmer, then shifting to your pace, regulated better for you. Meeting the nervous system where it is may matter more than starting at fit."))+
+    "</div>"+
+    '<div class="table-scroll"><table aria-label="Stage 4 voice ratings"><tr><th>Voice reveal</th><th>Warmth</th><th>Clarity</th><th>Trust</th><th>Continue</th><th>Confidence</th></tr>'+rows+"</table></div>"+
+    "<p>The study question is whether the winning voice pace relates to your Stage 1 profile, and whether confidence predicts the adaptive choice. Four synthetic voices can only sketch that.</p>";
+  stageSummaries.stage4={voices:s4.results,adaptive:{optionA:s4.plan[0].kind,optionB:s4.plan[1].kind,
+    picked:s4.pick,pickedKind:pickedKind,confidence:Number($("s4Conf").value),baseBpm:s4.base}};
+  $("s4-adaptive").classList.add("hidden");
+  $("s4-results").classList.remove("hidden");
+  $("s4-results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("s4Again").addEventListener("click",function(){s4Reset();$("s4-voice").scrollIntoView({behavior:"smooth"})});
+
+/* ---------- reviewer downloads ---------- */
+function reviewerObject(){
+  return {
+    title:"Tempo Fit reviewer summary",
+    program:"Research4Humans",
+    status:"Demo only. Not research participation. Not recruiting. No data leaves the browser.",
+    arc:"Cue Lens: reading expression in others. Tempo Fit: reading fit in ourselves. Shared thread: confidence calibration.",
+    stages:[
+      {stage:1,name:"Find My Pace",question:"Is there a personal fit curve?",burden:"Online, 10 to 12 min"},
+      {stage:2,name:"State Shift",question:"Does fit move with state and expertise?",burden:"Online, about 12 min"},
+      {stage:3,name:"Body Layer",question:"Do body rhythms add signal?",burden:"Tiered, zero to lab"},
+      {stage:4,name:"Voice Fit / Adaptive Fit",question:"Does pace generalize to voice and regulation?",burden:"Online, about 12 min"}
+    ],
+    irbQuestions:[
+      "Standalone sister to Cue Lens, or folded in? Lean: standalone sister, staged, shorter studies.",
+      "Online first for Stages 1, 2, 4; in-person only with a lab, spa, or industry partner for Stage 3 validation.",
+      "Stimulus licensing: generated loops, licensed library, generalized online content or DJ-style license, or commissioned stems?",
+      "Physiology burden: which tier earns its cost, privacy weight, and exclusion risk?",
+      "February IRB submission: what must lock now, what can be staged amendments, one protocol or sequential?",
+      "Expert cohorts: dancers, musicians, DJs/producers powered; opera singers small outlier cohort. Screening standards?",
+      "Carstensen layer: future time perspective as moderator in every stage or Stage 2 only?",
+      "Confidence calibration as the Cue Lens bridge: enough, or is a shared task needed?"
+    ],
+    sessionSummaries:{
+      stage1:session.trials&&session.trials.length?{preferredBpm:session.preferredBpm,tapping:session.tapping,trials:session.trials,choice:session.choice}:null,
+      stage2:stageSummaries.stage2||null,
+      stage3:stageSummaries.stage3||null,
+      stage4:stageSummaries.stage4||null
+    }
+  };
+}
+$("revDownloadJson").addEventListener("click",function(){
+  download("tempo-fit-reviewer-summary.json",JSON.stringify(reviewerObject(),null,2),"application/json");
+});
+$("revDownloadTxt").addEventListener("click",function(){
+  var o=reviewerObject();
+  var lines=[o.title,"Research4Humans","",o.status,"",o.arc,"","Stages:"];
+  o.stages.forEach(function(st){lines.push("Stage "+st.stage+" "+st.name+": "+st.question+" Burden: "+st.burden+".")});
+  lines.push("","IRB and design questions for professor feedback:");
+  o.irbQuestions.forEach(function(q,i){lines.push((i+1)+". "+q)});
+  lines.push("","Session summaries from this browser (local only):");
+  lines.push(JSON.stringify(o.sessionSummaries,null,2));
+  download("tempo-fit-reviewer-summary.txt",lines.join("\n"),"text/plain");
+});
+renderTap();
+show("welcome");
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+  if($("screen-results").classList.contains("hidden")||!session.trials.length)return;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){drawChart(session.trials,session.preferredBpm)},180);
+});
+})();
+</script>
+</body>
+</html>
